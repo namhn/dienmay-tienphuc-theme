@@ -1,0 +1,13 @@
+---
+description: Tiến Phúc storefront redesign rules (LION layout)
+globs: wp-content/themes/tienphuc-storefront/**,docs/**
+alwaysApply: true
+---
+
+# Tiến Phúc × LION redesign
+
+- Target layout: tongkhodienmaylion.vn. Tokens only from `docs/design-system-lion.md`.
+- Implement task-by-task from `docs/redesign-tasks.md`. Update `docs/progress.md` after each task.
+- Theme code: `wp-content/themes/tienphuc-storefront` (Flatsome child). Do not invent sections/features not on LION.
+- Data: WooCommerce / menus / ACF of Tiến Phúc. No LION copy, images, or fake products.
+- Do not edit parent Flatsome, plugins, or product SQL unless the user explicitly asks.

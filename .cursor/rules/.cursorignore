@@ -1,0 +1,9 @@
+/wp-config.php
+/.env
+/.env.*
+/*.sql
+/*.sql.gz
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backups/
+/wp-content/debug.log

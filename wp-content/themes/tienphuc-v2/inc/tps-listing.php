@@ -1,0 +1,778 @@
+<?php
+/**
+ * Category and group listings: title and sort list, brand grid and drop-down
+ * filters, in the layout of the reference site.
+ *
+ * Filter values are read from product names and categories; product data is
+ * not changed.
+ *
+ * @package Tienphuc_V2
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Filter profile of the current listing; empty outside category and group pages.
+ *
+ * @return string
+ */
+function tps_list_profile() {
+	if ( is_shop() ) {
+		$groups = array(
+			'dieu-hoa'          => 'ac',
+			'tu-lanh'           => 'fridge',
+			'tu-dong'           => 'fridge',
+			'tu-mat'            => 'fridge',
+			'may-giat'          => 'washer',
+			'may-giat-cua-tren' => 'washer',
+			'may-say'           => 'washer',
+		);
+		$key    = tps_current_group();
+		return isset( $groups[ $key ] ) ? $groups[ $key ] : '';
+	}
+	if ( ! is_product_category() ) {
+		return '';
+	}
+	$term = get_queried_object();
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+	$ancestors = get_ancestors( $term->term_id, 'product_cat' );
+	$root      = $ancestors ? get_term( end( $ancestors ), 'product_cat' ) : $term;
+	$roots     = array(
+		'dieu-hoa-treo-tuong' => 'ac',
+		'dieu-hoa-thuong-mai' => 'ac',
+		'tivi-am-thanh'       => 'tv',
+		'tu-lanh-tu-dong'     => 'fridge',
+		'may-giat-may-say'    => 'washer',
+		'do-gia-dung'         => 'heater',
+	);
+	return $root instanceof WP_Term && isset( $roots[ $root->slug ] ) ? $roots[ $root->slug ] : 'plain';
+}
+
+/**
+ * A listing that uses the brand grid and drop-down filters.
+ *
+ * @return bool
+ */
+function tps_is_list_page() {
+	return '' !== tps_list_profile();
+}
+
+/**
+ * Brands recognised in product names.
+ *
+ * @return array<string, string> Slug => label.
+ */
+function tps_list_brands() {
+	$names = array( 'Daikin', 'Casper', 'Funiki', 'Panasonic', 'LG', 'Samsung', 'Mitsubishi Electric', 'Mitsubishi Heavy', 'Gree', 'Nagakawa', 'Midea', 'Sumikura', 'Aqua', 'Sharp', 'Comfee', 'TCL', 'Fujiaire', 'Fujitsu', 'Electrolux', 'FujiHome', 'Akito', 'Hisense', 'Lenson', 'Toshiba', 'Sunhouse', 'AUX', 'Hitachi', 'Sony', 'Carrier', 'Reetech', 'Karofi', 'Kangaroo', 'Sanaky', 'Rossi', 'Ariston', 'Ferroli', 'Xiaomi', 'Coocaa', 'Bosch', 'Candy', 'Alaska', 'Sanyo', 'Beko', 'Mutosi', 'Asanzo' );
+	$out   = array();
+	foreach ( $names as $name ) {
+		$out[ sanitize_title( $name ) ] = $name;
+	}
+	return $out;
+}
+
+/**
+ * Filters of a profile: query key => title and options.
+ *
+ * @param string $profile Profile key.
+ * @return array<string, array{0: string, 1: array<string, string>}>
+ */
+function tps_list_facets( $profile ) {
+	$price    = array(
+		'Khoảng Giá',
+		array(
+			'0-5'   => 'Dưới 5 triệu',
+			'5-10'  => '5 - 10 triệu',
+			'10-15' => '10 - 15 triệu',
+			'15-20' => '15 - 20 triệu',
+			'20-30' => '20 - 30 triệu',
+			'30-50' => '30 - 50 triệu',
+			'50-0'  => 'Trên 50 triệu',
+		),
+	);
+	$inverter = array( 'Tiện Ích', array( 'inverter' => 'Inverter' ) );
+	switch ( $profile ) {
+		case 'ac':
+			return array(
+				'gia'  => $price,
+				'cs'   => array(
+					'Công Suất',
+					array(
+						'9'   => '9.000 BTU (1 HP)',
+						'12'  => '12.000 BTU (1,5 HP)',
+						'18'  => '18.000 BTU (2 HP)',
+						'24'  => '24.000 BTU (2,5 HP)',
+						'lon' => 'Trên 24.000 BTU',
+					),
+				),
+				'loai' => array(
+					'Loại Điều Hòa',
+					array(
+						'treo-tuong' => 'Treo tường',
+						'am-tran'    => 'Âm trần cassette',
+						'tu-dung'    => 'Tủ đứng',
+						'ap-tran'    => 'Áp trần',
+						'ong-gio'    => 'Nối ống gió',
+						'multi'      => 'Multi',
+					),
+				),
+				'tn'   => array(
+					'Tiện Ích',
+					array(
+						'inverter' => 'Inverter',
+						'1-chieu'  => '1 chiều (làm lạnh)',
+						'2-chieu'  => '2 chiều (lạnh và sưởi)',
+					),
+				),
+			);
+		case 'tv':
+			return array(
+				'gia'  => $price,
+				'kt'   => array(
+					'Kích Thước Màn',
+					array(
+						'32' => '32 inch trở xuống',
+						'43' => '40 - 43 inch',
+						'50' => '48 - 50 inch',
+						'55' => '55 - 58 inch',
+						'65' => '65 inch',
+						'75' => '70 - 77 inch',
+						'85' => 'Từ 80 inch',
+					),
+				),
+				'pg'   => array(
+					'Độ Phân Giải',
+					array(
+						'hd'      => 'HD',
+						'full-hd' => 'Full HD',
+						'4k'      => '4K',
+						'8k'      => '8K',
+					),
+				),
+				'loai' => array(
+					'Loại Tivi',
+					array(
+						'oled'     => 'OLED',
+						'neo-qled' => 'Neo QLED',
+						'qled'     => 'QLED',
+						'google'   => 'Google TV',
+						'android'  => 'Android TV',
+						'smart'    => 'Smart Tivi',
+					),
+				),
+			);
+		case 'fridge':
+			return array(
+				'gia'  => $price,
+				'dt'   => array(
+					'Dung Tích',
+					array(
+						'150' => 'Dưới 150 lít',
+						'300' => '150 - 300 lít',
+						'400' => '301 - 400 lít',
+						'550' => '401 - 550 lít',
+						'lon' => 'Trên 550 lít',
+					),
+				),
+				'loai' => array(
+					'Loại Tủ',
+					array(
+						'side'     => 'Side by side',
+						'nhieu'    => 'Nhiều cánh',
+						'da-tren'  => 'Ngăn đá trên',
+						'da-duoi'  => 'Ngăn đá dưới',
+						'hai'      => '2 cánh',
+						'tu-dong'  => 'Tủ đông',
+						'tu-mat'   => 'Tủ mát',
+					),
+				),
+				'tn'   => $inverter,
+			);
+		case 'washer':
+			return array(
+				'gia'  => $price,
+				'loai' => array(
+					'Loại',
+					array(
+						'cua-truoc' => 'Cửa trước',
+						'cua-tren'  => 'Cửa trên',
+						'giat-say'  => 'Máy giặt sấy',
+						'may-say'   => 'Máy sấy',
+					),
+				),
+				'kg'   => array(
+					'Khối Lượng',
+					array(
+						'8'   => 'Dưới 8 kg',
+						'9'   => '8 - 9 kg',
+						'10'  => '9,5 - 10 kg',
+						'lon' => 'Trên 10 kg',
+					),
+				),
+				'tn'   => $inverter,
+			);
+		case 'heater':
+			return array(
+				'gia' => $price,
+				'dt'  => array(
+					'Dung Tích',
+					array(
+						'15'  => 'Đến 15 lít',
+						'20'  => '16 - 20 lít',
+						'lon' => 'Trên 20 lít',
+					),
+				),
+			);
+		default:
+			return array( 'gia' => $price );
+	}
+}
+
+/**
+ * Capacity group from a product name; empty when the name does not state it.
+ *
+ * @param string $name Lower case name.
+ * @return string
+ */
+function tps_ac_capacity( $name ) {
+	$btu  = 0;
+	$name = preg_replace( '/(\d{2}) (\d{3})(?=\s*btu)/u', '$1$2', $name );
+	if ( preg_match_all( '/(?<![\w.,\-\/])(\d{1,3}[.,]?\d{3})(?=\s|btu|$|[,)\/(])/u', $name, $m ) ) {
+		foreach ( $m[1] as $number ) {
+			$number = (int) str_replace( array( '.', ',' ), '', $number );
+			if ( $number >= 7000 && $number <= 200000 ) {
+				$btu = $number;
+				break;
+			}
+		}
+	}
+	if ( ! $btu && preg_match( '/(?<![\w.,\-])(\d(?:[.,]\d)?)\s*hp\b/u', $name, $m ) ) {
+		$hp  = (float) str_replace( ',', '.', $m[1] );
+		$btu = $hp <= 1 ? 9000 : ( $hp <= 1.5 ? 12000 : ( $hp <= 2 ? 18000 : ( $hp <= 2.5 ? 24000 : 28000 ) ) );
+	}
+	if ( ! $btu ) {
+		return '';
+	}
+	if ( $btu <= 10500 ) {
+		return '9';
+	}
+	if ( $btu <= 15000 ) {
+		return '12';
+	}
+	if ( $btu <= 21500 ) {
+		return '18';
+	}
+	return $btu <= 26500 ? '24' : 'lon';
+}
+
+/**
+ * All published products with their categories (ancestors included), lower
+ * case name, price and brand.
+ *
+ * @return array<int, array{name: string, price: float, hang: string, cats: int[]}>
+ */
+function tps_list_index() {
+	static $index = null;
+	if ( null !== $index ) {
+		return $index;
+	}
+	global $wpdb;
+	$index = array();
+	$rows  = $wpdb->get_results( "SELECT p.ID, p.post_title, x.term_id, l.min_price FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'product_cat' LEFT JOIN {$wpdb->prefix}wc_product_meta_lookup l ON l.product_id = p.ID WHERE p.post_type = 'product' AND p.post_status = 'publish'" ); // phpcs:ignore WordPress.DB
+	$brands = tps_list_brands();
+	foreach ( $rows as $row ) {
+		$id = (int) $row->ID;
+		if ( ! isset( $index[ $id ] ) ) {
+			$name = html_entity_decode( $row->post_title, ENT_QUOTES, 'UTF-8' );
+			if ( class_exists( 'Normalizer' ) ) {
+				$name = Normalizer::normalize( $name );
+			}
+			$name  = mb_strtolower( trim( $name ) );
+			$brand = '';
+			foreach ( $brands as $slug => $label ) {
+				if ( preg_match( '/\b' . preg_quote( mb_strtolower( $label ), '/' ) . '\b/u', $name ) ) {
+					$brand = $slug;
+					break;
+				}
+			}
+			// FDT/FDC/FDF… are Mitsubishi Heavy model codes; some names omit "Heavy".
+			if ( '' === $brand && false !== strpos( $name, 'mitsubishi' ) && preg_match( '/\bfd[a-z]{1,3}\d/u', $name ) ) {
+				$brand = 'mitsubishi-heavy';
+			}
+			$index[ $id ] = array(
+				'name'  => $name,
+				'price' => (float) $row->min_price,
+				'hang'  => $brand,
+				'cats'  => array(),
+			);
+		}
+		$term                 = (int) $row->term_id;
+		$index[ $id ]['cats'] = array_merge( $index[ $id ]['cats'], array( $term ), get_ancestors( $term, 'product_cat' ) );
+	}
+	return $index;
+}
+
+/**
+ * First matching key of a list of patterns.
+ *
+ * @param string                $name     Lower case name.
+ * @param array<string, string> $patterns Key => regex body.
+ * @return string
+ */
+function tps_list_first( $name, $patterns ) {
+	foreach ( $patterns as $key => $pattern ) {
+		if ( preg_match( '/' . $pattern . '/u', $name ) ) {
+			return (string) $key;
+		}
+	}
+	return '';
+}
+
+/**
+ * Filter values of one product, read from its name and categories.
+ *
+ * @param int    $id      Product ID.
+ * @param string $profile Profile key.
+ * @return array<string, string|string[]>
+ */
+function tps_list_values( $id, $profile ) {
+	static $cache = array();
+	if ( isset( $cache[ $profile ][ $id ] ) ) {
+		return $cache[ $profile ][ $id ];
+	}
+	$index = tps_list_index();
+	if ( ! isset( $index[ $id ] ) ) {
+		return array();
+	}
+	$item = $index[ $id ];
+	$name = $item['name'];
+	$out  = array(
+		'hang' => $item['hang'],
+		'gia'  => '',
+	);
+	if ( $item['price'] > 0 ) {
+		foreach ( array_keys( tps_list_facets( 'plain' )['gia'][1] ) as $key ) {
+			list( $from, $to ) = array_map( 'intval', explode( '-', $key ) );
+			if ( $item['price'] > $from * 1000000 && ( ! $to || $item['price'] <= $to * 1000000 ) ) {
+				$out['gia'] = $key;
+				break;
+			}
+		}
+	}
+	$inverter = false !== strpos( $name, 'inverter' ) ? array( 'inverter' ) : array();
+	$litres   = preg_match( '/(?<![\w.,\-])(\d{2,4})\s*(?:lít|lit|l\b)/u', $name, $m ) ? (int) $m[1] : 0;
+
+	if ( 'ac' === $profile ) {
+		$out['cs']   = tps_ac_capacity( $name );
+		$out['loai'] = tps_list_first( $name, array( 'ong-gio' => 'ống gió', 'ap-tran' => 'áp trần', 'tu-dung' => 'tủ đứng', 'am-tran' => 'âm trần|cassette', 'multi' => 'multi', 'treo-tuong' => 'treo tường' ) );
+		if ( '' === $out['loai'] ) {
+			// Names without a type word: take it from the category.
+			foreach ( array( 'dieu-hoa-am-tran-cassette' => 'am-tran', 'dieu-hoa-tu-dung' => 'tu-dung', 'dieu-hoa-ap-tran' => 'ap-tran', 'dieu-hoa-noi-ong-gio' => 'ong-gio', 'dieu-hoa-multi' => 'multi', 'dieu-hoa-treo-tuong' => 'treo-tuong' ) as $slug => $key ) {
+				$term = get_term_by( 'slug', $slug, 'product_cat' );
+				if ( $term instanceof WP_Term && in_array( $term->term_id, $item['cats'], true ) ) {
+					$out['loai'] = $key;
+					break;
+				}
+			}
+		}
+		$out['tn'] = $inverter;
+		if ( preg_match( '/\b([12])\s*chiều/u', $name, $m ) ) {
+			$out['tn'][] = $m[1] . '-chieu';
+		}
+	} elseif ( 'tv' === $profile ) {
+		$inch      = preg_match( '/(?<![\w.,\-])(\d{2,3})\s*(?:inch|\binh\b|")/u', $name, $m ) ? (int) $m[1] : 0;
+		// Samsung names often give the size only inside the model code (QA65…, 65QN…).
+		if ( ! $inch && preg_match( '/\b(?:qa|ua)(\d{2})[a-z]|\b(\d{2})(?:qn|q|ls)\d{2}/u', $name, $m ) ) {
+			$inch = (int) end( $m );
+		}
+		$out['kt'] = '';
+		if ( $inch >= 19 ) {
+			$out['kt'] = $inch <= 32 ? '32' : ( $inch <= 45 ? '43' : ( $inch <= 52 ? '50' : ( $inch <= 58 ? '55' : ( $inch <= 68 ? '65' : ( $inch <= 79 ? '75' : '85' ) ) ) ) );
+		}
+		$out['pg']   = tps_list_first( $name, array( '8k' => '\b8k\b', '4k' => '\b4k\b', 'full-hd' => 'full\s*hd', 'hd' => '\bhd\b' ) );
+		$out['loai'] = array();
+		foreach ( array( 'oled' => '\boled\b', 'neo-qled' => 'neo\s*qled', 'qled' => '\bqled\b', 'google' => 'google', 'android' => 'android', 'smart' => 'smart' ) as $key => $pattern ) {
+			if ( preg_match( '/' . $pattern . '/u', $name ) ) {
+				$out['loai'][] = $key;
+			}
+		}
+	} elseif ( 'fridge' === $profile ) {
+		$out['dt']   = ! $litres ? '' : ( $litres < 150 ? '150' : ( $litres <= 300 ? '300' : ( $litres <= 400 ? '400' : ( $litres <= 550 ? '550' : 'lon' ) ) ) );
+		$out['loai'] = tps_list_first( $name, array( 'tu-dong' => '^tủ đông', 'tu-mat' => '^tủ mát', 'side' => 'side\s*by\s*side|\bsbs\b', 'nhieu' => '[3-6] (?:cánh|cửa)|multi\s*-?door|nhiều (?:cánh|cửa)', 'da-duoi' => 'ngăn (?:đá|đông) dưới', 'da-tren' => 'ngăn (?:đá|đông) trên', 'hai' => '\\b2 (?:cánh|cửa)' ) );
+		$out['tn']   = $inverter;
+	} elseif ( 'washer' === $profile ) {
+		$kg        = preg_match( '/(?<![\w.,\-])(\d{1,2}(?:[.,]\d)?)\s*kg/u', $name, $m ) ? (float) str_replace( ',', '.', $m[1] ) : 0;
+		$out['kg'] = ! $kg ? '' : ( $kg < 8 ? '8' : ( $kg < 9.5 ? '9' : ( $kg <= 10 ? '10' : 'lon' ) ) );
+		$out['loai'] = tps_list_first( $name, array( 'may-say' => '^(?:máy|tủ) sấy', 'giat-say' => 'giặt.*sấy|kg\s*[\/+]\s*\d', 'cua-tren' => 'lồng đứng|cửa trên|cửa đứng', 'cua-truoc' => 'lồng ngang|cửa trước|cửa ngang' ) );
+		// Names without a type word: go by the maker's model code prefix.
+		if ( '' === $out['loai'] ) {
+			$out['loai'] = tps_list_first( $name, array( 'cua-truoc' => '\\b(?:wf-|ww\\d|ewf|fv\\d|fm\\d|fb\\d|aqd-|bd-)', 'cua-tren' => '\\b(?:wt-|wa\\d|aqw-|t2\\d{3}|th2\\d{3}|sf-)' ) );
+		}
+		$out['tn']   = $inverter;
+	} elseif ( 'heater' === $profile ) {
+		$out['dt'] = ! $litres ? '' : ( $litres <= 15 ? '15' : ( $litres <= 20 ? '20' : 'lon' ) );
+	}
+
+	$cache[ $profile ][ $id ] = $out;
+	return $out;
+}
+
+/**
+ * Published air conditioners, without nameless entries and other appliances
+ * filed with them by mistake.
+ *
+ * @return int[]
+ */
+function tps_ac_ids() {
+	$roots = array();
+	foreach ( array( 'dieu-hoa-treo-tuong', 'dieu-hoa-thuong-mai' ) as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $term instanceof WP_Term ) {
+			$roots[] = $term->term_id;
+		}
+	}
+	$ids = array();
+	foreach ( tps_list_index() as $id => $item ) {
+		if ( array_intersect( $roots, $item['cats'] ) && '' !== $item['name'] && ! preg_match( '/^(máy giặt|máy sấy|tủ |tivi|smart tivi)/u', $item['name'] ) ) {
+			$ids[] = $id;
+		}
+	}
+	return $ids;
+}
+
+/**
+ * Products of the current listing before the drop-down filters.
+ *
+ * @return int[]
+ */
+function tps_list_scope() {
+	$ids = array();
+	if ( is_product_category() ) {
+		$term = get_queried_object();
+		foreach ( tps_list_index() as $id => $item ) {
+			if ( $term instanceof WP_Term && in_array( $term->term_id, $item['cats'], true ) ) {
+				$ids[] = $id;
+			}
+		}
+	} elseif ( tps_current_group() ) {
+		$ids = tps_group_ids( tps_current_group() );
+	}
+	if ( ! empty( $_GET['giam_gia'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$ids = array_values( array_intersect( $ids, tps_sale_ids() ) );
+	}
+	return $ids;
+}
+
+/**
+ * Valid filter values in the address.
+ *
+ * @return array<string, string>
+ */
+function tps_list_selected() {
+	$out     = array();
+	$allowed = array( 'hang' => tps_list_brands() );
+	foreach ( tps_list_facets( tps_list_profile() ) as $key => $facet ) {
+		$allowed[ $key ] = $facet[1];
+	}
+	foreach ( $allowed as $key => $options ) {
+		$value = isset( $_GET[ $key ] ) ? sanitize_title( wp_unslash( $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( '' !== $value && isset( $options[ $value ] ) ) {
+			$out[ $key ] = $value;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Products of the listing matching the selection.
+ *
+ * @param array<string, string> $selected Filter values.
+ * @return int[]
+ */
+function tps_list_match( $selected ) {
+	$profile = tps_list_profile();
+	$ids     = array();
+	foreach ( tps_list_scope() as $id ) {
+		$values = tps_list_values( $id, $profile );
+		foreach ( $selected as $key => $value ) {
+			$has = isset( $values[ $key ] ) ? array_map( 'strval', (array) $values[ $key ] ) : array();
+			if ( ! in_array( (string) $value, $has, true ) ) {
+				continue 2;
+			}
+		}
+		$ids[] = $id;
+	}
+	return $ids;
+}
+
+/**
+ * Page size and selection for the main product query.
+ *
+ * @param WP_Query $query Main product query.
+ */
+function tps_list_query( $query ) {
+	if ( ! tps_is_list_page() ) {
+		return;
+	}
+	$query->set( 'posts_per_page', 50 );
+	$selected = tps_list_selected();
+	if ( ! $selected ) {
+		return;
+	}
+	$ids   = tps_list_match( $selected );
+	$other = (array) $query->get( 'post__in' );
+	if ( $other ) {
+		$ids = array_intersect( $other, $ids );
+	}
+	$query->set( 'post__in', $ids ? array_values( $ids ) : array( 0 ) );
+}
+add_action( 'woocommerce_product_query', 'tps_list_query', 25 );
+
+/**
+ * Address of the current list with one filter set or cleared.
+ *
+ * @param string $key   Query key.
+ * @param string $value Value, empty to clear.
+ * @return string
+ */
+function tps_list_url( $key, $value ) {
+	$base = remove_query_arg( $key, get_pagenum_link( 1, false ) );
+	return '' === $value ? $base : add_query_arg( $key, $value, $base );
+}
+
+/**
+ * Brand tile: the logo file assets/images/brands/<slug>.png when the shop adds
+ * one, otherwise the brand name.
+ *
+ * @param string $slug  Brand slug.
+ * @param string $label Brand name.
+ * @return string
+ */
+function tps_list_brand_face( $slug, $label ) {
+	$file = '/assets/images/brands/' . $slug . '.png';
+	if ( file_exists( get_stylesheet_directory() . $file ) ) {
+		return '<img src="' . esc_url( get_stylesheet_directory_uri() . $file ) . '" alt="' . esc_attr( $label ) . '">';
+	}
+	return '<span>' . esc_html( $label ) . '</span>';
+}
+
+/**
+ * Title and breadcrumb on the left; result count and sort list on the right.
+ */
+function tps_list_head() {
+	$total = (int) wc_get_loop_prop( 'total' );
+	echo '<div class="tps-listhead"><div class="tps-listhead__title"><h1>' . esc_html( wp_strip_all_tags( woocommerce_page_title( false ) ) ) . '</h1>';
+	woocommerce_breadcrumb( array( 'delimiter' => '<span class="divider">/</span>' ) );
+	echo '</div>';
+	if ( $total > 0 ) {
+		$per   = (int) wc_get_loop_prop( 'per_page' );
+		$page  = max( 1, (int) wc_get_loop_prop( 'current_page' ) );
+		$first = $per * ( $page - 1 ) + 1;
+		$last  = min( $total, $per * $page );
+		$count = $total > $per ? sprintf( 'Hiển thị %1$d–%2$d của %3$d kết quả', $first, $last, $total ) : sprintf( 'Hiển thị tất cả %d kết quả', $total );
+
+		$current = isset( $_GET['orderby'] ) ? wc_clean( wp_unslash( $_GET['orderby'] ) ) : 'date'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$labels  = array(
+			'popularity' => 'Sắp xếp theo mức độ phổ biến',
+			'date'       => 'Sắp xếp theo mới nhất',
+			'price'      => 'Sắp xếp theo giá: thấp đến cao',
+			'price-desc' => 'Sắp xếp theo giá: cao đến thấp',
+		);
+		$base    = get_pagenum_link( 1, false );
+		echo '<div class="tps-listhead__tools"><p>' . esc_html( $count ) . '</p><select aria-label="Sắp xếp sản phẩm" onchange="location.href=this.value">';
+		foreach ( $labels as $key => $label ) {
+			echo '<option value="' . esc_url( add_query_arg( 'orderby', $key, $base ) ) . '"' . selected( $current, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></div>';
+	}
+	echo '</div>';
+}
+
+/**
+ * Browser title of the merged page.
+ *
+ * @param string $title Title.
+ * @return string
+ */
+function tps_list_document_title( $title ) {
+	return is_shop() && tps_current_group() ? tps_groups()[ tps_current_group() ][0] . ' - ' . tps_shop_name() : $title;
+}
+add_filter( 'pre_get_document_title', 'tps_list_document_title', 99 );
+add_filter( 'rank_math/frontend/title', 'tps_list_document_title', 99 );
+
+/**
+ * Brand grid and the drop-down filters.
+ */
+function tps_list_filters() {
+	$profile  = tps_list_profile();
+	$selected = tps_list_selected();
+
+	// Each list counts what the other selections leave.
+	$count = static function ( $key ) use ( $selected, $profile ) {
+		$rest = $selected;
+		unset( $rest[ $key ] );
+		$totals = array();
+		foreach ( tps_list_match( $rest ) as $id ) {
+			$values = tps_list_values( $id, $profile );
+			foreach ( isset( $values[ $key ] ) ? (array) $values[ $key ] : array() as $value ) {
+				if ( '' !== $value ) {
+					$totals[ $value ] = isset( $totals[ $value ] ) ? $totals[ $value ] + 1 : 1;
+				}
+			}
+		}
+		return $totals;
+	};
+
+	tps_list_head();
+	echo '<div class="tps-list">';
+	$brands = $count( 'hang' );
+	if ( $brands ) {
+		ksort( $brands );
+		echo '<h2 class="tps-list__title">Thương hiệu</h2><nav class="tps-list__brands" aria-label="Thương hiệu">';
+		$names = tps_list_brands();
+		foreach ( array_keys( $brands ) as $slug ) {
+			$active = isset( $selected['hang'] ) && $selected['hang'] === $slug;
+			printf(
+				'<a class="%s" href="%s" rel="nofollow" title="%s"%s>%s</a>',
+				$active ? 'is-active' : '',
+				esc_url( tps_list_url( 'hang', $active ? '' : $slug ) ),
+				esc_attr( $names[ $slug ] . ' (' . $brands[ $slug ] . ')' ),
+				$active ? ' aria-current="true"' : '',
+				tps_list_brand_face( $slug, $names[ $slug ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			);
+		}
+		echo '</nav>';
+	}
+
+	echo '<div class="tps-list__filters">';
+	foreach ( tps_list_facets( $profile ) as $key => $facet ) {
+		$totals = $count( $key );
+		$chosen = isset( $selected[ $key ] ) ? $selected[ $key ] : '';
+		if ( ! $totals && '' === $chosen ) {
+			continue;
+		}
+		echo '<details class="tps-dd' . ( $chosen ? ' is-active' : '' ) . '"><summary>' . esc_html( $chosen ? $facet[1][ $chosen ] : $facet[0] ) . '</summary><div class="tps-dd__list">';
+		if ( $chosen ) {
+			echo '<a class="tps-dd__clear" href="' . esc_url( tps_list_url( $key, '' ) ) . '" rel="nofollow">Bỏ chọn</a>';
+		}
+		foreach ( $facet[1] as $value => $label ) {
+			$value = (string) $value;
+			if ( empty( $totals[ $value ] ) && $chosen !== $value ) {
+				continue;
+			}
+			printf(
+				'<a class="%s" href="%s" rel="nofollow">%s <small>(%d)</small></a>',
+				$chosen === $value ? 'is-active' : '',
+				esc_url( tps_list_url( $key, $value ) ),
+				esc_html( $label ),
+				isset( $totals[ $value ] ) ? (int) $totals[ $value ] : 0
+			);
+		}
+		echo '</div></details>';
+	}
+	if ( $selected ) {
+		$clear = remove_query_arg( array_keys( $selected ), get_pagenum_link( 1, false ) );
+		echo '<a class="tps-list__reset" href="' . esc_url( $clear ) . '" rel="nofollow">Xóa lọc</a>';
+	}
+	echo '</div></div>';
+	?>
+	<script>
+	(function () {
+		var lists = document.querySelectorAll(".tps-dd");
+		document.addEventListener("click", function (event) {
+			lists.forEach(function (list) { if (!list.contains(event.target)) { list.open = false; } });
+		});
+		document.addEventListener("keydown", function (event) {
+			if (event.key === "Escape") { lists.forEach(function (list) { list.open = false; }); }
+		});
+	})();
+	</script>
+	<?php
+}
+
+/**
+ * The merged page is named "Điều hòa" in the breadcrumb.
+ *
+ * @param array $crumbs Crumbs: [ label, url ] pairs.
+ * @return array
+ */
+function tps_list_crumbs( $crumbs ) {
+	if ( is_shop() && tps_current_group() && count( $crumbs ) > 1 ) {
+		$crumbs[ count( $crumbs ) - 1 ][0] = tps_groups()[ tps_current_group() ][0];
+	}
+	return $crumbs;
+}
+add_filter( 'woocommerce_get_breadcrumb', 'tps_list_crumbs', 20 );
+add_filter( 'rank_math/frontend/breadcrumb/items', 'tps_list_crumbs', 20 );
+
+add_filter(
+	'body_class',
+	static function ( $classes ) {
+		if ( tps_is_list_page() ) {
+			$classes[] = 'tps-list-page';
+		}
+		return $classes;
+	}
+);
+
+/**
+ * Keep the filters on screen when the selection matches nothing.
+ */
+add_action(
+	'woocommerce_no_products_found',
+	static function () {
+		if ( tps_is_list_page() ) {
+			tps_list_filters();
+			remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
+			echo '<p class="woocommerce-info">Không có sản phẩm nào khớp với lựa chọn. Hãy bỏ bớt một điều kiện lọc.</p>';
+		}
+	},
+	5
+);
+
+/**
+ * Household appliance photos are mostly wide (water heaters); the square
+ * WooCommerce thumbnail cuts their sides off. Show the uncropped size for
+ * those products and let the card fit it. Files on disk are not changed.
+ *
+ * @param string     $html        Image HTML.
+ * @param WC_Product $product     Product.
+ * @param mixed      $size        Requested size.
+ * @param array      $attr        Attributes.
+ * @param bool       $placeholder Placeholder flag.
+ * @return string
+ */
+function tps_uncropped_product_image( $html, $product, $size, $attr = array(), $placeholder = true ) {
+	if ( is_admin() || 'woocommerce_thumbnail' !== $size || ! $product instanceof WC_Product ) {
+		return $html;
+	}
+	$image_id = (int) $product->get_image_id();
+	if ( ! $image_id || ! tps_is_household( $product->get_id() ) ) {
+		return $html;
+	}
+	$meta = wp_get_attachment_metadata( $image_id );
+	$ratio = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? $meta['width'] / $meta['height'] : 1;
+	if ( $ratio > 0.87 && $ratio < 1.15 ) { // Near square: the cropped thumbnail is fine.
+		return $html;
+	}
+	$full = wp_get_attachment_image( $image_id, 'woocommerce_single', false, (array) $attr );
+	return $full ? $full : $html;
+}
+add_filter( 'woocommerce_product_get_image', 'tps_uncropped_product_image', 20, 5 );
+
+/**
+ * True for products under "Đồ Gia Dụng".
+ *
+ * @param int $product_id Product ID.
+ * @return bool
+ */
+function tps_is_household( $product_id ) {
+	static $terms = null;
+	if ( null === $terms ) {
+		$root  = get_term_by( 'slug', 'do-gia-dung', 'product_cat' );
+		$terms = $root instanceof WP_Term ? array_merge( array( $root->term_id ), (array) get_term_children( $root->term_id, 'product_cat' ) ) : array();
+	}
+	return $terms && has_term( $terms, 'product_cat', $product_id );
+}

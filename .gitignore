@@ -1,0 +1,15 @@
+# Only the Tiến Phúc child theme and project docs are tracked.
+# WordPress core, plugins, parent themes, uploads, wp-config.php, database
+# dumps, the Duplicator installer and local-only files (router.php,
+# mu-plugins) stay out of git.
+/*
+!/.gitignore
+!/.cursor/
+!/docs/
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/tienphuc-v2/
+.DS_Store
+*.log

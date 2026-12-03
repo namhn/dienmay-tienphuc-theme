@@ -1,0 +1,210 @@
+/**
+ * Footer (Phase F): navy section, 4 columns (5/3/2/2), 14px text,
+ * absolute bar #0A2556 83px. Contact FAB restyled as TPS right rail.
+ */
+
+.tps #footer {
+	background: var(--tps-navy);
+}
+
+.tps-footer {
+	padding: 30px 0;
+	background: var(--tps-navy);
+	color: var(--tps-footer-text);
+	font-size: var(--tps-font-size-sm);
+}
+
+.tps-footer__inner {
+	display: grid;
+	grid-template-columns: 5fr 3fr 2fr 2fr;
+	gap: 30px;
+	max-width: var(--tps-container);
+	margin: 0 auto;
+	padding: 0 15px;
+}
+
+.tps-footer__logo {
+	display: inline-block;
+	margin-bottom: 18px;
+}
+
+.tps-footer__logo img {
+	width: auto;
+	max-height: 70px;
+}
+
+.tps-footer__title {
+	margin: 0 0 14px;
+	color: var(--tps-surface);
+	font-size: 15px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.tps-footer__company {
+	margin: 0 0 10px;
+	color: var(--tps-surface);
+	font-weight: 700;
+}
+
+.tps-footer__contact,
+.tps-footer__contact .text,
+.tps-footer__contact p,
+.tps-footer__contact div {
+	color: var(--tps-footer-text);
+	font-size: var(--tps-font-size-sm) !important;
+	line-height: 1.7;
+}
+
+.tps-footer__contact .content,
+.tps-footer__contact > .text > div {
+	margin-bottom: 6px;
+}
+
+.tps-footer a,
+.tps-footer__contact a,
+.tps-footer__contact strong a {
+	color: var(--tps-footer-text) !important;
+	background: transparent !important;
+}
+
+.tps-footer__contact a.blue {
+	color: var(--tps-promo-sub) !important;
+	text-decoration: underline;
+}
+
+.tps-footer__contact img {
+	margin-top: 8px;
+	max-width: 171px;
+}
+
+.tps-footer__links {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tps-footer__links li {
+	margin: 0 0 10px;
+	line-height: 1.4;
+}
+
+.tps-footer a:hover {
+	color: var(--tps-surface) !important;
+	text-decoration: underline;
+}
+
+.tps-footer-bar {
+	display: flex;
+	align-items: center;
+	min-height: 83px;
+	background: var(--tps-navy-deep);
+	color: var(--tps-footer-text);
+	font-size: 12px;
+	text-align: center;
+}
+
+.tps-footer-bar__inner {
+	width: 100%;
+	max-width: var(--tps-container);
+	margin: 0 auto;
+	padding: 14px 15px;
+}
+
+.tps-footer-bar p {
+	margin: 0;
+	line-height: 1.7;
+}
+
+.tps-footer-bar a {
+	color: var(--tps-footer-text);
+}
+
+/* Contact buttons (button-contact-vr plugin): circles on the left */
+.tps #button-contact-vr { top: auto; right: auto; bottom: 90px; left: 14px; z-index: 89; transform: none; }
+.tps #button-contact-vr #gom-all-in-one { display: flex; flex-direction: column; gap: 10px; }
+
+.tps #button-contact-vr .button-contact {
+	position: relative;
+	margin: 0;
+}
+
+.tps #button-contact-vr .phone-vr {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	left: 0;
+	top: 0;
+	visibility: visible;
+}
+
+.tps #button-contact-vr .phone-vr-circle-fill {
+	display: none;
+}
+
+.tps #button-contact-vr .phone-vr-img-circle {
+	position: static;
+	width: 40px;
+	height: 40px;
+	animation: none;
+}
+
+.tps #button-contact-vr .phone-vr-img-circle a,
+.tps #button-contact-vr .phone-vr-img-circle img {
+	display: block;
+	width: 40px;
+	height: 40px;
+	max-width: 40px;
+	max-height: 40px;
+}
+
+.tps #button-contact-vr .phone-vr-img-circle img {
+	padding: 9px;
+	border-radius: 50%;
+	background: var(--tps-fab-red);
+	object-fit: contain;
+}
+
+.tps #button-contact-vr #zalo-vr .phone-vr-img-circle img {
+	background: #0068ff;
+}
+
+.tps .back-to-top {
+	right: 18px;
+	bottom: 20px;
+	border-color: var(--tps-navy);
+	background: var(--tps-navy);
+	color: var(--tps-surface);
+}
+
+@media (max-width: 849px) {
+	.tps-footer__inner {
+		grid-template-columns: 1fr 1fr;
+		gap: 24px 20px;
+	}
+
+	.tps-footer__col--contact {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 549px) {
+	.tps-footer__inner {
+		grid-template-columns: 1fr;
+	}
+
+	.tps #button-contact-vr {
+		bottom: 20px;
+		left: 10px;
+	}
+}
+
+/* V2: dark grey footer, grey bottom bar, floating contact buttons on the left */
+.tps #footer, .tps-footer { background: var(--tps-footer-bg); }
+.tps-footer__logo { padding: 8px 14px; border-radius: var(--tps-radius); background: #fff; }
+.tps-footer__title { text-transform: none; font-size: 18px; }
+.tps-footer-bar { background: var(--tps-navy-deep); }
+@media (max-width: 549px) {
+	.tps #button-contact-vr .phone-vr, .tps #button-contact-vr .phone-vr-img-circle, .tps #button-contact-vr .phone-vr-img-circle a, .tps #button-contact-vr .phone-vr-img-circle img { width: 34px; height: 34px; }
+	.tps #button-contact-vr .phone-vr-img-circle img { padding: 7px; }
+}

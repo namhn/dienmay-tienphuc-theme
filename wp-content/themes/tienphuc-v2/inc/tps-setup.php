@@ -1,0 +1,334 @@
+<?php
+/**
+ * Theme setup: legacy cleanup and Flatsome option defaults for the TPS layout.
+ *
+ * @package Tienphuc_V2
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The previous redesign (flatsome-child tp-*) must not load on top of TPS.
+ * Its shortcodes and WooCommerce helpers stay registered.
+ */
+function tps_remove_legacy_redesign() {
+	remove_action( 'wp_enqueue_scripts', 'tp_enqueue_foundation', 20 );
+	remove_action( 'wp_enqueue_scripts', 'tp_enqueue_header', 21 );
+	remove_action( 'wp_enqueue_scripts', 'tp_enqueue_home', 22 );
+	remove_filter( 'body_class', 'tp_home_body_class' );
+}
+add_action( 'after_setup_theme', 'tps_remove_legacy_redesign', 20 );
+
+/**
+ * Legacy jsthem.js calls owlCarousel() but the library was never enqueued.
+ * Load the copy that ships with flatsome-child before jsthem.js.
+ */
+function tps_fix_legacy_scripts() {
+	$scripts = wp_scripts();
+	if ( ! isset( $scripts->registered['jsthem'] ) ) {
+		return;
+	}
+
+	$legacy_uri = get_theme_root_uri() . '/flatsome-child';
+	wp_register_script( 'owl-carousel', $legacy_uri . '/slick/owl-carousel/owl.carousel.min.js', array( 'jquery' ), '2.3.4', true );
+
+	$scripts->registered['jsthem']->deps = array_unique( array_merge( $scripts->registered['jsthem']->deps, array( 'jquery', 'slick-js', 'owl-carousel' ) ) );
+	if ( isset( $scripts->registered['slick-js'] ) ) {
+		$scripts->registered['slick-js']->deps = array_unique( array_merge( $scripts->registered['slick-js']->deps, array( 'jquery' ) ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'tps_fix_legacy_scripts', 99 );
+
+/**
+ * Flatsome options the TPS layout relies on. Filters only, so the
+ * Customizer values in the database are untouched.
+ */
+function tps_theme_mod_defaults() {
+	$mods = array(
+		'site_width'         => 1230,
+		'category_sidebar'   => 'none',
+		'category_row_count' => 5,
+		'category_row_count_tablet' => 3,
+		'category_row_count_mobile' => 2,
+		'product_layout'     => 'no-sidebar',
+		'product_image_width' => 6,
+		'products_pr_page'   => 20,
+		'disable_quick_view' => 1,
+		'product_box_category' => 0,
+		'equalize_product_box' => 0,
+		'product_hover'      => 'none',
+		'add_to_cart_icon'   => 'disabled',
+		'back_to_top'        => 1,
+	);
+	foreach ( $mods as $key => $value ) {
+		add_filter(
+			'theme_mod_' . $key,
+			static function () use ( $value ) {
+				return $value;
+			}
+		);
+	}
+}
+add_action( 'after_setup_theme', 'tps_theme_mod_defaults' );
+
+/**
+ * Body class hook for the TPS skin.
+ *
+ * @param string[] $classes Classes.
+ * @return string[]
+ */
+function tps_body_class( $classes ) {
+	$classes[] = 'tps';
+	return $classes;
+}
+add_filter( 'body_class', 'tps_body_class' );
+
+/**
+ * Hotline from the existing contact button plugin, then the old top bar.
+ *
+ * @return array{tel: string, label: string, note: string}
+ */
+function tps_hotline() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$cache = tps_header_hotline();
+	if ( '' === $cache['tel'] ) {
+		$phone = preg_replace( '/[^\d+]/', '', (string) get_option( 'pzf_phone' ) );
+		if ( '' !== $phone ) {
+			$cache = array(
+				'tel'   => $phone,
+				'label' => $phone,
+				'note'  => '',
+			);
+		}
+	}
+	return $cache;
+}
+
+/**
+ * Second sales number given by the shop owner.
+ *
+ * @return array{tel: string, label: string}
+ */
+function tps_phone_extra() {
+	return array(
+		'tel'   => '0981563126',
+		'label' => '098.156.3126',
+	);
+}
+
+/**
+ * True when the second number is the same as the main hotline, so lines that
+ * list both print it once.
+ *
+ * @return bool
+ */
+function tps_phone_extra_is_main() {
+	return preg_replace( '/\D/', '', tps_hotline()['tel'] ) === tps_phone_extra()['tel'];
+}
+
+/**
+ * Working hours given by the shop owner.
+ *
+ * @return string
+ */
+function tps_working_hours() {
+	return '8h00 - 22h00';
+}
+
+/**
+ * Shop Facebook page.
+ *
+ * @return string
+ */
+function tps_facebook_url() {
+	return 'https://www.facebook.com/profile.php?id=61584055304429';
+}
+
+/**
+ * Zalo link from the contact button plugin settings.
+ *
+ * @return string
+ */
+function tps_zalo_url() {
+	$zalo = preg_replace( '/[^\d]/', '', (string) get_option( 'pzf_zalo' ) );
+	return '' === $zalo ? '' : 'https://zalo.me/' . $zalo;
+}
+
+/**
+ * Render products with the WooCommerce/Flatsome loop card.
+ *
+ * @param array  $args    WP_Query args (post_type forced to product).
+ * @param string $classes Extra row classes, e.g. large-columns-5.
+ * @return string
+ */
+function tps_render_products( $args, $classes ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'post_type'           => 'product',
+			'post_status'         => 'publish',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'tax_query'           => array(),
+		)
+	);
+
+	$hidden = array( 'exclude-from-catalog' );
+	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+		$hidden[] = 'outofstock';
+	}
+	$args['tax_query'][] = array(
+		'taxonomy' => 'product_visibility',
+		'field'    => 'name',
+		'terms'    => $hidden,
+		'operator' => 'NOT IN',
+	);
+
+	$query = new WP_Query( $args );
+	if ( ! $query->have_posts() ) {
+		return '';
+	}
+
+	global $product;
+	$previous = $product;
+
+	ob_start();
+	wc_set_loop_prop( 'name', 'tps' );
+	wc_set_loop_prop( 'is_shortcode', true );
+	echo '<div class="products row row-collapse tps-grid ' . esc_attr( $classes ) . '">';
+	while ( $query->have_posts() ) {
+		$query->the_post();
+		$product = wc_get_product( get_the_ID() );
+		if ( $product instanceof WC_Product ) {
+			wc_get_template_part( 'content', 'product' );
+		}
+	}
+	echo '</div>';
+	wp_reset_postdata();
+	wc_reset_loop();
+	$product = $previous;
+
+	return (string) ob_get_clean();
+}
+
+/**
+ * Vietnamese "Trang chủ" in WooCommerce breadcrumbs.
+ *
+ * @param array $defaults Breadcrumb args.
+ * @return array
+ */
+function tps_breadcrumb_home( $defaults ) {
+	$defaults['home'] = __( 'Trang chủ', 'tienphuc-v2' );
+	return $defaults;
+}
+add_filter( 'woocommerce_breadcrumb_defaults', 'tps_breadcrumb_home' );
+
+/**
+ * Same label when the crumbs come from Rank Math or the Woo trail.
+ *
+ * @param array $crumbs Crumbs: [ label, url ] pairs.
+ * @return array
+ */
+function tps_breadcrumb_items( $crumbs ) {
+	if ( isset( $crumbs[0][0] ) && 'home' === strtolower( trim( (string) $crumbs[0][0] ) ) ) {
+		$crumbs[0][0] = __( 'Trang chủ', 'tienphuc-v2' );
+	}
+	return $crumbs;
+}
+add_filter( 'woocommerce_get_breadcrumb', 'tps_breadcrumb_items' );
+add_filter( 'rank_math/frontend/breadcrumb/items', 'tps_breadcrumb_items' );
+
+/**
+ * IDs of products on sale, published parents only.
+ *
+ * @return int[]
+ */
+function tps_sale_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$ids = function_exists( 'wc_get_product_ids_on_sale' ) ? array_values( array_filter( array_map( 'absint', wc_get_product_ids_on_sale() ), static function ( $id ) {
+			return 'product' === get_post_type( $id ) && 'publish' === get_post_status( $id );
+		} ) ) : array();
+	}
+	return $ids;
+}
+
+/**
+ * Shop name without the slogan part of the site title.
+ *
+ * @return string
+ */
+function tps_shop_name() {
+	$parts = preg_split( '/[\/|]/', get_bloginfo( 'name' ) );
+	return trim( $parts[0] );
+}
+
+/**
+ * Legacy card badges point at images this theme does not ship (404), and the
+ * new card does not show them.
+ */
+add_action(
+	'init',
+	static function () {
+		remove_action( 'flatsome_product_box_tools_top', 'product_banchay', 5 );
+		remove_action( 'woocommerce_before_shop_loop_item_title', 'product_uudaikhung', 5 );
+	},
+	20
+);
+
+/**
+ * Prices read "5.650.000 ₫" on the storefront. Admin screens keep the shop
+ * settings so price input is not affected.
+ */
+if ( ! is_admin() ) {
+	add_filter(
+		'wc_get_price_thousand_separator',
+		static function () {
+			return '.';
+		}
+	);
+	add_filter(
+		'wc_get_price_decimal_separator',
+		static function () {
+			return ',';
+		}
+	);
+	add_filter(
+		'woocommerce_price_format',
+		static function () {
+			return '%2$s&nbsp;%1$s';
+		}
+	);
+}
+
+/**
+ * Phone menu: search and categories only. Flatsome's default account,
+ * newsletter and social rows are dropped without changing the saved setting.
+ *
+ * @param mixed $elements Header element keys.
+ * @return mixed
+ */
+function tps_mobile_sidebar_elements( $elements ) {
+	if ( is_admin() || is_customize_preview() || ! is_array( $elements ) ) {
+		return $elements;
+	}
+	return array_values( array_diff( $elements, array( 'account', 'newsletter', 'social' ) ) );
+}
+add_filter( 'theme_mod_mobile_sidebar', 'tps_mobile_sidebar_elements', 20 );
+
+/**
+ * "Thêm vào giỏ hàng" opens the cart page, on list cards and product pages.
+ * Filter only, so the WooCommerce setting saved in the database is unchanged.
+ * "Mua ngay" still goes to checkout (flatsome-child redirect_to_checkout()).
+ */
+if ( ! is_admin() || wp_doing_ajax() ) {
+	add_filter(
+		'pre_option_woocommerce_cart_redirect_after_add',
+		static function () {
+			return 'yes';
+		}
+	);
+}

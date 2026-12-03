@@ -1,0 +1,35 @@
+/**
+ * Cart page: logo only on top, steps, one white box, navy actions.
+ */
+.tps.woocommerce-cart #main, .tps.woocommerce-cart #wrapper { background: var(--tps-page); }
+.tps-plainhead { background: var(--tps-page); }
+.tps-plainhead .container { padding-top: 22px; padding-bottom: 6px; }
+.tps-plainhead img { width: auto; height: 62px; }
+.tps.woocommerce-cart .checkout-page-title { padding: 0; }
+.tps.woocommerce-cart .checkout-page-title .page-title-inner { justify-content: flex-start; min-height: 0; padding-top: 6px; padding-bottom: 12px; }
+.tps.woocommerce-cart .checkout-page-title .flex-col { margin: 0; text-align: left; }
+.tps.woocommerce-cart .checkout-breadcrumbs { justify-content: flex-start; font-size: 16px; font-weight: 400; text-transform: none; }
+.tps.woocommerce-cart .checkout-breadcrumbs a.current::before { content: "\1F512"; margin-right: 6px; font-size: 13px; filter: grayscale(1); }
+.tps.woocommerce-cart .cart-container { padding-top: 0; }
+.tps.woocommerce-cart .woocommerce > .row { margin-right: auto; margin-left: auto; margin-bottom: 24px; padding: 14px 10px 0; border-radius: var(--tps-radius-box); background: #fff; }
+.tps.woocommerce-cart .cart-wrapper .cart-collaterals, .tps.woocommerce-cart .cart_totals { font-size: 14px; }
+.tps.woocommerce-cart .button.checkout-button, .tps.woocommerce-cart .return-to-shop .button { border-radius: var(--tps-radius); background-color: var(--tps-navy) !important; color: #fff; text-transform: none; }
+.tps.woocommerce-cart .continue-shopping .button { border-radius: var(--tps-radius); color: var(--tps-navy); text-transform: none; }
+.tps.woocommerce-cart .continue-shopping .button:hover { border-color: var(--tps-navy); background-color: var(--tps-navy); color: #fff; }
+.tps.woocommerce-cart .coupon .button { text-transform: none; }
+.tps.woocommerce-cart.tps-autocart .woocommerce-cart-form [name="update_cart"] { display: none; }
+.tps.woocommerce-cart .cart-empty, .tps.woocommerce-cart .return-to-shop { text-align: center; }
+.tps.woocommerce-cart .tps-footer-bar { text-align: center; }
+.tps.woocommerce-cart .tps-footer-bar__inner { justify-content: center; }
+.tps.woocommerce-cart th.product-quantity { white-space: nowrap; }
+
+/* Closer to the reference cart: wider box, larger totals column, square
+   full-width checkout button, product photo not cropped. */
+.tps.woocommerce-cart .woocommerce > .row { max-width: 1250px; padding: 20px 15px 10px; }
+@media (min-width: 850px) {
+	.tps.woocommerce-cart .woocommerce > .row > .col.large-7 { flex-basis: 56%; max-width: 56%; }
+	.tps.woocommerce-cart .woocommerce > .row > .cart-collaterals.large-5 { flex-basis: 44%; max-width: 44%; }
+}
+.tps.woocommerce-cart .woocommerce-cart-form .product-name a { color: #333; }
+.tps.woocommerce-cart .product-thumbnail img { width: 76px; height: auto; max-height: 76px; object-fit: contain; }
+.tps.woocommerce-cart .button.checkout-button { min-height: 39px; border-radius: 0; font-size: 15.5px; }

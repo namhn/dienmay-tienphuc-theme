@@ -1,0 +1,890 @@
+[
+ {
+  "id": 5622,
+  "name": "Máy giặt Inverter 12 kg Aqua AW12-B4377U1L(GN)",
+  "old_regular": "9900000",
+  "old_sale": "",
+  "new_regular": "9250000",
+  "new_sale": ""
+ },
+ {
+  "id": 5522,
+  "name": "MÁY GIẶT LG AI DD INVERTER 12 KG FX1412N5G",
+  "old_regular": "11100000",
+  "old_sale": "",
+  "new_regular": "10050000",
+  "new_sale": ""
+ },
+ {
+  "id": 5531,
+  "name": "MÁY GIẶT THÔNG MINH LG AI DD 15KG+ SẤY 8KG F2515RNTG",
+  "old_regular": "17800000",
+  "old_sale": "",
+  "new_regular": "17500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5550,
+  "name": "MÁY SẤY BƠM NHIỆT LG 10.5 KG DVHP50M",
+  "old_regular": "16350000",
+  "old_sale": "",
+  "new_regular": "14550000",
+  "new_sale": ""
+ },
+ {
+  "id": 5546,
+  "name": "MÁY SẤY BƠM NHIỆT LG 10.5 KG DVHP50W",
+  "old_regular": "16200000",
+  "old_sale": "",
+  "new_regular": "13900000",
+  "new_sale": ""
+ },
+ {
+  "id": 4045,
+  "name": "Máy Giặt LG Inverter 13kg FV1413S3WA",
+  "old_regular": "15500000",
+  "old_sale": "",
+  "new_regular": "12100000",
+  "new_sale": ""
+ },
+ {
+  "id": 876,
+  "name": "Máy Giặt LG Inverter 13kg FV1413S3WA Lồng Ngang",
+  "old_regular": "21000000",
+  "old_sale": "13590000",
+  "new_regular": "21000000",
+  "new_sale": "12100000"
+ },
+ {
+  "id": 5628,
+  "name": "Máy giặt Aqua Inverter 10 kg AW10-B4377U1L(GN)",
+  "old_regular": "8900000",
+  "old_sale": "",
+  "new_regular": "8200000",
+  "new_sale": ""
+ },
+ {
+  "id": 5634,
+  "name": "Máy giặt Aqua Inverter 10 kg AW10-BD4377U1L(GN)",
+  "old_regular": "9500000",
+  "old_sale": "",
+  "new_regular": "9400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5657,
+  "name": "Máy giặt Aqua Inverter 10 kg AW10-BP4959U1K(B)",
+  "old_regular": "6550000",
+  "old_sale": "",
+  "new_regular": "6450000",
+  "new_sale": ""
+ },
+ {
+  "id": 5664,
+  "name": "Máy giặt Aqua Inverter 12 kg AW12-B4959U1K(B)",
+  "old_regular": "9450000",
+  "old_sale": "",
+  "new_regular": "9350000",
+  "new_sale": ""
+ },
+ {
+  "id": 5671,
+  "name": "Máy giặt Aqua Inverter 12 kg AW12-BP4959U1K(B)",
+  "old_regular": "7450000",
+  "old_sale": "",
+  "new_regular": "7200000",
+  "new_sale": ""
+ },
+ {
+  "id": 5509,
+  "name": "Máy giặt Aqua Inverter 14 kg AWM14-B2158L(B)",
+  "old_regular": "6750000",
+  "old_sale": "",
+  "new_regular": "6350000",
+  "new_sale": ""
+ },
+ {
+  "id": 5585,
+  "name": "Máy giặt Aqua Inverter 16kg AWM16-B2158L(B)",
+  "old_regular": "8000000",
+  "old_sale": "",
+  "new_regular": "7250000",
+  "new_sale": ""
+ },
+ {
+  "id": 5813,
+  "name": "Máy giặt Casper 8.5 kg WT-85NG1",
+  "old_regular": "3650000",
+  "old_sale": "",
+  "new_regular": "3750000",
+  "new_sale": ""
+ },
+ {
+  "id": 5822,
+  "name": "Máy giặt Casper Inverter 10.5 kg WF-105VG5",
+  "old_regular": "5900000",
+  "old_sale": "",
+  "new_regular": "5200000",
+  "new_sale": ""
+ },
+ {
+  "id": 5818,
+  "name": "Máy giặt Casper Inverter 9.5 kg WF-95VG5",
+  "old_regular": "5450000",
+  "old_sale": "",
+  "new_regular": "5350000",
+  "new_sale": ""
+ },
+ {
+  "id": 5816,
+  "name": "Máy giặt Casper ProWash Inverter 8 kg WF-D8VWR1",
+  "old_regular": "5400000",
+  "old_sale": "",
+  "new_regular": "5500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5504,
+  "name": "Máy giặt Electrolux Inverter 10 kg EWF1025DQWB",
+  "old_regular": "7300000",
+  "old_sale": "",
+  "new_regular": "6950000",
+  "new_sale": ""
+ },
+ {
+  "id": 5369,
+  "name": "Máy giặt Electrolux Inverter giặt 13kg – sấy 9kg UltimateCare 500 EWW1343P5SC",
+  "old_regular": "15700000",
+  "old_sale": "",
+  "new_regular": "15200000",
+  "new_sale": ""
+ },
+ {
+  "id": 5498,
+  "name": "Máy giặt Electrolux UltimateCare 100 Inverter 9 kg EWF9025DQWB",
+  "old_regular": "6750000",
+  "old_sale": "",
+  "new_regular": "6400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5465,
+  "name": "Máy giặt Electrolux UltimateCare 300 Inverter 10 kg EWF1024D3SC",
+  "old_regular": "8900000",
+  "old_sale": "",
+  "new_regular": "8350000",
+  "new_sale": ""
+ },
+ {
+  "id": 5478,
+  "name": "Máy giặt Electrolux UltimateCare 500 Inverter 10 kg EWF1023P5SC",
+  "old_regular": "9700000",
+  "old_sale": "",
+  "new_regular": "9400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5471,
+  "name": "Máy giặt Electrolux UltimateCare 500 Inverter 10 kg EWF1023P5WC",
+  "old_regular": "8800000",
+  "old_sale": "",
+  "new_regular": "8500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5518,
+  "name": "Máy giặt Electrolux UltimateCare 500 Inverter 9 kg EWF9023P5SC",
+  "old_regular": "8700000",
+  "old_sale": "",
+  "new_regular": "8300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5484,
+  "name": "Máy giặt Electrolux UltimateCare 500 Inverter 9 kg EWF9023P5SC",
+  "old_regular": "8650000",
+  "old_sale": "",
+  "new_regular": "8300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5452,
+  "name": "Máy giặt Electrolux UltimateCare 700 Inverter 10 kg EWF1043R7SC",
+  "old_regular": "12600000",
+  "old_sale": "",
+  "new_regular": "11700000",
+  "new_sale": ""
+ },
+ {
+  "id": 5458,
+  "name": "Máy giặt Electrolux UltimateCare 700 Inverter 10 kg EWF1043R7WC",
+  "old_regular": "11200000",
+  "old_sale": "",
+  "new_regular": "11050000",
+  "new_sale": ""
+ },
+ {
+  "id": 5519,
+  "name": "Máy giặt Electrolux UltimateCare 700 Inverter 11 kg EWF1143R7SC",
+  "old_regular": "13700000",
+  "old_sale": "",
+  "new_regular": "13300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5445,
+  "name": "Máy giặt Electrolux UltimateCare 700 Inverter 11 kg EWF1143R7WC",
+  "old_regular": "12900000",
+  "old_sale": "",
+  "new_regular": "12500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5433,
+  "name": "Máy giặt Electrolux UltimateCare 900 Inverter 11 kg EWF1142R9SC",
+  "old_regular": "15850000",
+  "old_sale": "",
+  "new_regular": "15400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5755,
+  "name": "Máy giặt Hitachi Inverter 10.5 kg BD-1054HVOS",
+  "old_regular": "8000000",
+  "old_sale": "",
+  "new_regular": "7000000",
+  "new_sale": ""
+ },
+ {
+  "id": 5717,
+  "name": "Máy giặt Hitachi Inverter 10.5 kg LTL H0MVW0T GG",
+  "old_regular": "7300000",
+  "old_sale": "",
+  "new_regular": "7500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5700,
+  "name": "Máy giặt Hitachi Inverter 20kg SF-200ZHV GG",
+  "old_regular": "12400000",
+  "old_sale": "",
+  "new_regular": "12000000",
+  "new_sale": ""
+ },
+ {
+  "id": 5765,
+  "name": "Máy giặt Hitachi Inverter 9.5 kg BD-954HVOS",
+  "old_regular": "6500000",
+  "old_sale": "",
+  "new_regular": "5600000",
+  "new_sale": ""
+ },
+ {
+  "id": 5613,
+  "name": "Máy giặt Inverter 12 kg Aqua AW12-BD4377U1L(GN)",
+  "old_regular": "10800000",
+  "old_sale": "",
+  "new_regular": "10300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5775,
+  "name": "Máy giặt LG AI DD Inverter 10 kg FV1410S4M1 Lồng ngang",
+  "old_regular": "8350000",
+  "old_sale": "",
+  "new_regular": "7800000",
+  "new_sale": ""
+ },
+ {
+  "id": 5858,
+  "name": "Máy giặt LG AI DD Inverter FB1209S6M 9kg",
+  "old_regular": "6850000",
+  "old_sale": "",
+  "new_regular": "6400000",
+  "new_sale": ""
+ },
+ {
+  "id": 4047,
+  "name": "Máy giặt LG Inverter 12 kg FV1412S3B",
+  "old_regular": "14100000",
+  "old_sale": "9400000",
+  "new_regular": "14100000",
+  "new_sale": "9500000"
+ },
+ {
+  "id": 5861,
+  "name": "Máy giặt LG Inverter 9kg FB1209S6W1",
+  "old_regular": "6200000",
+  "old_sale": "",
+  "new_regular": "6250000",
+  "new_sale": ""
+ },
+ {
+  "id": 5245,
+  "name": "Máy giặt Samsung AI EcoBubble Inverter 12 kg WW12CG604DLBSV",
+  "old_regular": "8000000",
+  "old_sale": "",
+  "new_regular": "8850000",
+  "new_sale": ""
+ },
+ {
+  "id": 5319,
+  "name": "Máy giặt Samsung AI Ecobubble Inverter 11 kg WW11CGP44DSHSV",
+  "old_regular": "7800000",
+  "old_sale": "",
+  "new_regular": "7900000",
+  "new_sale": ""
+ },
+ {
+  "id": 5268,
+  "name": "Máy giặt Samsung Bespoke AI Inverter 14 kg WW14BB944DGBSV",
+  "old_regular": "11500000",
+  "old_sale": "",
+  "new_regular": "12000000",
+  "new_sale": ""
+ },
+ {
+  "id": 5278,
+  "name": "Máy giặt Samsung Bespoke AI Inverter 14 kg WW14BB944DGHSV",
+  "old_regular": "10800000",
+  "old_sale": "",
+  "new_regular": "11300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5212,
+  "name": "Máy giặt Samsung Inverter 10 kg WW10DB7U34GBSV",
+  "old_regular": "8250000",
+  "old_sale": "",
+  "new_regular": "7400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5198,
+  "name": "Máy giặt Samsung Inverter 10 kg WW10DG6U34LBSV",
+  "old_regular": "7600000",
+  "old_sale": "",
+  "new_regular": "7200000",
+  "new_sale": ""
+ },
+ {
+  "id": 5204,
+  "name": "Máy giặt Samsung Inverter 10kg WW10DB7U34GWSV",
+  "old_regular": "8050000",
+  "old_sale": "",
+  "new_regular": "8300000",
+  "new_sale": ""
+ },
+ {
+  "id": 5308,
+  "name": "Máy giặt Samsung Inverter 12 kg WW12CB944DGBSV",
+  "old_regular": "9100000",
+  "old_sale": "",
+  "new_regular": "8950000",
+  "new_sale": ""
+ },
+ {
+  "id": 5288,
+  "name": "Máy giặt Samsung Inverter 12 kg WW12CGC04DABSV",
+  "old_regular": "7700000",
+  "old_sale": "",
+  "new_regular": "7750000",
+  "new_sale": ""
+ },
+ {
+  "id": 5218,
+  "name": "Máy giặt Samsung Inverter 13 kg WA80F13S5BSV",
+  "old_regular": "7400000",
+  "old_sale": "",
+  "new_regular": "6950000",
+  "new_sale": ""
+ },
+ {
+  "id": 5330,
+  "name": "Máy giặt Samsung Inverter 14 kg WA14CG5886BVSV",
+  "old_regular": "8100000",
+  "old_sale": "",
+  "new_regular": "8000000",
+  "new_sale": ""
+ },
+ {
+  "id": 5232,
+  "name": "Máy giặt Samsung Inverter 15 kg WA80F15S5CSV",
+  "old_regular": "8150000",
+  "old_sale": "",
+  "new_regular": "7400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5350,
+  "name": "Máy giặt Samsung Inverter 9.5kg WW95TA046AX/SV",
+  "old_regular": "7050000",
+  "old_sale": "",
+  "new_regular": "6600000",
+  "new_sale": ""
+ },
+ {
+  "id": 5604,
+  "name": "Máy giặt cửa trên Aqua Inverter 12 Kg AWM12-BSR1K(BU)",
+  "old_regular": "8150000",
+  "old_sale": "",
+  "new_regular": "7450000",
+  "new_sale": ""
+ },
+ {
+  "id": 5375,
+  "name": "Máy giặt cửa ngang Electrolux Inverter UltimateCare 500 13kg EWF1343P5WC",
+  "old_regular": "12600000",
+  "old_sale": "",
+  "new_regular": "11700000",
+  "new_sale": ""
+ },
+ {
+  "id": 5383,
+  "name": "Máy giặt cửa ngang Electrolux UltimateCare 900 13kg EWF1342R9SC",
+  "old_regular": "18700000",
+  "old_sale": "",
+  "new_regular": "17700000",
+  "new_sale": ""
+ },
+ {
+  "id": 5599,
+  "name": "Máy giặt sấy Aqua Inverter giặt 10 kg – sấy 6 kg AWD10-BP4377U1L(GN)",
+  "old_regular": "10750000",
+  "old_sale": "",
+  "new_regular": "10500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5592,
+  "name": "Máy giặt sấy Aqua Inverter giặt 12 kg – sấy 7 kg AWD12-BD4377U1L(GN)",
+  "old_regular": "12900000",
+  "old_sale": "",
+  "new_regular": "12700000",
+  "new_sale": ""
+ },
+ {
+  "id": 5397,
+  "name": "Máy giặt sấy Electrolux Inverter EWW1343R7WC 13/9kg",
+  "old_regular": "19850000",
+  "old_sale": "",
+  "new_regular": "16500000",
+  "new_sale": ""
+ },
+ {
+  "id": 5424,
+  "name": "Máy giặt sấy Electrolux UltimateCare 300 Inverter giặt 9 kg – sấy 6 kg EWW9024P3WC",
+  "old_regular": "11200000",
+  "old_sale": "",
+  "new_regular": "10250000",
+  "new_sale": ""
+ },
+ {
+  "id": 5418,
+  "name": "Máy giặt sấy Electrolux UltimateCare 500 Inverter giặt 10 kg – sấy 7 kg EWW1023P5SC",
+  "old_regular": "13500000",
+  "old_sale": "",
+  "new_regular": "11550000",
+  "new_sale": ""
+ },
+ {
+  "id": 5410,
+  "name": "Máy giặt sấy Electrolux UltimateCare 500 Inverter giặt 11 kg – sấy 7 kg EWW1123P5WC",
+  "old_regular": "15300000",
+  "old_sale": "",
+  "new_regular": "12600000",
+  "new_sale": ""
+ },
+ {
+  "id": 5404,
+  "name": "Máy giặt sấy Electrolux UltimateCare 700 Inverter giặt 11 kg – sấy 7 kg EWW1143R7SC",
+  "old_regular": "17200000",
+  "old_sale": "",
+  "new_regular": "15050000",
+  "new_sale": ""
+ },
+ {
+  "id": 5734,
+  "name": "Máy giặt sấy Hitachi Inverter giặt 10.5 kg – sấy 7 kg BD-D1054HVOS",
+  "old_regular": "9800000",
+  "old_sale": "",
+  "new_regular": "8800000",
+  "new_sale": ""
+ },
+ {
+  "id": 5355,
+  "name": "Máy giặt sấy Samsung AI Inverter 11kg WD11T734DBX/SV",
+  "old_regular": "10000000",
+  "old_sale": "",
+  "new_regular": "10100000",
+  "new_sale": ""
+ },
+ {
+  "id": 5298,
+  "name": "Máy giặt sấy Samsung Bespoke AI Inverter giặt 14 kg – sấy 8 kg WD14BB944DGMSV",
+  "old_regular": "13800000",
+  "old_sale": "",
+  "new_regular": "14600000",
+  "new_sale": ""
+ },
+ {
+  "id": 5252,
+  "name": "Máy giặt sấy Samsung Bespoke Inverter giặt 12 kg – sấy 7 kg WD12DB7B85GBSV",
+  "old_regular": "13800000",
+  "old_sale": "",
+  "new_regular": "12050000",
+  "new_sale": ""
+ },
+ {
+  "id": 832,
+  "name": "Máy sấy Casper 7.2Kg TD-72VWD Lồng Ngang",
+  "old_regular": "6900000",
+  "old_sale": "4500000",
+  "new_regular": "6900000",
+  "new_sale": "4400000"
+ },
+ {
+  "id": 5869,
+  "name": "Máy sấy Heatpump Electrolux 8 kg EDH803J5SC UltimateCare 500 màu xám đen",
+  "old_regular": "15800000",
+  "old_sale": "",
+  "new_regular": "15400000",
+  "new_sale": ""
+ },
+ {
+  "id": 5866,
+  "name": "Máy sấy Heatpump Electrolux 8 kg EDH803J5WC UltimateCare 500 màu trắng",
+  "old_regular": "14850000",
+  "old_sale": "",
+  "new_regular": "14550000",
+  "new_sale": ""
+ },
+ {
+  "id": 5640,
+  "name": "Máy sấy thông hơi Aqua 8 kg AQH-V800H.SS",
+  "old_regular": "6150000",
+  "old_sale": "",
+  "new_regular": "5750000",
+  "new_sale": ""
+ },
+ {
+  "id": 5794,
+  "name": "Máy sấy thông hơi Electrolux UltimateCare 8 kg EDV804H3WC",
+  "old_regular": "8300000",
+  "old_sale": "",
+  "new_regular": "7800000",
+  "new_sale": ""
+ },
+ {
+  "id": 5799,
+  "name": "Máy sấy thông hơi Electrolux UltimateCare 9 kg EDS904N3SC",
+  "old_regular": "10800000",
+  "old_sale": "",
+  "new_regular": "10750000",
+  "new_sale": ""
+ },
+ {
+  "id": 5796,
+  "name": "Máy sấy thông hơi Electrolux UltimateCare 9 kg EDV904H3WC",
+  "old_regular": "8990000",
+  "old_sale": "",
+  "new_regular": "8550000",
+  "new_sale": ""
+ },
+ {
+  "id": 5797,
+  "name": "Máy sấy thông hơi Electrolux UltimateCare 9 kg EDV904N3SC",
+  "old_regular": "9500000",
+  "old_sale": "",
+  "new_regular": "9400000",
+  "new_sale": ""
+ },
+ {
+  "id": 701,
+  "name": "Google Tivi Sony 2K 32 inch KD-32W830K",
+  "old_regular": "8900000",
+  "old_sale": "7800000",
+  "new_regular": "8900000",
+  "new_sale": "6900000"
+ },
+ {
+  "id": 4671,
+  "name": "Google Tivi Sony 4K 85 inch KD-85X85K Mới 2022",
+  "old_regular": "69900000",
+  "old_sale": "38500000",
+  "new_regular": "69900000",
+  "new_sale": "31400000"
+ },
+ {
+  "id": 4653,
+  "name": "Smart Tivi 4K Sony XR-85X90K 85 inch Android TV Mới 2022",
+  "old_regular": "45500000",
+  "old_sale": "",
+  "new_regular": "37000000",
+  "new_sale": ""
+ },
+ {
+  "id": 2944,
+  "name": "Smart Tivi Casper 55 Inch 55UG6100",
+  "old_regular": "12000000",
+  "old_sale": "8450000",
+  "new_regular": "12000000",
+  "new_sale": "7590000"
+ },
+ {
+  "id": 4525,
+  "name": "Smart Tivi OLED LG 4K 65 inch 65G2PSA Mới 2022",
+  "old_regular": "84900000",
+  "old_sale": "49990000",
+  "new_regular": "84900000",
+  "new_sale": "54000000"
+ },
+ {
+  "id": 746,
+  "name": "Smart Tivi Sony LED 4K 43 inch KD-43X80J",
+  "old_regular": "18280000",
+  "old_sale": "0",
+  "new_regular": "18280000",
+  "new_sale": "14300000"
+ },
+ {
+  "id": 1551,
+  "name": "Tủ Lạnh Aqua 283 Lít Inverter AQR-T299FA(FB) (2 cánh)",
+  "old_regular": "7790000",
+  "old_sale": "6550000",
+  "new_regular": "7790000",
+  "new_sale": "6590000"
+ },
+ {
+  "id": 1473,
+  "name": "Tủ Lạnh Aqua 480 Lít Inverter AQR-S480XA(SG) (2 cánh)",
+  "old_regular": "20000000",
+  "old_sale": "12080000",
+  "new_regular": "20000000",
+  "new_sale": "11650000"
+ },
+ {
+  "id": 1443,
+  "name": "Tủ Lạnh Aqua 541 Lít Inverter AQR-S541XA(BL) (2 cánh)",
+  "old_regular": "21000000",
+  "old_sale": "13890000",
+  "new_regular": "21000000",
+  "new_sale": "12650000"
+ },
+ {
+  "id": 2151,
+  "name": "Tủ Lạnh Hitachi 569 Lít Inverter R-MX800GVGV0 GBK (3 cánh)",
+  "old_regular": "62000000",
+  "old_sale": "48400000",
+  "new_regular": "62000000",
+  "new_sale": "50000000"
+ },
+ {
+  "id": 2133,
+  "name": "Tủ Lạnh Hitachi 569 Lít Inverter R-MY800GVGV0(D) MIR (3 cánh)",
+  "old_regular": "98000000",
+  "old_sale": "62560000",
+  "new_regular": "98000000",
+  "new_sale": "54500000"
+ },
+ {
+  "id": 2118,
+  "name": "Tủ Lạnh Hitachi 735 Lít Inverter R-ZX740KV X (6 Cánh)",
+  "old_regular": "162000000",
+  "old_sale": "107170000",
+  "new_regular": "162000000",
+  "new_sale": "82000000"
+ },
+ {
+  "id": 2022,
+  "name": "Tủ Lạnh LG 335 Lít Inverter GN-M332BL (2 cánh)",
+  "old_regular": "13990000",
+  "old_sale": "9000000",
+  "new_regular": "13990000",
+  "new_sale": "7690000"
+ },
+ {
+  "id": 1976,
+  "name": "Tủ Lạnh LG 374 Lít Inverter GN-D372PSA (2 cánh)",
+  "old_regular": "17490000",
+  "old_sale": "10990000",
+  "new_regular": "17490000",
+  "new_sale": "8650000"
+ },
+ {
+  "id": 1957,
+  "name": "Tủ Lạnh LG 394 Lít Inverter GN-D392PSA (2 cánh)",
+  "old_regular": "12490000",
+  "old_sale": "9800000",
+  "new_regular": "12490000",
+  "new_sale": "9200000"
+ },
+ {
+  "id": 1647,
+  "name": "Tủ Lạnh Samsung 488 Lít Inverter RF48A4000B4/SV (4 cánh)",
+  "old_regular": "17000000",
+  "old_sale": "14500000",
+  "new_regular": "17000000",
+  "new_sale": "14650000"
+ },
+ {
+  "id": 1633,
+  "name": "Tủ Lạnh Samsung 488 Lít Inverter RF48A4010B4/SV (4 cánh)",
+  "old_regular": "20000000",
+  "old_sale": "16600000",
+  "new_regular": "20000000",
+  "new_sale": "15850000"
+ },
+ {
+  "id": 1798,
+  "name": "Tủ Lạnh Samsung Inverter 216 Lít RT20HAR8DBU/SV (2 Cánh)",
+  "old_regular": "7000000",
+  "old_sale": "5200000",
+  "new_regular": "7000000",
+  "new_sale": "5000000"
+ },
+ {
+  "id": 1616,
+  "name": "Tủ Lạnh Samsung Inverter 660 Lít RS64R53012C/SV (2 Cánh)",
+  "old_regular": "44000000",
+  "old_sale": "29270000",
+  "new_regular": "44000000",
+  "new_sale": "25450000"
+ },
+ {
+  "id": 1239,
+  "name": "Tủ Lạnh Toshiba 249 Lít Inverter GR-RT325WE-PMV(06)-MG (2 cánh)",
+  "old_regular": "8940000",
+  "old_sale": "6600000",
+  "new_regular": "8940000",
+  "new_sale": "6550000"
+ },
+ {
+  "id": 1224,
+  "name": "Tủ Lạnh Toshiba 311 Lít Inverter GR-RT395WE-PMV(06)-MG (2 cánh)",
+  "old_regular": "11990000",
+  "old_sale": "8600000",
+  "new_regular": "11990000",
+  "new_sale": "8000000"
+ },
+ {
+  "id": 1213,
+  "name": "Tủ Lạnh Toshiba 511 Lít Inverter GR-RF610WE-PGV(22)-XK (4 cánh)",
+  "old_regular": "32000000",
+  "old_sale": "17610000",
+  "new_regular": "32000000",
+  "new_sale": "15500000"
+ },
+ {
+  "id": 1590,
+  "name": "Tủ lạnh Aqua 130L AQR-T150FA(BS) (2 cánh)",
+  "old_regular": "6000000",
+  "old_sale": "4100000",
+  "new_regular": "6000000",
+  "new_sale": "4150000"
+ },
+ {
+  "id": 1499,
+  "name": "Tủ lạnh Aqua 340L Inverter AQR-T359MA(GB) (2 cánh)",
+  "old_regular": "9580000",
+  "old_sale": "",
+  "new_regular": "8300000",
+  "new_sale": ""
+ },
+ {
+  "id": 1483,
+  "name": "Tủ lạnh Aqua 350L Inverter AQR-IW378EB(BS) (2 cánh)",
+  "old_regular": "10940000",
+  "old_sale": "",
+  "new_regular": "9050000",
+  "new_sale": ""
+ },
+ {
+  "id": 1513,
+  "name": "Tủ lạnh Aqua 373L Inverter AQR-T389FA(WBS) (2 cánh)",
+  "old_regular": "14000000",
+  "old_sale": "9520000",
+  "new_regular": "14000000",
+  "new_sale": "8800000"
+ },
+ {
+  "id": 1489,
+  "name": "Tủ lạnh Aqua 374L Inverter AQR-T389FA(WGB) (2 cánh)",
+  "old_regular": "14000000",
+  "old_sale": "10500000",
+  "new_regular": "14000000",
+  "new_sale": "8800000"
+ },
+ {
+  "id": 1595,
+  "name": "Tủ lạnh Aqua 90L AQR-D100FA(BS) (1 cánh)",
+  "old_regular": "6990000",
+  "old_sale": "3100000",
+  "new_regular": "6990000",
+  "new_sale": "3350000"
+ },
+ {
+  "id": 1429,
+  "name": "Tủ lạnh Aqua Inverter 524 lít AQR-SW541XA(BL)",
+  "old_regular": "16870000",
+  "old_sale": "",
+  "new_regular": "13100000",
+  "new_sale": ""
+ },
+ {
+  "id": 2227,
+  "name": "Tủ lạnh Hitachi 563 lít Inverter R-FW650PGV8 GBK (4 Cánh)",
+  "old_regular": "29000000",
+  "old_sale": "17450000",
+  "new_regular": "29000000",
+  "new_sale": "16000000"
+ },
+ {
+  "id": 2208,
+  "name": "Tủ lạnh Hitachi 586 lít Inverter R-FW690PGV7X GBK (4 Cánh)",
+  "old_regular": "42000000",
+  "old_sale": "27100000",
+  "new_regular": "42000000",
+  "new_sale": "20900000"
+ },
+ {
+  "id": 2202,
+  "name": "Tủ lạnh Hitachi Inverter 569 lít R-WB640PGV1 (GCK)",
+  "old_regular": "25000000",
+  "old_sale": "",
+  "new_regular": "24200000",
+  "new_sale": ""
+ },
+ {
+  "id": 1941,
+  "name": "Tủ lạnh LG Inverter 547 Lít GN-L702GB (2 Cánh)",
+  "old_regular": "20000000",
+  "old_sale": "12950000",
+  "new_regular": "20000000",
+  "new_sale": "14300000"
+ },
+ {
+  "id": 4016,
+  "name": "Tủ lạnh Samsung Inverter 488 lít RF48A4000B4/SV",
+  "old_regular": "15990000",
+  "old_sale": "",
+  "new_regular": "14650000",
+  "new_sale": ""
+ },
+ {
+  "id": 1642,
+  "name": "Tủ lạnh Samsung Inverter 488 lít RF48A4010M9/SV",
+  "old_regular": "26000000",
+  "old_sale": "17390000",
+  "new_regular": "26000000",
+  "new_sale": "14800000"
+ },
+ {
+  "id": 1406,
+  "name": "Tủ mát Sanaky 700 lít VH8009HP",
+  "old_regular": "24900000",
+  "old_sale": "21390000",
+  "new_regular": "24900000",
+  "new_sale": "19850000"
+ }
+]

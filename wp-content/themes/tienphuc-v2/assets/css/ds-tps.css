@@ -1,0 +1,93 @@
+/**
+ * Design tokens. See docs/design-system-v2.md.
+ */
+
+:root {
+	--tps-navy: #2d3877;
+	--tps-navy-deep: #4d4d4d;
+	--tps-price: #dd3333;
+	--tps-text: #333333;
+	--tps-muted: #666666;
+	--tps-search-icon: #999999;
+	--tps-promo-sub: #d6dcff;
+	--tps-fab-red: #ff3333;
+	--tps-fab-ping: rgba(238, 46, 36, 0.2);
+	--tps-cta: #94000e;
+	--tps-footer-bg: #282828;
+	--tps-surface: #ffffff;
+	--tps-page: #f1f1f1;
+	--tps-line: #e8e8e8;
+	--tps-footer-text: #f1f1f1;
+	--tps-container: 1200px;
+	--tps-header-height: 194px;
+	--tps-header-main: 100px;
+	--tps-header-bottom: 50px;
+	--tps-cat-width: 250px;
+	--tps-radius: 5px;
+	--tps-radius-box: 8px;
+	--tps-font: Inter, -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+	--tps-font-size: 16px;
+	--tps-font-size-sm: 14px;
+	--tps-font-size-xs: 12px;
+}
+
+body.tps {
+	font-family: var(--tps-font);
+	font-size: var(--tps-font-size);
+	color: var(--tps-text);
+}
+
+.tps h1,
+.tps h2,
+.tps h3,
+.tps h4,
+.tps .nav > li > a,
+.tps .button,
+.tps button,
+.tps input,
+.tps select,
+.tps textarea {
+	font-family: var(--tps-font);
+}
+
+.tps #main {
+	background: var(--tps-page);
+}
+
+.tps-container {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--tps-container);
+	margin: 0 auto;
+	padding: 0 15px;
+}
+
+@media (min-width: 1230px) {
+	.tps-container {
+		padding: 0;
+	}
+}
+
+/* Price — sale amount red/bold, old price grey (TPS card). */
+.tps .price .woocommerce-Price-amount,
+.tps .price ins .woocommerce-Price-amount {
+	color: var(--tps-price);
+	font-weight: 700;
+}
+
+.tps .price del,
+.tps .price del .woocommerce-Price-amount {
+	color: var(--tps-text);
+	font-weight: 400;
+	opacity: 0.7;
+}
+
+.tps .price ins {
+	text-decoration: none;
+}
+
+.tps .tps-breadcrumbs {
+	padding: 10px 0;
+	font-size: var(--tps-font-size-sm);
+	background: var(--tps-page);
+}

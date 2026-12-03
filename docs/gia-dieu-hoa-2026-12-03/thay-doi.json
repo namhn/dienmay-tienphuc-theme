@@ -1,0 +1,458 @@
+[
+ {
+  "id": 3821,
+  "name": "Điều hòa LG Inverter 1 chiều 21500 BTU V24ENF",
+  "old_regular": "20000000",
+  "old_sale": "15790000",
+  "new_regular": "20000000",
+  "new_sale": "15690000"
+ },
+ {
+  "id": 3816,
+  "name": "Điều hòa LG inverter 1 chiều 24000 BTU V24API1",
+  "old_regular": "23140000",
+  "old_sale": "18400000",
+  "new_regular": "23140000",
+  "new_sale": "17850000"
+ },
+ {
+  "id": 3783,
+  "name": "Điều hòa Gree 2 chiều 24000 BTU GWH24IE-K3N9B2D",
+  "old_regular": "20650000",
+  "old_sale": "",
+  "new_regular": "18800000",
+  "new_sale": ""
+ },
+ {
+  "id": 3769,
+  "name": "Điều hòa Mitsubishi Heavy inverter 1 chiều 18000 BTU SRK/SRC18YW-W5",
+  "old_regular": "23500000",
+  "old_sale": "17820000",
+  "new_regular": "23500000",
+  "new_sale": "17300000"
+ },
+ {
+  "id": 3764,
+  "name": "Điều hòa Mitsubishi Heavy Inverter 1 chiều 18000 BTU SRK/SRC18YXP-W5",
+  "old_regular": "19200000",
+  "old_sale": "17840000",
+  "new_regular": "19200000",
+  "new_sale": "17800000"
+ },
+ {
+  "id": 3759,
+  "name": "Điều hòa Mitsubishi Heavy Inverter 2 chiều 18000 BTU SRK/SRC45ZSPS-S5",
+  "old_regular": "25700000",
+  "old_sale": "18340000",
+  "new_regular": "25700000",
+  "new_sale": "18000000"
+ },
+ {
+  "id": 3755,
+  "name": "Điều hòa Mitsubishi Heavy 1 chiều 24000 BTU SRK/SRC24CS-S5",
+  "old_regular": "24200000",
+  "old_sale": "18450000",
+  "new_regular": "24200000",
+  "new_sale": "18200000"
+ },
+ {
+  "id": 3751,
+  "name": "Điều hòa Mitsubishi Heavy Inverter 1 Chiều 24000 BTU SRK/SRC24YW-W5",
+  "old_regular": "28000000",
+  "old_sale": "22300000",
+  "new_regular": "28000000",
+  "new_sale": "22050000"
+ },
+ {
+  "id": 3690,
+  "name": "Điều hòa Casper 1 chiều 9000 BTU LC-09FS32",
+  "old_regular": "7850000",
+  "old_sale": "4700000",
+  "new_regular": "7850000",
+  "new_sale": "5150000"
+ },
+ {
+  "id": 3588,
+  "name": "Điều hòa tủ đứng Funiki 2 chiều 27000 BTU FH27",
+  "old_regular": "20200000",
+  "old_sale": "",
+  "new_regular": "20400000",
+  "new_sale": ""
+ },
+ {
+  "id": 3584,
+  "name": "Điều hòa tủ đứng Funiki 1 chiều 100000 BTU FC100",
+  "old_regular": "57000000",
+  "old_sale": "",
+  "new_regular": "56600000",
+  "new_sale": ""
+ },
+ {
+  "id": 3583,
+  "name": "Điều hòa tủ đứng Funiki 2 chiều 100000 BTU FH100",
+  "old_regular": "61700000",
+  "old_sale": "",
+  "new_regular": "61300000",
+  "new_sale": ""
+ },
+ {
+  "id": 3581,
+  "name": "Điều hòa tủ đứng Funiki 1 chiều 50000 BTU FC50",
+  "old_regular": "28800000",
+  "old_sale": "",
+  "new_regular": "28700000",
+  "new_sale": ""
+ },
+ {
+  "id": 3580,
+  "name": "Điều hòa tủ đứng Funiki 2 chiều 50000 BTU FH50",
+  "old_regular": "31000000",
+  "old_sale": "",
+  "new_regular": "31700000",
+  "new_sale": ""
+ },
+ {
+  "id": 3578,
+  "name": "Điều hòa tủ đứng Funiki 1 chiều 27000 BTU FC27",
+  "old_regular": "18500000",
+  "old_sale": "",
+  "new_regular": "18850000",
+  "new_sale": ""
+ },
+ {
+  "id": 3576,
+  "name": "Điều hòa tủ đứng Funiki 1 chiều 36000 BTU FC36",
+  "old_regular": "24700000",
+  "old_sale": "",
+  "new_regular": "24850000",
+  "new_sale": ""
+ },
+ {
+  "id": 3534,
+  "name": "Điều hòa tủ đứng Casper 1 Chiều 18.000 BTU (FC-18TL22)",
+  "old_regular": "19000000",
+  "old_sale": "",
+  "new_regular": "16200000",
+  "new_sale": ""
+ },
+ {
+  "id": 3364,
+  "name": "Điều hòa âm trần cassette Casper 2 chiều 18000 BTU (CH-18TL22)",
+  "old_regular": "21000000",
+  "old_sale": "19683000",
+  "new_regular": "21000000",
+  "new_sale": "16900000"
+ },
+ {
+  "id": 3344,
+  "name": "Điều hòa âm trần cassette Casper 2 chiều 36.000 BTU (CH-36TL22)",
+  "old_regular": "31000000",
+  "old_sale": "30385000",
+  "new_regular": "31000000",
+  "new_sale": "27500000"
+ },
+ {
+  "id": 1198,
+  "name": "Điều hòa Funiki 2 chiều Inverter 24000 BTU HIH24TMU",
+  "old_regular": "16650000",
+  "old_sale": "14430000",
+  "new_regular": "16650000",
+  "new_sale": "13350000"
+ },
+ {
+  "id": 1196,
+  "name": "Điều hòa Funiki 1 chiều Inverter 24000 BTU HIC24TMU",
+  "old_regular": "15100000",
+  "old_sale": "13750000",
+  "new_regular": "15100000",
+  "new_sale": "13350000"
+ },
+ {
+  "id": 1194,
+  "name": "Điều hòa Funiki 1 chiều 24000 BTU HSC24TMU",
+  "old_regular": "13050000",
+  "old_sale": "12330000",
+  "new_regular": "13050000",
+  "new_sale": "11600000"
+ },
+ {
+  "id": 1192,
+  "name": "Điều hòa Funiki 2 chiều 24000 BTU HSH24TMU",
+  "old_regular": "14100000",
+  "old_sale": "12700000",
+  "new_regular": "14100000",
+  "new_sale": "12150000"
+ },
+ {
+  "id": 1190,
+  "name": "Điều hòa Funiki 2 chiều 18000 BTU HSH18TMU",
+  "old_regular": "10700000",
+  "old_sale": "9780000",
+  "new_regular": "10700000",
+  "new_sale": "9150000"
+ },
+ {
+  "id": 1188,
+  "name": "Điều hòa Funiki 2 chiều Inverter 18000 BTU HIH18TMU",
+  "old_regular": "15000000",
+  "old_sale": "12370000",
+  "new_regular": "15000000",
+  "new_sale": "11400000"
+ },
+ {
+  "id": 1185,
+  "name": "Điều hòa Funiki 1 chiều 18000 BTU HSC18TMU",
+  "old_regular": "9950000",
+  "old_sale": "9120000",
+  "new_regular": "9950000",
+  "new_sale": "8400000"
+ },
+ {
+  "id": 1182,
+  "name": "Điều hòa Funiki 1 chiều Inverter 18000 BTU HIC18TMU",
+  "old_regular": "11350000",
+  "old_sale": "10570000",
+  "new_regular": "11350000",
+  "new_sale": "9750000"
+ },
+ {
+  "id": 1180,
+  "name": "Điều hòa Funiki 2 chiều Inverter 12000 BTU HIH12TMU",
+  "old_regular": "10000000",
+  "old_sale": "8550000",
+  "new_regular": "10000000",
+  "new_sale": "7950000"
+ },
+ {
+  "id": 1178,
+  "name": "Điều hòa Funiki 2 chiều 12000 BTU HSH12TMU",
+  "old_regular": "7250000",
+  "old_sale": "6400000",
+  "new_regular": "7250000",
+  "new_sale": "6100000"
+ },
+ {
+  "id": 1176,
+  "name": "Điều hòa Funiki 1 chiều 12000 BTU HSC12TMU",
+  "old_regular": "6650000",
+  "old_sale": "5810000",
+  "new_regular": "6650000",
+  "new_sale": "5550000"
+ },
+ {
+  "id": 1174,
+  "name": "Điều hòa Funiki 1 chiều Inverter 12000 BTU HIC12TMU",
+  "old_regular": "8980000",
+  "old_sale": "6520000",
+  "new_regular": "8980000",
+  "new_sale": "6050000"
+ },
+ {
+  "id": 1169,
+  "name": "Điều hòa Funiki 2 chiều Inverter 9000 BTU HIH09TMU",
+  "old_regular": "8650000",
+  "old_sale": "7270000",
+  "new_regular": "8650000",
+  "new_sale": "6600000"
+ },
+ {
+  "id": 1165,
+  "name": "Điều hòa Funiki 2 chiều 9000 BTU HSH10TMU",
+  "old_regular": "6150000",
+  "old_sale": "5400000",
+  "new_regular": "6150000",
+  "new_sale": "5050000"
+ },
+ {
+  "id": 1162,
+  "name": "Điều hòa Funiki 1 chiều 9000 BTU HSC09TMU",
+  "old_regular": "6490000",
+  "old_sale": "4700000",
+  "new_regular": "6490000",
+  "new_sale": "4550000"
+ },
+ {
+  "id": 1157,
+  "name": "Điều hòa Funiki 1 chiều Inverter 9000 BTU HIC09TMU",
+  "old_regular": "7050000",
+  "old_sale": "5580000",
+  "new_regular": "7050000",
+  "new_sale": "5000000"
+ },
+ {
+  "id": 1144,
+  "name": "Điều hòa Panasonic Inverter 1 chiều 24000 BTU CU/CS-XPU24XKH-8",
+  "old_regular": "33250000",
+  "old_sale": "24250000",
+  "new_regular": "33250000",
+  "new_sale": "24400000"
+ },
+ {
+  "id": 1091,
+  "name": "Điều hòa Panasonic 1 chiều 9040 BTU N9WKH-8",
+  "old_regular": "10900000",
+  "old_sale": "7650000",
+  "new_regular": "10900000",
+  "new_sale": "7850000"
+ },
+ {
+  "id": 1059,
+  "name": "Điều hòa Daikin Inverter 1 chiều 21000 BTU FTKQ60SVMV/RKQ60SVMV",
+  "old_regular": "32500000",
+  "old_sale": "24000000",
+  "new_regular": "32500000",
+  "new_sale": "22500000"
+ },
+ {
+  "id": 1040,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 21000 BTU FTKZ60VVMV",
+  "old_regular": "41890000",
+  "old_sale": "35800000",
+  "new_regular": "41890000",
+  "new_sale": "34350000"
+ },
+ {
+  "id": 1038,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 25000 BTU FTKZ71VVMV",
+  "old_regular": "47920000",
+  "old_sale": "40350000",
+  "new_regular": "47920000",
+  "new_sale": "39050000"
+ },
+ {
+  "id": 1025,
+  "name": "Điều hòa Daikin Inverter 2 chiều 18.000BTU FTXV50QVMV/RXV50QVMV",
+  "old_regular": "32100000",
+  "old_sale": "24500000",
+  "new_regular": "32100000",
+  "new_sale": "21050000"
+ },
+ {
+  "id": 1015,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 18000 BTU FTKZ50VVMV",
+  "old_regular": "32090000",
+  "old_sale": "27700000",
+  "new_regular": "32090000",
+  "new_sale": "26350000"
+ },
+ {
+  "id": 1000,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 12000 BTU FTKZ35VVMV",
+  "old_regular": "21090000",
+  "old_sale": "17850000",
+  "new_regular": "21090000",
+  "new_sale": "17300000"
+ },
+ {
+  "id": 991,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 9000 BTU FTKY25WMVMV",
+  "old_regular": "13290000",
+  "old_sale": "12000000",
+  "new_regular": "13290000",
+  "new_sale": "10700000"
+ },
+ {
+  "id": 966,
+  "name": "Điều hòa Daikin Inverter 1 Chiều 9000 BTU FTKZ25VVMV",
+  "old_regular": "17400000",
+  "old_sale": "14850000",
+  "new_regular": "17400000",
+  "new_sale": "14400000"
+ },
+ {
+  "id": 965,
+  "name": "Điều hòa Casper 1 chiều 24000 BTU SC-24FS33",
+  "old_regular": "14000000",
+  "old_sale": "12800000",
+  "new_regular": "14000000",
+  "new_sale": "12000000"
+ },
+ {
+  "id": 958,
+  "name": "Điều hòa Casper Inverter 2 chiều 24000 BTU GH-24IS33",
+  "old_regular": "21010000",
+  "old_sale": "16900000",
+  "new_regular": "21010000",
+  "new_sale": "15150000"
+ },
+ {
+  "id": 950,
+  "name": "Điều hòa Casper Inverter 1 chiều 18000 BTU GC-18IS33",
+  "old_regular": "15990000",
+  "old_sale": "12500000",
+  "new_regular": "15990000",
+  "new_sale": "9450000"
+ },
+ {
+  "id": 910,
+  "name": "Điều hòa Casper Inverter 2 chiều 9000 BTU GH-09IS33",
+  "old_regular": "8000000",
+  "old_sale": "6850000",
+  "new_regular": "8000000",
+  "new_sale": "6500000"
+ },
+ {
+  "id": 3799,
+  "name": "Điều hòa Gree Inverter 1 chiều 12000 BTU GWC12PB-K3D0P4",
+  "old_regular": "17530000",
+  "old_sale": "",
+  "new_regular": "8100000",
+  "new_sale": ""
+ },
+ {
+  "id": 3567,
+  "name": "Điều hòa tủ đứng Nagakawa 2 chiều 50000 BTU NP-A50DH+",
+  "old_regular": "34700000",
+  "old_sale": "",
+  "new_regular": "14200000",
+  "new_sale": ""
+ },
+ {
+  "id": 3563,
+  "name": "Điều hòa tủ đứng Nagakawa 2 chiều 28000 BTU NP-A28DH+",
+  "old_regular": "20900000",
+  "old_sale": "",
+  "new_regular": "12250000",
+  "new_sale": ""
+ },
+ {
+  "id": 3460,
+  "name": "Điều Hòa Tủ Đứng LG 1 Chiều Inverter 98.000BTU APUQ100LFA0/APNQ100LFA0 (3 pha)",
+  "old_regular": "76500000",
+  "old_sale": "",
+  "new_regular": "80200000",
+  "new_sale": ""
+ },
+ {
+  "id": 960,
+  "name": "Điều hòa Casper inverter 22.000 BTU 1 chiều HC-24IA32",
+  "old_regular": "17100000",
+  "old_sale": "15600000",
+  "new_regular": "17100000",
+  "new_sale": "13100000"
+ },
+ {
+  "id": 952,
+  "name": "Điều hòa Casper Inverter 1 chiều 18000 BTU MC-18IS33",
+  "old_regular": "13950000",
+  "old_sale": "12500000",
+  "new_regular": "13950000",
+  "new_sale": "8850000"
+ },
+ {
+  "id": 3261,
+  "name": "Điều Hòa Âm Trần Cassette Daikin Inverter 1 Chiều 34000 BTU FCFC100DVM/RZFC100DVM+BRC2E61+BYCQ125EAF Điều Khiển Dây",
+  "old_regular": "38900000",
+  "old_sale": "",
+  "new_regular": "38400000",
+  "new_sale": ""
+ },
+ {
+  "id": 3255,
+  "name": "Điều Hòa Âm Trần Cassette Daikin Inverter 1 Chiều 34000 BTU FCFC100DVM/RZFC100DVM+BRC7F635F9+BYCQ125EAF Điều Khiển Không Dây",
+  "old_regular": "40200000",
+  "old_sale": "",
+  "new_regular": "38400000",
+  "new_sale": ""
+ }
+]

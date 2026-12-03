@@ -1,0 +1,98 @@
+/**
+ * Type scale, matched to the sizes measured on the reference layout.
+ * Loaded last. Smallest text is 12px.
+ */
+:root {
+	--fs-xs: 12px;
+	--fs-chip: 12.8px;
+	--fs-sm: 13.6px;
+	--fs-md: 14.4px;
+	--fs-base: 16px;
+	--fs-price: 18px;
+	--fs-lg: 20px;
+	--fs-xl: 24px;
+	--fs-2xl: 28px;
+}
+
+body.tps, .tps h1, .tps h2, .tps h3, .tps h4, .tps h5, .tps button, .tps input, .tps select, .tps textarea, .tps .nav > li > a {
+	font-family: var(--tps-font);
+}
+
+/* Header */
+.tps .tps-campaign__inner { font-size: var(--fs-md); }
+.tps .tps-campaign__btn { font-size: var(--fs-chip); }
+.tps .tps-header__search .search-field { font-size: var(--fs-sm); }
+.tps .tps-header__hotline, .tps .tps-header__cart { font-size: var(--fs-chip); }
+.tps .tps-catnav__title, .tps .tps-links a { font-size: var(--fs-md); }
+.tps .tps-cats__list > .menu-item > a { font-size: 14.4px; font-weight: 400; }
+.tps .tps-cats__list .sub-menu a, .tps .tps-cats__list .sub-menu a.menu_lv1 { font-size: 13.6px; }
+
+/* Home */
+.tps .tps-promo__tag { font-size: var(--fs-md); }
+.tps .tps-promo__text { font-size: var(--fs-base); }
+.tps .tps-promo__text strong { font-size: var(--fs-2xl); }
+.tps .tps-deals__title { font-size: var(--fs-xl); font-weight: 400; line-height: 1.4; }
+.tps .tps-deal, .tps .tps-deal strong { font-size: var(--fs-xs); }
+.tps .tps-icon { font-size: var(--fs-chip); letter-spacing: 0; }
+.tps .tps-hot__title { font-size: var(--fs-2xl); }
+.tps .tps-hot__title span { font-size: var(--fs-xs); }
+.tps .tps-block__title { font-size: var(--fs-base); }
+.tps .tps-block__chips a, .tps .tps-block__more { font-size: var(--fs-xs); }
+.tps .tps-banner__text, .tps .tps-banner__text em { font-size: var(--fs-sm); }
+.tps .tps-banner__text strong { font-size: var(--fs-xl); }
+.tps .tps-title__text { font-size: var(--fs-lg); }
+.tps .tps-post__title { font-size: var(--fs-md); }
+.tps .tps-news__link { font-size: var(--fs-sm); }
+.tps .tps-news__list time { font-size: var(--fs-xs); }
+.tps .tps-keywords { font-size: var(--fs-sm); }
+
+/* Product card */
+.tps .product-small .tps-brand { font-size: var(--fs-xs); }
+.tps .product-small .name, .tps .product-small .product-title, .tps .product-small .name a { font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
+.tps .product-small .name a { min-height: 3em; }
+.tps .product-small .price-wrapper .price .amount { font-size: var(--fs-price); }
+.tps .product-small .price-wrapper .price del .amount { font-size: var(--fs-xs); }
+.tps .product-small .tps-card-actions .button { font-size: var(--fs-xs); }
+
+/* Category */
+.tps .tps-subcats a { font-size: var(--fs-xs); }
+.tps .tps-filters summary, .tps .tps-sort, .tps .tps-sort__btn, .tps .tps-sort__label, .tps .tps-sort__count { font-size: var(--fs-sm); }
+.tps .tps-filters__body .widget-title { font-size: var(--fs-md); }
+
+/* Product page */
+.tps .product-info .tps-ptitle { font-size: 27px; }
+.tps .tps-tagline { font-size: 16px; }
+.tps .tps-call, .tps .tps-excerpt { font-size: var(--fs-md); }
+.tps .product-info .tps-checks li { font-size: 13px; }
+.tps .tps-dealer { font-size: var(--fs-md); }
+.tps .product-info .price .amount { font-size: 26px; }
+.tps .product-info .price del .amount { font-size: var(--fs-base); }
+.tps .product-info form.cart .button { font-size: 15.5px; }
+.tps .tps-buybar a { font-size: var(--fs-md); }
+.tps .product-info form.cart .buy_now_button strong { font-size: 15.5px; }
+
+/* Footer */
+.tps .tps-footer__title { font-size: var(--fs-md); line-height: 1.4; text-transform: uppercase; }
+.tps .tps-footer, .tps .tps-footer__links li a, .tps .tps-footer__contact div, .tps .tps-footer__contact p { font-size: var(--fs-md) !important; }
+.tps .tps-footer-bar, .tps .tps-footer-bar p { font-size: var(--fs-sm); }
+
+@media (max-width: 849px) {
+	.tps .tps-campaign__inner, .tps .tps-campaign__btn { font-size: var(--fs-xs); }
+	.tps .tps-header__search .search-field { font-size: var(--fs-base); } /* 16px stops iOS zooming on focus */
+	.tps .tps-deals__title { font-size: var(--fs-base); font-weight: 600; }
+	.tps .tps-icon { font-size: var(--fs-xs); line-height: 1.35; }
+	.tps .tps-hot__title { font-size: var(--fs-lg); }
+	.tps .tps-promo__text strong { font-size: var(--fs-xl); }
+	.tps .tps-banner__text strong { font-size: var(--fs-base); }
+	.tps .tps-banner__text, .tps .tps-banner__text em { font-size: var(--fs-xs); }
+	.tps .product-info .tps-ptitle { font-size: var(--fs-lg); }
+}
+@media (max-width: 549px) {
+	.tps .product-small .price-wrapper .price .amount { font-size: var(--fs-base); }
+}
+
+/* Promo card price must not run under the product picture. */
+.tps .tps-promo__text strong.tps-promo__price { font-size: clamp(18px, 1.8vw, 26px); }
+@media (max-width: 849px) { .tps .tps-promo__text strong.tps-promo__price { font-size: 19px; } }
+
+.tps #tab-test_tab, .tps #tab-test_tab td, .tps #tab-test_tab th, .tps .parameter__list > li { font-size: 13px; }

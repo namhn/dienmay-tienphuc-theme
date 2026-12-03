@@ -1,0 +1,80 @@
+/**
+ * Product card, grid, section headings, pagination.
+ */
+
+/* White rounded cards */
+.tps-grid.row, .tps .products.row { max-width: none; margin-right: 0; margin-left: 0; }
+.tps-grid > .product-small.col, .tps .shop-container .products > .product-small.col { margin: 0; padding: 0 6px 12px; }
+.tps .product-small.col > .col-inner { height: 100%; border-radius: var(--tps-radius); background: #fff; }
+.tps .product-small.col > .col-inner:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+.tps .product-small .product-small.box { display: flex; flex-direction: column; height: 100%; padding: 14px 10px 14px; }
+.tps .product-small .box-image { background: #fff; }
+.tps .product-small .box-image img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.tps .product-small .box-text { display: flex; flex: 1 1 auto; flex-direction: column; padding: 10px 0 0; text-align: left; }
+.tps .product-small .title-wrapper { order: 1; }
+.tps .product-small .price-wrapper { order: 3; margin-top: auto; }
+.tps .product-small .tps-card-actions { order: 5; margin-top: 8px; text-align: center; }
+.tps .product-small .category, .tps .product-small .badge-container, .tps .product-small .image-tools, .tps .product-small .sdm-banchay, .tps .product-small .status-2020, .tps .product-small .star-rating { display: none; }
+/* Equal card heights come from the flex row, not from fixed percentages. */
+.tps :is(.products, .related) > .product-small.col { display: flex; flex-direction: column; }
+.tps :is(.products, .related) > .product-small.col > .col-inner { display: flex; flex: 1 1 auto; flex-direction: column; height: auto; }
+.tps :is(.products, .related) .product-small > .col-inner > .product-small.box { flex: 1 1 auto; height: auto; }
+.tps .product-small .box-text { height: auto !important; }
+.tps-brand { display: block; min-height: 18px; color: var(--tps-navy); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.tps .product-small .name, .tps .product-small .product-title { height: auto !important; margin: 0 0 8px; font-size: 13.5px; font-weight: 500; line-height: 1.4; }
+.tps .product-small .name a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.8em; color: var(--tps-text); }
+.tps .product-small .name a:hover { color: var(--tps-navy); }
+.tps .product-small .price-wrapper .price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 8px; min-height: 22px; font-size: 14px; line-height: 1.5; }
+.tps .product-small .price .amount { color: var(--tps-price); font-weight: 700; font-size: 15px; }
+.tps .product-small .price del { order: 1; }
+.tps .product-small .price del .amount { color: #8a8a8a; font-weight: 400; font-size: 12px; }
+.tps .product-small .price ins { order: 2; }
+.tps .product-small .tps-card-actions .button { min-height: 36px; margin: 0; padding: 0 18px; border: 0; border-radius: var(--tps-radius); background: #f1f1f1; color: var(--tps-navy); font-size: 12px; font-weight: 700; line-height: 36px; text-transform: none; }
+.tps .product-small .tps-card-actions .button:hover { background: var(--tps-navy); color: #fff; box-shadow: none; }
+.tps .product-small .tps-card-actions .added_to_cart { display: block; font-size: 12px; }
+
+/* Section heading: white bar, brand chips, "Xem tất cả" */
+.tps-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin-bottom: 12px; padding: 14px 16px; border-radius: var(--tps-radius); background: #fff; }
+.tps-title__text { width: 100%; margin: 0; color: var(--tps-price); font-size: 19px; font-weight: 600; line-height: 1.3; text-align: center; text-transform: uppercase; }
+.tps-title__text a { color: var(--tps-price); }
+.tps-title__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tps-title__chips li { margin: 0; }
+.tps-title__chips a { display: inline-block; padding: 5px 14px; border: 1px solid var(--tps-line); border-radius: var(--tps-radius); background: #f8f9fb; color: var(--tps-navy); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.tps-title__chips a:hover { border-color: var(--tps-navy); }
+.tps-title__more { color: var(--tps-navy); font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+/* Woo pagination */
+.tps .woocommerce-pagination .page-numbers li > span,
+.tps .woocommerce-pagination .page-numbers li > a {
+	border-radius: var(--tps-radius);
+	border-color: var(--tps-line);
+	background: var(--tps-surface);
+	color: var(--tps-text);
+}
+
+.tps .woocommerce-pagination .page-numbers li > .current {
+	border-color: var(--tps-navy);
+	background: var(--tps-navy);
+	color: var(--tps-surface);
+}
+
+@media (max-width: 549px) {
+	.tps-grid > .product-small.col, .tps .shop-container .products > .product-small.col { padding: 0 3px 6px; }
+	.tps .product-small .product-small.box { padding: 8px; }
+	.tps .product-small .name { font-size: 13px; }
+	.tps .product-small .price .amount { font-size: 14px; }
+	.tps .product-small .tps-card-actions .button { width: 100%; padding: 0 4px; }
+	.tps-title__text { font-size: 15px; }
+	.tps-title__chips { flex-wrap: nowrap; justify-content: flex-start; width: 100%; overflow-x: auto; }
+	.tps-title__chips a { white-space: nowrap; }
+}
+
+/* Same image box and same price rows on every card, with or without a discount */
+.tps :is(.products, .related) .product-small .box-image, .tps :is(.products, .related) .product-small .box-image > div, .tps :is(.products, .related) .product-small .box-image a { display: block; width: 100% !important; }
+.tps :is(.products, .related) .product-small .box-image img { width: 100% !important; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+.tps :is(.products, .related) .product-small .price-wrapper .price { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; justify-content: flex-end; line-height: 1.4; }
+.tps :is(.products, .related) .product-small .price del { order: 1; line-height: 1.4; }
+.tps :is(.products, .related) .product-small .price ins { order: 2; }
+
+.tps .tps-salenote { width: 100%; margin: 0 0 8px; font-size: 14.4px; }
+.tps .tps-salenote a { font-weight: 600; text-decoration: underline; }
