@@ -235,3 +235,11 @@ Theo mẫu dienmaytienphong.com: menu con là một cột hẹp 260px, mỗi dò
 - Bước: "Giỏ hàng > Chi tiết thanh toán > Đơn hàng hoàn tất" (gettext trong `inc/tps-cart.php`).
 - `tps-cart.css`: cột sản phẩm 56% / cột tổng 44%, tên sản phẩm #333, nút "Tiến hành thanh toán" vuông góc, cao 39px, chữ 15.5px; ảnh thu nhỏ rộng 76px, giữ tỉ lệ (object-fit: contain).
 - Không lấy: logo chữ, dòng GPKD và biểu tượng Visa/PayPal/Stripe ở chân trang của mẫu (thông tin riêng của họ; shop chưa nhận các hình thức này).
+
+## Thay ảnh sản phẩm quá nhỏ (2026-12-03, chỉ local)
+
+- Rà ảnh đại diện 883 sản phẩm: 97 ảnh có cạnh dài dưới 400px (62 tivi, 15 điều hòa treo tường, 11 máy giặt…).
+- Chủ shop đồng ý lấy ảnh sản phẩm bên dienmaytienphong.com cho máy cùng mã model. Ghép chặt theo mã model được 25 máy; bỏ 2 ảnh không tốt hơn (#4868 ảnh 550x160, #4045 ảnh 300x300). Đã thay 23 ảnh; đã xem từng ảnh, không có logo/chữ Tiên Phong.
+- Sao lưu trước khi sửa: `tienphuc-db-backups/dienmay-truoc-khi-thay-anh-2026-12-03.sql.gz`. Danh sách sản phẩm, ảnh cũ, ảnh mới, nguồn: `docs/thay-anh-2026-12-03.json`; bảng so sánh: `docs/thay-anh-2026-12-03-truoc-sau.jpg`. Ảnh cũ vẫn trong thư viện (đổi lại bằng set_post_thumbnail).
+- Còn 74 sản phẩm ảnh nhỏ chưa có nguồn (58 tivi đời cũ, 6 Daikin FTKY/FTKF, 4 bình nóng lạnh…): cần ảnh từ trang hãng hoặc shop tự chụp.
+- Web thật chưa đổi: cần tải 23 ảnh lên thư viện ảnh web thật và đặt làm ảnh đại diện theo file JSON.
