@@ -65,7 +65,7 @@ function tps_is_list_page() {
  * @return array<string, string> Slug => label.
  */
 function tps_list_brands() {
-	$names = array( 'Daikin', 'Casper', 'Funiki', 'Panasonic', 'LG', 'Samsung', 'Mitsubishi Electric', 'Mitsubishi Heavy', 'Gree', 'Nagakawa', 'Midea', 'Sumikura', 'Aqua', 'Sharp', 'Comfee', 'TCL', 'Fujiaire', 'Fujitsu', 'Electrolux', 'FujiHome', 'Akito', 'Hisense', 'Lenson', 'Toshiba', 'Sunhouse', 'AUX', 'Hitachi', 'Sony', 'Carrier', 'Reetech', 'Karofi', 'Kangaroo', 'Sanaky', 'Rossi', 'Ariston', 'Ferroli', 'Xiaomi', 'Coocaa', 'Bosch', 'Candy', 'Alaska', 'Sanyo', 'Beko', 'Mutosi', 'Asanzo' );
+	$names = array( 'Daikin', 'Casper', 'Funiki', 'Panasonic', 'LG', 'Samsung', 'Mitsubishi Electric', 'Mitsubishi Heavy', 'Gree', 'Nagakawa', 'Midea', 'Sumikura', 'Aqua', 'Sharp', 'Comfee', 'TCL', 'Fujiaire', 'Fujitsu', 'Electrolux', 'FujiHome', 'Akito', 'Hisense', 'Lenson', 'Toshiba', 'Sunhouse', 'AUX', 'Hitachi', 'Sony', 'Carrier', 'Reetech', 'Karofi', 'Kangaroo', 'Sanaky', 'Rossi', 'Ariston', 'Ferroli', 'Xiaomi', 'Coocaa', 'Bosch', 'Candy', 'Alaska', 'Sanyo', 'Beko', 'Mutosi', 'Asanzo', 'Hòa Phát', 'Renova', 'Viessmann', 'Junger', 'Hafele', 'Ecovacs', 'Whirlpool', 'Hawonkoo', 'Taijutsu', 'Liebherr', 'Miele', 'Kaff', 'Teka', 'Malloca', 'Klarstein' );
 	$out   = array();
 	foreach ( $names as $name ) {
 		$out[ sanitize_title( $name ) ] = $name;
@@ -83,18 +83,25 @@ function tps_list_facets( $profile ) {
 	$price    = array(
 		'Khoảng Giá',
 		array(
-			'0-5'   => 'Dưới 5 triệu',
-			'5-10'  => '5 - 10 triệu',
-			'10-15' => '10 - 15 triệu',
-			'15-20' => '15 - 20 triệu',
-			'20-30' => '20 - 30 triệu',
-			'30-50' => '30 - 50 triệu',
-			'50-0'  => 'Trên 50 triệu',
+			'0-3'   => 'Dưới 3 triệu',
+			'3-5'   => 'Từ 3 - 5 triệu',
+			'5-10'  => 'Từ 5 - 10 triệu',
+			'10-12' => 'Từ 10 - 12 triệu',
+			'12-15' => 'Từ 12 - 15 triệu',
+			'15-20' => 'Từ 15 - 20 triệu',
+			'20-30' => 'Từ 20 - 30 triệu',
+			'30-50' => 'Từ 30 - 50 triệu',
+			'50-85' => 'Từ 50 - 85 triệu',
+			'85-0'  => 'Trên 85 triệu',
 		),
 	);
 	$inverter = array( 'Tiện Ích', array( 'inverter' => 'Inverter' ) );
 	switch ( $profile ) {
 		case 'ac':
+			$features = array( 'inverter' => 'Inverter tiết kiệm điện' );
+			foreach ( tps_ac_feature_rules() as $key => $rule ) {
+				$features[ $key ] = $rule[0];
+			}
 			return array(
 				'gia'  => $price,
 				'cs'   => array(
@@ -110,6 +117,14 @@ function tps_list_facets( $profile ) {
 				'loai' => array(
 					'Loại Điều Hòa',
 					array(
+						'1-chieu' => '1 chiều',
+						'2-chieu' => '2 chiều',
+					),
+				),
+				// Shown only where the list mixes mounting types.
+				'kieu' => array(
+					'Kiểu Lắp Đặt',
+					array(
 						'treo-tuong' => 'Treo tường',
 						'am-tran'    => 'Âm trần cassette',
 						'tu-dung'    => 'Tủ đứng',
@@ -118,14 +133,7 @@ function tps_list_facets( $profile ) {
 						'multi'      => 'Multi',
 					),
 				),
-				'tn'   => array(
-					'Tiện Ích',
-					array(
-						'inverter' => 'Inverter',
-						'1-chieu'  => '1 chiều (làm lạnh)',
-						'2-chieu'  => '2 chiều (lạnh và sưởi)',
-					),
-				),
+				'tn'   => array( 'Tiện Ích', $features ),
 			);
 		case 'tv':
 			return array(
@@ -229,6 +237,77 @@ function tps_list_facets( $profile ) {
 			return array( 'gia' => $price );
 	}
 }
+
+/**
+ * Air conditioner features: key => label and the words that show it in the
+ * product text (short description, specifications and description).
+ *
+ * @return array<string, array{0: string, 1: string}>
+ */
+function tps_ac_feature_rules() {
+	return array(
+		'pm25'      => array( 'Bộ lọc bụi mịn PM2.5', 'pm\s*2[.,]5' ),
+		'ngu-dem'   => array( 'Chế độ ngủ đêm tránh buốt', 'chế độ ngủ|ngủ đêm|ngủ ngon|\bsleep\b|good\s*sleep' ),
+		'hut-am'    => array( 'Chức năng hút ẩm', 'hút ẩm|chế độ khô|\bdry\b' ),
+		'chan-doan' => array( 'Chức năng tự chẩn đoán lỗi', 'chẩn đoán|báo lỗi|mã lỗi' ),
+		'lam-sach'  => array( 'Chức năng tự làm sạch', 'tự làm sạch|tự động làm sạch|self[\s\-]*clean|làm sạch dàn' ),
+		'wifi'      => array( 'Có Wifi, chỉnh bằng điện thoại', 'wi[\s\-]?fi|qua điện thoại|bằng điện thoại|smartphone|ứng dụng' ),
+		'chong-an'  => array( 'Công nghệ Gold-Fin chống ăn mòn', 'gold[\s\-]*fin|blue[\s\-]*fin|chống ăn mòn|chống gỉ|chống rỉ' ),
+		'hen-gio'   => array( 'Hẹn giờ bật tắt máy', 'hẹn giờ|\btimer\b' ),
+		'hien-thi'  => array( 'Màn hình hiển thị nhiệt độ trên dàn lạnh', 'hiển thị nhiệt độ|màn hình hiển thị|đèn hiển thị' ),
+		'ion'       => array( 'Tạo ion lọc không khí', '\bion\b|nanoe|plasma|streamer|ion\s*hóa|ion\s*âm' ),
+		'gio-diu'   => array( 'Thổi gió dễ chịu (cho trẻ em, người già)', 'gió dễ chịu|gió dịu|gió tự nhiên|luồng gió thoải mái|coanda|comfort\s*air|windfree|wind[\s\-]*free' ),
+		'khoi-dong' => array( 'Tự khởi động lại khi có điện', 'khởi động lại|auto\s*restart|tự động khởi động' ),
+	);
+}
+
+/**
+ * What an air conditioner's own text says (short description, specifications
+ * and description): "1-chieu" or "2-chieu" under "chieu", and feature keys
+ * under "tn". Kept for 12 hours and cleared when a product is saved.
+ *
+ * @param int $id Product ID.
+ * @return array{chieu: string, tn: string[]}
+ */
+function tps_ac_text_values( $id ) {
+	static $all = null;
+	if ( null === $all ) {
+		$all = get_transient( 'tps_ac_text_v1' );
+		if ( ! is_array( $all ) ) {
+			global $wpdb;
+			$all = array();
+			$ids = array_map( 'intval', tps_ac_ids() );
+			foreach ( array_chunk( $ids, 200 ) as $chunk ) {
+				$rows = $wpdb->get_results( "SELECT p.ID, p.post_excerpt, p.post_content, m.meta_value AS spec FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = 'product_tskt' WHERE p.ID IN (" . implode( ',', $chunk ) . ')' ); // phpcs:ignore WordPress.DB
+				foreach ( $rows as $row ) {
+					$text = html_entity_decode( wp_strip_all_tags( $row->post_excerpt . ' ' . $row->spec . ' ' . $row->post_content ), ENT_QUOTES, 'UTF-8' );
+					if ( class_exists( 'Normalizer' ) ) {
+						$text = Normalizer::normalize( $text );
+					}
+					$text = mb_strtolower( preg_replace( '/\s+/u', ' ', $text ) );
+					$keys = array();
+					foreach ( tps_ac_feature_rules() as $key => $rule ) {
+						if ( preg_match( '/' . $rule[1] . '/u', $text ) ) {
+							$keys[] = $key;
+						}
+					}
+					$all[ (int) $row->ID ] = array(
+						'chieu' => preg_match( '/\b([12])\s*chiều/u', $text, $m ) ? $m[1] . '-chieu' : '',
+						'tn'    => $keys,
+					);
+				}
+			}
+			set_transient( 'tps_ac_text_v1', $all, 12 * HOUR_IN_SECONDS );
+		}
+	}
+	return isset( $all[ $id ] ) ? $all[ $id ] : array( 'chieu' => '', 'tn' => array() );
+}
+add_action(
+	'save_post_product',
+	static function () {
+		delete_transient( 'tps_ac_text_v1' );
+	}
+);
 
 /**
  * Capacity group from a product name; empty when the name does not state it.
@@ -366,21 +445,20 @@ function tps_list_values( $id, $profile ) {
 
 	if ( 'ac' === $profile ) {
 		$out['cs']   = tps_ac_capacity( $name );
-		$out['loai'] = tps_list_first( $name, array( 'ong-gio' => 'ống gió', 'ap-tran' => 'áp trần', 'tu-dung' => 'tủ đứng', 'am-tran' => 'âm trần|cassette', 'multi' => 'multi', 'treo-tuong' => 'treo tường' ) );
-		if ( '' === $out['loai'] ) {
+		$out['kieu'] = tps_list_first( $name, array( 'ong-gio' => 'ống gió', 'ap-tran' => 'áp trần', 'tu-dung' => 'tủ đứng', 'am-tran' => 'âm trần|cassette', 'multi' => 'multi', 'treo-tuong' => 'treo tường' ) );
+		if ( '' === $out['kieu'] ) {
 			// Names without a type word: take it from the category.
 			foreach ( array( 'dieu-hoa-am-tran-cassette' => 'am-tran', 'dieu-hoa-tu-dung' => 'tu-dung', 'dieu-hoa-ap-tran' => 'ap-tran', 'dieu-hoa-noi-ong-gio' => 'ong-gio', 'dieu-hoa-multi' => 'multi', 'dieu-hoa-treo-tuong' => 'treo-tuong' ) as $slug => $key ) {
 				$term = get_term_by( 'slug', $slug, 'product_cat' );
 				if ( $term instanceof WP_Term && in_array( $term->term_id, $item['cats'], true ) ) {
-					$out['loai'] = $key;
+					$out['kieu'] = $key;
 					break;
 				}
 			}
 		}
-		$out['tn'] = $inverter;
-		if ( preg_match( '/\b([12])\s*chiều/u', $name, $m ) ) {
-			$out['tn'][] = $m[1] . '-chieu';
-		}
+		$text        = tps_ac_text_values( $id );
+		$out['loai'] = preg_match( '/\b([12])\s*chiều/u', $name, $m ) ? $m[1] . '-chieu' : $text['chieu'];
+		$out['tn']   = array_merge( $inverter, $text['tn'] );
 	} elseif ( 'tv' === $profile ) {
 		$inch      = preg_match( '/(?<![\w.,\-])(\d{2,3})\s*(?:inch|\binh\b|")/u', $name, $m ) ? (int) $m[1] : 0;
 		// Samsung names often give the size only inside the model code (QA65…, 65QN…).
@@ -626,11 +704,10 @@ function tps_list_filters() {
 	};
 
 	tps_list_head();
-	echo '<div class="tps-list">';
 	$brands = $count( 'hang' );
 	if ( $brands ) {
 		ksort( $brands );
-		echo '<h2 class="tps-list__title">Thương hiệu</h2><nav class="tps-list__brands" aria-label="Thương hiệu">';
+		echo '<div class="tps-list"><h2 class="tps-list__title">Thương hiệu</h2><nav class="tps-list__brands" aria-label="Thương hiệu">';
 		$names = tps_list_brands();
 		foreach ( array_keys( $brands ) as $slug ) {
 			$active = isset( $selected['hang'] ) && $selected['hang'] === $slug;
@@ -643,14 +720,15 @@ function tps_list_filters() {
 				tps_list_brand_face( $slug, $names[ $slug ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			);
 		}
-		echo '</nav>';
+		echo '</nav></div>';
 	}
 
-	echo '<div class="tps-list__filters">';
+	echo '<div class="tps-list tps-list--filters"><div class="tps-list__filters">';
 	foreach ( tps_list_facets( $profile ) as $key => $facet ) {
 		$totals = $count( $key );
 		$chosen = isset( $selected[ $key ] ) ? $selected[ $key ] : '';
-		if ( ! $totals && '' === $chosen ) {
+		// A list with one choice or none narrows nothing.
+		if ( count( $totals ) < 2 && '' === $chosen ) {
 			continue;
 		}
 		echo '<details class="tps-dd' . ( $chosen ? ' is-active' : '' ) . '"><summary>' . esc_html( $chosen ? $facet[1][ $chosen ] : $facet[0] ) . '</summary><div class="tps-dd__list">';
@@ -663,11 +741,11 @@ function tps_list_filters() {
 				continue;
 			}
 			printf(
-				'<a class="%s" href="%s" rel="nofollow">%s <small>(%d)</small></a>',
+				'<a class="%s" href="%s" rel="nofollow" title="%d sản phẩm">%s</a>',
 				$chosen === $value ? 'is-active' : '',
 				esc_url( tps_list_url( $key, $value ) ),
-				esc_html( $label ),
-				isset( $totals[ $value ] ) ? (int) $totals[ $value ] : 0
+				isset( $totals[ $value ] ) ? (int) $totals[ $value ] : 0,
+				esc_html( $label )
 			);
 		}
 		echo '</div></details>';
@@ -683,6 +761,12 @@ function tps_list_filters() {
 		var lists = document.querySelectorAll(".tps-dd");
 		document.addEventListener("click", function (event) {
 			lists.forEach(function (list) { if (!list.contains(event.target)) { list.open = false; } });
+		});
+		// One list open at a time: they share the panel under the bar.
+		lists.forEach(function (list) {
+			list.addEventListener("toggle", function () {
+				if (list.open) { lists.forEach(function (other) { if (other !== list) { other.open = false; } }); }
+			});
 		});
 		document.addEventListener("keydown", function (event) {
 			if (event.key === "Escape") { lists.forEach(function (list) { list.open = false; }); }
@@ -733,9 +817,10 @@ add_action(
 );
 
 /**
- * Household appliance photos are mostly wide (water heaters); the square
- * WooCommerce thumbnail cuts their sides off. Show the uncropped size for
- * those products and let the card fit it. Files on disk are not changed.
+ * Household appliance photos (water heaters) and TV photos are mostly wide;
+ * the square WooCommerce thumbnail cuts their sides off, so cards in one row
+ * look different. Show the uncropped size for those products and let the
+ * card fit it in the same square box. Files on disk are not changed.
  *
  * @param string     $html        Image HTML.
  * @param WC_Product $product     Product.
@@ -749,7 +834,7 @@ function tps_uncropped_product_image( $html, $product, $size, $attr = array(), $
 		return $html;
 	}
 	$image_id = (int) $product->get_image_id();
-	if ( ! $image_id || ! tps_is_household( $product->get_id() ) ) {
+	if ( ! $image_id || ! tps_is_uncropped_product( $product->get_id() ) ) {
 		return $html;
 	}
 	$meta = wp_get_attachment_metadata( $image_id );
@@ -763,16 +848,21 @@ function tps_uncropped_product_image( $html, $product, $size, $attr = array(), $
 add_filter( 'woocommerce_product_get_image', 'tps_uncropped_product_image', 20, 5 );
 
 /**
- * True for products under "Đồ Gia Dụng".
+ * True for products under "Đồ Gia Dụng" or "Tivi - Âm Thanh".
  *
  * @param int $product_id Product ID.
  * @return bool
  */
-function tps_is_household( $product_id ) {
+function tps_is_uncropped_product( $product_id ) {
 	static $terms = null;
 	if ( null === $terms ) {
-		$root  = get_term_by( 'slug', 'do-gia-dung', 'product_cat' );
-		$terms = $root instanceof WP_Term ? array_merge( array( $root->term_id ), (array) get_term_children( $root->term_id, 'product_cat' ) ) : array();
+		$terms = array();
+		foreach ( array( 'do-gia-dung', 'tivi-am-thanh' ) as $slug ) {
+			$root = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( $root instanceof WP_Term ) {
+				$terms = array_merge( $terms, array( $root->term_id ), (array) get_term_children( $root->term_id, 'product_cat' ) );
+			}
+		}
 	}
 	return $terms && has_term( $terms, 'product_cat', $product_id );
 }

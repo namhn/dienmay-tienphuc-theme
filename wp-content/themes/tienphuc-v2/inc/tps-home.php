@@ -336,19 +336,69 @@ function tps_home_icons() {
 }
 
 /**
- * Gradient box with the newest products on sale.
+ * Products for the hot-deals box: the biggest discounts among wall air
+ * conditioners, washing machines and TVs, taken in turn so the rows mix
+ * the three (4 + 3 + 3).
+ *
+ * @return int[]
+ */
+function tps_home_hot_ids() {
+	$sale  = tps_sale_ids();
+	$lists = array();
+	foreach ( array( 'dieu-hoa-treo-tuong' => 4, 'may-giat-may-say' => 3, 'tivi-am-thanh' => 3 ) as $slug => $count ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( ! $term instanceof WP_Term || ! $sale ) {
+			continue;
+		}
+		$found = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'post__in'       => $sale,
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'terms' => $term->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		$off = array();
+		foreach ( $found as $id ) {
+			$product = wc_get_product( $id );
+			if ( ! $product || ! $product->is_in_stock() || ! has_post_thumbnail( $id ) ) {
+				continue;
+			}
+			$regular = (float) $product->get_regular_price();
+			$price   = (float) $product->get_sale_price();
+			if ( $regular > 0 && $price > 0 && $price < $regular ) {
+				$off[ $id ] = ( $regular - $price ) / $regular;
+			}
+		}
+		arsort( $off );
+		$lists[] = array_slice( array_keys( $off ), 0, $count );
+	}
+	$ids = array();
+	for ( $i = 0; $i < 4; $i++ ) {
+		foreach ( $lists as $list ) {
+			if ( isset( $list[ $i ] ) ) {
+				$ids[] = $list[ $i ];
+			}
+		}
+	}
+	return $ids;
+}
+
+/**
+ * Gradient box with the hot deals.
  */
 function tps_home_hot_sale() {
-	$ids = tps_sale_ids();
+	$ids = tps_home_hot_ids();
 	if ( ! $ids ) {
 		return;
 	}
 	$grid = tps_render_products(
 		array(
 			'post__in'       => $ids,
-			'posts_per_page' => 10,
-			'orderby'        => 'date',
-			'order'          => 'DESC',
+			'posts_per_page' => count( $ids ),
+			'orderby'        => 'post__in',
 		),
 		'large-columns-5 medium-columns-3 small-columns-2'
 	);
