@@ -235,3 +235,69 @@ Theo mẫu dienmaytienphong.com: menu con là một cột hẹp 260px, mỗi dò
 - Bước: "Giỏ hàng > Chi tiết thanh toán > Đơn hàng hoàn tất" (gettext trong `inc/tps-cart.php`).
 - `tps-cart.css`: cột sản phẩm 56% / cột tổng 44%, tên sản phẩm #333, nút "Tiến hành thanh toán" vuông góc, cao 39px, chữ 15.5px; ảnh thu nhỏ rộng 76px, giữ tỉ lệ (object-fit: contain).
 - Không lấy: logo chữ, dòng GPKD và biểu tượng Visa/PayPal/Stripe ở chân trang của mẫu (thông tin riêng của họ; shop chưa nhận các hình thức này).
+
+## Thay ảnh sản phẩm quá nhỏ (2026-12-03, chỉ local)
+
+- Rà ảnh đại diện 883 sản phẩm: 97 ảnh có cạnh dài dưới 400px (62 tivi, 15 điều hòa treo tường, 11 máy giặt…).
+- Chủ shop đồng ý lấy ảnh sản phẩm bên dienmaytienphong.com cho máy cùng mã model. Ghép chặt theo mã model được 25 máy; bỏ 2 ảnh không tốt hơn (#4868 ảnh 550x160, #4045 ảnh 300x300). Đã thay 23 ảnh; đã xem từng ảnh, không có logo/chữ Tiên Phong.
+- Sao lưu trước khi sửa: `tienphuc-db-backups/dienmay-truoc-khi-thay-anh-2026-12-03.sql.gz`. Danh sách sản phẩm, ảnh cũ, ảnh mới, nguồn: `docs/thay-anh-2026-12-03.json`; bảng so sánh: `docs/thay-anh-2026-12-03-truoc-sau.jpg`. Ảnh cũ vẫn trong thư viện (đổi lại bằng set_post_thumbnail).
+- Còn 74 sản phẩm ảnh nhỏ chưa có nguồn (58 tivi đời cũ, 6 Daikin FTKY/FTKF, 4 bình nóng lạnh…): cần ảnh từ trang hãng hoặc shop tự chụp.
+- Web thật chưa đổi: cần tải 23 ảnh lên thư viện ảnh web thật và đặt làm ảnh đại diện theo file JSON.
+
+## Ẩn tivi ảnh mờ (2026-12-03, chỉ local)
+
+- 58 tivi có ảnh đại diện dưới 300px (đa số 160x107), đều model 2021–2022 (Sony A80K/A90J/X95J, LG C1/G1/C2/G2, Samsung Q70A/QN85A/AU8000…). Bên Tiên Phong không còn các model này.
+- Chủ shop chọn chuyển về nháp (không xóa). Danh sách: `docs/an-tivi-anh-mo-2026-12-03.json`. Sao lưu trước khi sửa: `tienphuc-db-backups/dienmay-truoc-khi-an-tivi-anh-mo-2026-12-03.sql.gz`.
+- Tivi đang bán: 195 → 137. Muốn bán lại: thay ảnh lớn rồi Đăng lại trong WP Admin.
+
+## Ảnh tivi cùng kích thước (2026-12-03)
+
+- Ảnh thu nhỏ vuông 300x300 cắt mất hai bên ảnh tivi ngang (ví dụ Sony 85X85K mất chữ BRAVIA), nên các thẻ trong cùng hàng trông lệch nhau.
+- `tps_uncropped_product_image()` (inc/tps-listing.php) nay áp cho cả Tivi - Âm Thanh (hàm `tps_is_uncropped_product()`): ảnh không vuông hiện đầy đủ, đặt giữa khung vuông như nhau. File ảnh không đổi.
+- Còn khác nhau do bản thân ảnh: một số ảnh Samsung có sẵn khung logo "SAMSUNG QLED" và nền trắng rộng nên tivi trông nhỏ hơn.
+
+## Giá sốc đang diễn ra (2026-12-03)
+
+- Trước: 10 sản phẩm giảm giá mới nhất, gần như toàn điều hòa âm trần Daikin.
+- Nay (`tps_home_hot_ids()` trong `inc/tps-home.php`): 4 điều hòa treo tường + 3 máy giặt + 3 tivi đang giảm nhiều nhất (% giảm), còn hàng, có ảnh; xếp xen kẽ điều hòa / máy giặt / tivi. Tự cập nhật khi giá thay đổi.
+
+## Nhập thử sản phẩm từ Greenair (2026-12-03)
+
+- Được phép dùng ảnh và mô tả của greenair.com.vn (chủ shop xác nhận).
+- Greenair có 1.211 sản phẩm; ước tính khoảng 218 đã có trên web, khoảng 993 chưa có.
+- Thử 20 tủ lạnh (Aqua, LG, Samsung, Sharp) ở dạng **nháp**, mục Tủ Lạnh - Tủ Đông + hãng. Danh sách: `docs/nhap-greenair-thu-2026-12-03.json`.
+- Mỗi sản phẩm: tên, mã (`_sku`), giá bán Greenair (giá hãng là giá gốc nếu cao hơn), ảnh tải về thư viện, đặc điểm nổi bật (mô tả ngắn), bài mô tả, bảng thông số (`product_tskt`), bảo hành. Khuyến mãi và cam kết lấy như sản phẩm cũ. Nguồn lưu ở `_tps_source_url`.
+- Bỏ các link trỏ về Greenair trong bài. Sao lưu trước: `dienmay-truoc-khi-nhap-greenair-thu-2026-12-03.sql.gz`.
+
+## Bộ lọc danh mục điều hoà giống Tiên Phong (2026-12-04)
+
+- Hai khung riêng: "Thương hiệu" và thanh lọc. Bấm một nút lọc thì mở bảng chọn trải hết chiều ngang khung, các lựa chọn là ô có viền, viết hoa chữ đầu (như Tiên Phong). Mỗi lần chỉ mở một bảng. Không hiện số đếm (để trong `title`).
+- Khoảng giá (mọi danh mục): dưới 3tr, 3–5, 5–10, 10–12, 12–15, 15–20, 20–30, 30–50, 50–85, trên 85 triệu.
+- Điều hoà: Công Suất; Loại Điều Hòa = 1 chiều / 2 chiều (từ tên, nếu tên không có thì từ nội dung); Kiểu Lắp Đặt (chỉ hiện khi danh mục có nhiều kiểu, ví dụ Điều Hòa Thương Mại); Tiện Ích = Inverter + 12 tiện ích như Tiên Phong.
+- Tiện ích đọc từ mô tả ngắn, thông số và bài mô tả bằng từ khoá (`tps_ac_feature_rules()`), lưu tạm 12 giờ (`tps_ac_text_v1`), xoá khi lưu sản phẩm. Không đổi dữ liệu sản phẩm.
+- Bộ lọc chỉ có 0–1 lựa chọn thì ẩn.
+
+## Giá điều hoà theo Greenair (2026-12-04)
+
+- 79 điều hoà đang bán (55 mẫu, nhiều mẫu đăng 2 lần) đổi giá bán bằng giá Greenair, so theo mã model. 4 sản phẩm đã bằng giá, giữ nguyên.
+- Giá gốc (gạch ngang, web không in ra) giữ mức cao hơn giữa giá gốc cũ và "giá hãng" Greenair; nếu không cao hơn giá mới thì bỏ giá khuyến mãi.
+- Danh sách giá cũ/mới: `docs/doi-gia-dieu-hoa-theo-greenair-2026-12-04.json`. Sao lưu: `dienmay-truoc-khi-doi-gia-dieu-hoa-theo-greenair-2026-12-04.sql.gz`.
+
+## Thêm tivi Tiên Phong có mà Tiến Phúc chưa có (2026-12-04)
+
+- Tiên Phong có 477 tivi (lấy qua Store API của họ); trùng 7 mẫu đang bán, 150 mẫu đã có trong bản nháp (Greenair/cũ), 320 mẫu chưa có.
+- Nhập 290 tivi (ngày 04/12 đã chuyển sang **Đã đăng**, sao lưu trước: `dienmay-truoc-khi-dang-tivi-tien-phong-2026-12-04.sql.gz`) (30 mẫu bỏ qua vì trùng mã với bản nháp Greenair): tên, mã, giá Tiên Phong, tối đa 6 ảnh (ảnh sản phẩm, không logo Tiên Phong), danh mục Tivi + hãng. Tạo Tivi Aqua, Tivi Asher, Tivi Falcon.
+- **Không chép** mô tả/mô tả ngắn của Tiên Phong (chưa có quyền dùng nội dung viết của họ) — bài viết của họ không dùng.
+- Ngày 04/12: 286/290 tivi đã có bảng thông số (`product_tskt`, chia nhóm bằng dòng `th`), mô tả ngắn "Tính năng nổi bật" và bài giới thiệu (Tổng quan / Hình ảnh / Âm thanh / Tiện ích và kết nối). Thông số là dữ kiện lấy từ trang Tiên Phong; câu chữ viết mới từ thông số. Chỉ ghi vào ô đang trống. 4 tivi Tiên Phong không đăng thông số: 65UN7400PTA, KD-65X80J/S, 98C755, 65C715. Sao lưu: `dienmay-truoc-khi-them-thong-so-tivi-tien-phong-2026-12-04.sql.gz`.
+- Cùng ngày, sửa cách đọc thông số rồi ghi lại cho các tivi (chỉ ghi đè ô vẫn còn đúng nội dung lần trước đã ghi): bỏ dấu ":" thừa ở đầu giá trị; tên dòng bị cắt đôi ("Tiện ích" + "thông minh khác…" → "Tiện ích thông minh khác"); bỏ chữ lặp kiểu "USB – A USB"; tách các mục bị viết liền ("AirPlay 2Chromecast" → "AirPlay 2, Chromecast"). Những dòng gốc viết liền không có dấu ngăn thì giữ nguyên. Sao lưu: `dienmay-truoc-khi-sua-thong-so-tivi-tien-phong-2026-12-04.sql.gz`.
+- Danh sách: `docs/them-tivi-tien-phong-2026-12-04.json`. Sao lưu: `dienmay-truoc-khi-them-tivi-tien-phong-2026-12-04.sql.gz`.
+
+## Thêm tủ lạnh Tiên Phong có mà Tiến Phúc chưa có (2026-12-04)
+
+- Tiên Phong có 486 tủ lạnh (danh mục Tủ lạnh, lấy qua Store API của họ); so theo mã model: 56 mẫu Tiến Phúc đang bán, 202 mẫu đã có trong bản nháp Greenair, 228 mẫu chưa có.
+- Nhập 228 tủ ở dạng **nháp** vào Tủ Lạnh - Tủ Đông + mục hãng: tên, mã model (lấy mã đầy đủ trong tên khi mã của Tiên Phong bị cắt, ví dụ NR-XZ550HGWV), giá Tiên Phong, tối đa 6 ảnh (948 ảnh; đã xem hết, không có logo/chữ Tiên Phong). Tủ đông Toshiba GR-RC470CM không có giá bên Tiên Phong nên để trống giá.
+- Tạo 10 mục hãng mới dưới Tủ Lạnh - Tủ Đông: Liebherr #288, Miele #289, Klarstein #290, Malloca #291, Teka #292, Electrolux #293, Bosch #294, Kaff #295, Hafele #296, Beko #297. Thêm Liebherr, Miele, Kaff, Teka, Malloca, Klarstein vào `tps_list_brands()` (`inc/tps-listing.php`).
+- 198/228 tủ có bảng thông số (`product_tskt`, chia nhóm bằng dòng `th`), mô tả ngắn "Tính năng nổi bật" và bài giới thiệu (Tổng quan / Làm lạnh và bảo quản / Tiết kiệm điện / Tiện ích / Thiết kế và kích thước). Thông số là dữ kiện lấy từ trang Tiên Phong; câu chữ viết mới từ thông số, **không chép** bài viết của Tiên Phong. 30 tủ Tiên Phong không đăng thông số nên chỉ có tên, giá, ảnh. Bảo hành (`product_baohanh`) lấy theo dòng "Bảo hành" trong thông số (91 tủ); tủ không ghi thì để trống.
+- Đã xem thử trên web (đăng tạm #18429 rồi trả về nháp).
+- **Đã đăng cả 228 tủ ngày 04/12/2026** trên web local (chỉ đăng bản nháp có `_tps_source_url` khớp danh sách). Tủ Lạnh - Tủ Đông từ 159 lên 387 sản phẩm đang bán; bộ lọc 10 hãng mới ra đúng số tủ, sắp xếp theo giá chạy đúng, cả 228 trang sản phẩm đều mở được. Tủ đông Toshiba GR-RC470CM không có giá nên hiện "Liên hệ". **Chưa đưa lên web thật.**
+- Danh sách: `docs/them-tu-lanh-tien-phong-2026-12-04.json`. Báo cáo: `docs/bao-cao-them-tu-lanh-tien-phong-2026-12-04.xlsx` (có link xem từng tủ trên web local). Sao lưu: `dienmay-truoc-khi-them-tu-lanh-tien-phong-2026-12-04.sql.gz` (trước khi nhập), `dienmay-truoc-khi-them-thong-so-tu-lanh-tien-phong-2026-12-04.sql.gz` (trước khi ghi thông số), `dienmay-truoc-khi-dang-tu-lanh-tien-phong-2026-12-04.sql.gz` (trước khi đăng).
