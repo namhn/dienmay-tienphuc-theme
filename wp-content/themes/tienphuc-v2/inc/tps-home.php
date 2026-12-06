@@ -320,8 +320,18 @@ function tps_home_brand_slide( $images ) {
 			</div>
 			<div class="tps-hero__products" aria-hidden="true">
 				<?php
+				// Hidden on phones: lazy, so phones do not download them. About
+				// 170px wide on computers, so the 300px file is enough.
 				foreach ( $images as $id ) {
-					echo '<span class="tps-hero__prod">' . get_the_post_thumbnail( $id, 'woocommerce_thumbnail', array( 'alt' => '' ) ) . '</span>';
+					echo '<span class="tps-hero__prod">' . get_the_post_thumbnail(
+						$id,
+						'woocommerce_thumbnail',
+						array(
+							'alt'     => '',
+							'loading' => 'lazy',
+							'sizes'   => '170px',
+						)
+					) . '</span>';
 				}
 				?>
 			</div>
@@ -439,13 +449,13 @@ function tps_home_promos() {
 				<a class="tps-slide tps-promo__frame" href="<?php echo esc_url( add_query_arg( 'giam_gia', '1', $link ) ); ?>">
 					<span class="tps-promo__tag"><?php echo esc_html( $card['term']->name ); ?></span>
 					<span class="tps-promo__text">Đang giảm giá<strong><?php echo esc_html( $card['count'] ); ?> mẫu</strong></span>
-					<?php echo get_the_post_thumbnail( $card['product'], 'woocommerce_thumbnail', array( 'class' => 'tps-promo__img', 'alt' => '', 'loading' => 'eager' ) ); ?>
+					<?php echo get_the_post_thumbnail( $card['product'], 'woocommerce_thumbnail', array( 'class' => 'tps-promo__img', 'alt' => '', 'loading' => 'eager', 'sizes' => '120px' ) ); // Shown ~112px wide. ?>
 				</a>
 				<?php if ( $other && (float) $other->get_price() > 0 ) : ?>
 					<a class="tps-slide tps-promo__frame" href="<?php echo esc_url( $other->get_permalink() ); ?>" aria-label="<?php echo esc_attr( $other->get_name() ); ?>">
 						<span class="tps-promo__tag"><?php echo esc_html( $card['term']->name ); ?></span>
 						<span class="tps-promo__text">Giá sốc chỉ<strong class="tps-promo__price"><?php echo wp_kses_post( wc_price( wc_get_price_to_display( $other ) ) ); ?></strong></span>
-						<?php echo get_the_post_thumbnail( $other->get_id(), 'woocommerce_thumbnail', array( 'class' => 'tps-promo__img', 'alt' => '', 'loading' => 'eager' ) ); ?>
+						<?php echo get_the_post_thumbnail( $other->get_id(), 'woocommerce_thumbnail', array( 'class' => 'tps-promo__img', 'alt' => '', 'loading' => 'eager', 'sizes' => '120px' ) ); ?>
 					</a>
 				<?php endif; ?>
 			</div>
@@ -486,7 +496,8 @@ function tps_home_deals() {
 					}
 					?>
 					<?php if ( $tile['product'] ) : ?>
-						<?php echo get_the_post_thumbnail( $tile['product'], 'woocommerce_thumbnail', array( 'class' => 'tps-deal__img', 'alt' => '' ) ); ?>
+						<?php // ~75px wide; phones hide some tiles, which lazy loading then skips. ?>
+						<?php echo get_the_post_thumbnail( $tile['product'], 'woocommerce_thumbnail', array( 'class' => 'tps-deal__img', 'alt' => '', 'loading' => 'lazy', 'sizes' => '75px' ) ); ?>
 					<?php endif; ?>
 					<span><?php echo esc_html( $name ); ?></span>
 					<strong><?php echo esc_html( $tile['count'] ); ?> mẫu giảm</strong>

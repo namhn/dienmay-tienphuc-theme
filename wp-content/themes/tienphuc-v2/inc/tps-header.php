@@ -367,3 +367,19 @@ function tps_catnav_enqueue() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'tps_catnav_enqueue', 30 );
+
+/**
+ * Category icons of the phone menu sit in a panel that stays hidden until
+ * the menu opens; Flatsome printed them without lazy loading, so every page
+ * fetched them (~75 KB on the home page).
+ *
+ * @param string $output Menu item start HTML.
+ * @return string
+ */
+function tps_lazy_menu_icons( $output ) {
+	if ( false === strpos( $output, '<img class="ux-sidebar-menu-icon"' ) ) {
+		return $output;
+	}
+	return str_replace( '<img class="ux-sidebar-menu-icon"', '<img loading="lazy" decoding="async" class="ux-sidebar-menu-icon"', $output );
+}
+add_filter( 'walker_nav_menu_start_el', 'tps_lazy_menu_icons' );
