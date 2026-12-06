@@ -300,15 +300,15 @@ function tps_home_brand_slide( $images ) {
 		<div class="tps-hero__brand-inner">
 			<div class="tps-hero__copy">
 				<?php if ( 'both' === $look ) : ?>
-					<span class="tps-hero__kicker"><?php echo esc_html( tps_shop_name() ); ?> kính chúc quý khách</span>
+					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Giáng sinh an lành <em><?php echo esc_html( sprintf( 'Chúc mừng năm mới %d', $year ) ); ?></em></strong>
 					<span class="tps-hero__sub"><?php echo esc_html( sprintf( 'Đón Xuân %s · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội', tps_can_chi( $year ) ) ); ?></span>
 				<?php elseif ( 'noel' === $look ) : ?>
-					<span class="tps-hero__kicker"><?php echo esc_html( tps_shop_name() ); ?> kính chúc quý khách</span>
+					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Giáng sinh an lành <em><?php echo esc_html( sprintf( 'Chúc mừng năm mới %d', $year ) ); ?></em></strong>
 					<span class="tps-hero__sub">Tổng kho điện máy chính hãng · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội</span>
 				<?php elseif ( 'tet' === $look ) : ?>
-					<span class="tps-hero__kicker"><?php echo esc_html( tps_shop_name() ); ?> kính chúc quý khách</span>
+					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Chúc mừng năm mới <em><?php echo esc_html( sprintf( 'Xuân %s %d', tps_can_chi( $year ), $year ) ); ?></em></strong>
 					<span class="tps-hero__sub">An khang thịnh vượng · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội</span>
 				<?php else : ?>

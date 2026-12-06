@@ -91,3 +91,11 @@ body.tps {
 	font-size: var(--tps-font-size-sm);
 	background: var(--tps-page);
 }
+
+/* Contact page: office details above the map. */
+.tps-contact__title { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: var(--tps-navy, #1f2a6b); }
+.tps-contact__list { margin: 0 0 14px; padding: 0; list-style: none; }
+.tps-contact__list li { margin: 0 0 8px; padding-left: 0; line-height: 1.5; }
+.tps-contact__list a { color: #0b57d0; font-weight: 600; }
+.tps-contact__map { overflow: hidden; border-radius: 10px; line-height: 0; }
+.tps-contact__map iframe { display: block; }
