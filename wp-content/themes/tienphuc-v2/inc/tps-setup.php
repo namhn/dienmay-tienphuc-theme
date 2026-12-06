@@ -40,6 +40,36 @@ function tps_fix_legacy_scripts() {
 add_action( 'wp_enqueue_scripts', 'tps_fix_legacy_scripts', 99 );
 
 /**
+ * Files every page loaded for things only some pages draw (~330 KB):
+ * - the WOOF filter appears only in the filter panel of product lists
+ *   (tps_shop_filters);
+ * - no page draws the attribute filter widget or a Font Awesome icon (the
+ *   widget's stylesheet was the only user of the font);
+ * - the legacy slider scripts (jsthem.js with slick and Owl Carousel) only
+ *   act on markup that some product descriptions still carry.
+ */
+function tps_trim_assets() {
+	$listing = function_exists( 'is_woocommerce' ) && ( is_shop() || is_product_taxonomy() || is_search() );
+	$drop    = array( 'wcfa-css', 'fontawesome' );
+	if ( ! $listing ) {
+		$drop = array_merge( $drop, array( 'chosen-drop-down', 'icheck-jquery', 'icheck-jquery-color' ) );
+	}
+	$content = is_singular() ? (string) get_post_field( 'post_content', get_queried_object_id() ) : '';
+	if ( ! preg_match( '/owl-carousel|slider-for|slider-nav|list_video_home/', $content ) ) {
+		$drop = array_merge( $drop, array( 'jsthem', 'slick-js', 'owl-carousel', 'slick-css', 'slick-theme' ) );
+	}
+	foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
+		foreach ( $deps->queue as $handle ) {
+			if ( in_array( $handle, $drop, true ) || ( ! $listing && 0 === strpos( $handle, 'woof' ) ) ) {
+				$deps->dequeue( $handle );
+			}
+		}
+	}
+}
+add_action( 'wp_enqueue_scripts', 'tps_trim_assets', 100 );
+add_action( 'wp_footer', 'tps_trim_assets', 1 );
+
+/**
  * Flatsome options the TPS layout relies on. Filters only, so the
  * Customizer values in the database are untouched.
  */

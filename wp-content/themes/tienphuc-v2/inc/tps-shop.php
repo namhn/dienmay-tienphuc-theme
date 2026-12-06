@@ -847,8 +847,20 @@ add_action(
  */
 function tps_product_prices( $ids ) {
 	global $wpdb;
+	static $all = null;
+	$ids    = array_map( 'intval', (array) $ids );
 	$prices = array();
-	foreach ( array_chunk( array_map( 'intval', (array) $ids ), 2000 ) as $chunk ) {
+	if ( count( $ids ) > 1000 ) {
+		// Most of the shop: one pass over all prices beats long id lists.
+		if ( null === $all ) {
+			$all = array();
+			foreach ( (array) $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_price'" ) as $row ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$all[ (int) $row->post_id ][] = (int) $row->meta_value;
+			}
+		}
+		return array_intersect_key( $all, array_flip( $ids ) );
+	}
+	foreach ( array_chunk( $ids, 2000 ) as $chunk ) {
 		$rows = $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_price' AND post_id IN (" . implode( ',', $chunk ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		foreach ( (array) $rows as $row ) {
 			$prices[ (int) $row->post_id ][] = (int) $row->meta_value;
@@ -904,16 +916,20 @@ function tps_price_band_count( $query ) {
 }
 
 /**
- * On a search the price bands count the search results. Their links already
- * keep the search words.
+ * Price band counts of the price list widget, on every page: the widget asks
+ * for every matching product with all its data, once per band (1.5 s and
+ * ~200 MB on /shop/), only to count them. On a search the bands count the
+ * search results; their links already keep the search words.
  *
  * @param WP_Query $query Count query of a price band.
  */
-function tps_search_price_counts( $query ) {
-	if ( ! tps_price_widget_drawing() || $query->is_main_query() || $query->get( 'tps_search_ids' ) || $query->get( 'tps_price_base' ) || '' === tps_product_search_text() ) {
+function tps_price_list_counts( $query ) {
+	if ( ! tps_price_widget_drawing() || $query->is_main_query() || $query->get( 'tps_search_ids' ) || $query->get( 'tps_price_base' ) ) {
 		return;
 	}
-	tps_limit_to_search_results( $query );
+	if ( '' !== tps_product_search_text() ) {
+		tps_limit_to_search_results( $query );
+	}
 	$query->set( 'fields', 'ids' );
 	$count = tps_price_band_count( $query );
 	if ( null !== $count ) {
@@ -921,4 +937,4 @@ function tps_search_price_counts( $query ) {
 		$query->set( 'cache_results', false );
 	}
 }
-add_action( 'pre_get_posts', 'tps_search_price_counts' );
+add_action( 'pre_get_posts', 'tps_price_list_counts' );
