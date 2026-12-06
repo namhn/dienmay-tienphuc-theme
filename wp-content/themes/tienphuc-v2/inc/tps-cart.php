@@ -29,7 +29,8 @@ function tps_plain_header() {
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php
 				if ( $logo_id ) {
-					echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => get_bloginfo( 'name' ), 'loading' => 'eager' ) );
+					// Drawn 62px high (tps-cart.css): without sizes phones took the 600px file.
+					echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => get_bloginfo( 'name' ), 'loading' => 'eager', 'sizes' => '64px' ) );
 				} else {
 					echo esc_html( get_bloginfo( 'name' ) );
 				}
@@ -237,6 +238,18 @@ function tps_checkout_country_value( $value, $input ) {
 	return 'billing_country' === $input ? 'VN' : $value;
 }
 add_filter( 'woocommerce_checkout_get_value', 'tps_checkout_country_value', 10, 2 );
+
+/**
+ * Cart photos are drawn 76px wide (tps-cart.css): a 75px slot takes the
+ * 150px crop on phones instead of the 300px-600px files.
+ *
+ * @param string $html Product image tag.
+ * @return string
+ */
+function tps_cart_thumb_sizes( $html ) {
+	return (string) preg_replace( '/\ssizes="[^"]*"/', ' sizes="75px"', $html, 1 );
+}
+add_filter( 'woocommerce_cart_item_thumbnail', 'tps_cart_thumb_sizes' );
 
 /**
  * Vietnamese page titles: the WooCommerce page is named "Checkout".

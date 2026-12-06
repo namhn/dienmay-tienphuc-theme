@@ -411,3 +411,52 @@ add_filter(
 		return 5;
 	}
 );
+
+/**
+ * Gallery thumbnails are drawn about 50px wide: the 150px crop instead of
+ * the 300px one (product PNG thumbnails were 76-175 KB each).
+ *
+ * @param string|int[] $size Size name.
+ * @return string|int[]
+ */
+function tps_gallery_thumb_size( $size ) {
+	return 'woocommerce_thumbnail' === $size ? 'thumbnail' : $size;
+}
+add_filter( 'woocommerce_gallery_thumbnail_size', 'tps_gallery_thumb_size' );
+
+/**
+ * Only the first gallery picture loads with the page; the others load when
+ * the slider brings them in (each was a 768px file of up to ~660 KB).
+ *
+ * @param array $params        Image attributes.
+ * @param int   $attachment_id Image ID.
+ * @param mixed $image_size    Size.
+ * @param bool  $main_image    Is it the first picture.
+ * @return array
+ */
+function tps_lazy_gallery_slides( $params, $attachment_id, $image_size, $main_image ) {
+	if ( ! $main_image ) {
+		$params['loading'] = 'lazy';
+	}
+	return $params;
+}
+add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'tps_lazy_gallery_slides', 10, 4 );
+
+/**
+ * Flatsome's slider runs imagesLoaded over the gallery once it starts, and
+ * imagesLoaded fetches the plain src (600px) of every picture not loaded
+ * yet: all slides were downloaded at once, next to the size the browser
+ * picks from srcset. The other slides get an empty placeholder as src; the
+ * browser still takes their file from srcset when the slide comes near.
+ * Only when the slide has a srcset, and never the first picture.
+ *
+ * @param string $html Slide markup.
+ * @return string
+ */
+function tps_gallery_slide_placeholder( $html ) {
+	if ( false === strpos( $html, 'woocommerce-product-gallery__image' ) || false !== strpos( $html, 'wp-post-image' ) || false === strpos( $html, ' srcset="' ) ) {
+		return $html;
+	}
+	return (string) preg_replace( '/(<img\b[^>]*?)\ssrc="[^"]*"/', '$1 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"', $html, 1 );
+}
+add_filter( 'woocommerce_single_product_image_thumbnail_html', 'tps_gallery_slide_placeholder', 20 );

@@ -99,3 +99,9 @@ body.tps {
 .tps-contact__list a { color: #0b57d0; font-weight: 600; }
 .tps-contact__map { overflow: hidden; border-radius: 10px; line-height: 0; }
 .tps-contact__map iframe { display: block; }
+
+/* Phone pass (2026-12-06): breadcrumb and contact links at least 24px tall. */
+@media (max-width: 849px) {
+	.tps .woocommerce-breadcrumb a, .tps .tps-breadcrumbs a { display: inline-block; padding: 5px 0; }
+	.tps .tps-contact__list a { display: inline-block; padding: 4px 0; }
+}

@@ -331,3 +331,12 @@
 .tps.tps-list-page .woocommerce-pagination .page-numbers li > span.page-number.current,
 .tps.tps-list-page .woocommerce-pagination .page-numbers li > a.page-number:hover { border-color: var(--tps-navy); background: var(--tps-navy); color: #fff; }
 .tps.tps-list-page .woocommerce-pagination .page-number i { line-height: 30px; }
+
+/* Phone pass (2026-12-06): the filter's open/close marks were 13px; the
+   sort box is 16px on phones so iOS does not zoom when it is tapped. */
+.tps .woof_childs_list_opener span { position: relative; } /* WOOF listens on the span */
+.tps .woof_childs_list_opener span::after { position: absolute; inset: -8px; content: ""; }
+@media (max-width: 549px) {
+	.tps .tps-listhead__tools select { font-size: 16px; }
+	.tps .tps-listhead .woocommerce-breadcrumb { font-size: var(--fs-xs); }
+}

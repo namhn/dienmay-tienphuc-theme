@@ -78,3 +78,6 @@
 
 .tps .tps-salenote { width: 100%; margin: 0 0 8px; font-size: 14.4px; }
 .tps .tps-salenote a { font-weight: 600; text-decoration: underline; }
+
+/* Phone pass (2026-12-06): "Xem tất cả" was 21px tall. */
+.tps-title__more { padding: 4px 0; }

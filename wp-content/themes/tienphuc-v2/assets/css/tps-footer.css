@@ -216,3 +216,11 @@
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
+
+/* Phone pass (2026-12-06): each footer link is a whole row (same spacing as
+   before), call and mail links in the bottom bar a little taller. */
+@media (max-width: 849px) {
+	.tps-footer__links li { margin: 0; }
+	.tps-footer__links a { display: block; padding: 5px 0; }
+	.tps-footer-bar a { display: inline-block; padding: 4px 0; }
+}

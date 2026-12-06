@@ -323,3 +323,11 @@
 @media (prefers-reduced-motion: reduce) {
 	.tps-rotate.is-ready > .tps-slide { transition: none; }
 }
+
+/* Phone pass (2026-12-06): category box links and promo dots were 10-21px
+   tall; the dots keep their look and get a 24px tap area. */
+.tps-block__title a { padding: 3px 0; }
+.tps-block__chips a, .tps-block__more { display: inline-block; padding: 6px 0; }
+.tps-dots { gap: 14px; }
+.tps-rotate .tps-dot { position: relative; }
+.tps-rotate .tps-dot::after { position: absolute; inset: -9px; content: ""; } /* from the padding box: 24px */

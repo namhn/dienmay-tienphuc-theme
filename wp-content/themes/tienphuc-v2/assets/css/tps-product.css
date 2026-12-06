@@ -127,3 +127,8 @@
 @media (max-width: 849px) {
 	.tps.single-product .product-gallery { margin-bottom: 12px; }
 }
+
+/* Phone pass (2026-12-06): until the slider starts, Flatsome lays the gallery
+   out as a sideways scroller and Chrome loads every waiting picture in it
+   (5 pictures, ~1.7 MB, on a TV page). Only the first one shows until then. */
+.tps .product-gallery-slider:not(.flickity-enabled) > :not(:first-child) { display: none !important; }

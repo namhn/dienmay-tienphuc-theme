@@ -275,7 +275,7 @@
 
 @media (max-width: 849px) {
 	.tps-campaign__inner { min-height: 36px; gap: 4px 10px; font-size: 11px; }
-	.tps-campaign__btn { padding: 2px 10px; font-size: 11px; }
+	.tps-campaign__btn { padding: 5px 14px; font-size: 11px; } /* 24px+ tap area */
 	.tps-header__main { flex-wrap: wrap; gap: 8px 10px; min-height: 0; padding: 8px 12px 10px; }
 	.tps-header__menu-toggle { display: inline-flex; }
 	.tps-header__logo { flex: 1 1 0; min-width: 0; }

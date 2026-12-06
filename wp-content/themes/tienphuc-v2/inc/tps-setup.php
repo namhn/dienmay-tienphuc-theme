@@ -58,6 +58,13 @@ function tps_trim_assets() {
 	if ( ! preg_match( '/owl-carousel|slider-for|slider-nav|list_video_home/', $content ) ) {
 		$drop = array_merge( $drop, array( 'jsthem', 'slick-js', 'owl-carousel', 'slick-css', 'slick-theme' ) );
 	}
+	// selectWoo (~76 KB) only dresses up select boxes. The checkout's only one,
+	// the country, is a hidden field (tps_checkout_fields), and the cart has
+	// none unless it shows the shipping calculator.
+	$calculator = function_exists( 'is_cart' ) && is_cart() && WC()->cart && WC()->cart->needs_shipping() && 'yes' === get_option( 'woocommerce_enable_shipping_calc' );
+	if ( function_exists( 'is_checkout' ) && ( is_checkout() || ( is_cart() && ! $calculator ) ) ) {
+		$drop = array_merge( $drop, array( 'selectWoo', 'select2' ) );
+	}
 	foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
 		foreach ( $deps->queue as $handle ) {
 			if ( in_array( $handle, $drop, true ) || ( ! $listing && 0 === strpos( $handle, 'woof' ) ) ) {
@@ -68,6 +75,115 @@ function tps_trim_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'tps_trim_assets', 100 );
 add_action( 'wp_footer', 'tps_trim_assets', 1 );
+
+/**
+ * Has a Contact Form 7 form been printed on this page? Every form passes
+ * through the wpcf7_form_elements filter while it is built.
+ *
+ * @param string|null $html Form fields when called as the filter.
+ * @return string|bool The fields unchanged, or whether a form was printed.
+ */
+function tps_contact_form_printed( $html = null ) {
+	static $printed = false;
+	if ( null !== $html ) {
+		$printed = true;
+		return $html;
+	}
+	return $printed;
+}
+add_filter( 'wpcf7_form_elements', 'tps_contact_form_printed' );
+
+/**
+ * Contact Form 7 loaded its scripts and Google reCAPTCHA (~360 KB of
+ * script, plus wp-polyfill) on every page, while the only form is on the
+ * contact page. They print in the footer, so this runs just before them,
+ * once every form on the page (popup included) has been built.
+ */
+function tps_trim_form_scripts() {
+	if ( ! tps_contact_form_printed() ) {
+		foreach ( array( 'contact-form-7', 'swv', 'wpcf7-recaptcha', 'google-recaptcha' ) as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+	}
+}
+add_action( 'wp_footer', 'tps_trim_form_scripts', 19 );
+
+/**
+ * Product cards are about 160-180px wide on phones (two per row) and at most
+ * 300px elsewhere, but WordPress describes them as 300px everywhere, so a
+ * phone took the 600px file and an iPhone the full-size original (product
+ * PNGs: 300px 90-125 KB, 600px 315-435 KB, original up to 1.4 MB). With a
+ * 150px slot on phones, most Android phones take the 300px file and iPhones
+ * the 600px one.
+ *
+ * @param array        $attr       Image attributes.
+ * @param WP_Post      $attachment Image.
+ * @param string|int[] $size       Requested size.
+ * @return array
+ */
+function tps_card_image_sizes( $attr, $attachment, $size ) {
+	if ( 'woocommerce_thumbnail' === $size && isset( $attr['sizes'] ) && false !== strpos( $attr['sizes'], '(max-width: 300px) 100vw, 300px' ) ) {
+		$attr['sizes'] = '(max-width: 549px) 150px, 300px';
+	}
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'tps_card_image_sizes', 30, 3 );
+
+/**
+ * Blog lists show one post per row, so only the first picture is on the
+ * first screen of a phone; WordPress loads the first three right away.
+ *
+ * @param int $count Pictures loaded without waiting.
+ * @return int
+ */
+function tps_blog_lazy_threshold( $count ) {
+	return ( is_home() || is_category() || is_tag() || is_author() || is_date() ) ? 1 : $count;
+}
+add_filter( 'wp_omit_loading_attr_threshold', 'tps_blog_lazy_threshold' );
+
+/**
+ * Blog wording. Flatsome's Vietnamese language file is not installed, so
+ * post pages said "Posted on", "by", "Leave a comment" and so on.
+ *
+ * @param string $translation Current translation.
+ * @param string $text        Source text.
+ * @param string $domain      Text domain.
+ * @return string
+ */
+function tps_blog_gettext( $translation, $text, $domain ) {
+	static $map = array(
+		'Posted in %1$s'                => 'Chuyên mục: %1$s',
+		'Leave a comment'               => 'Bình luận',
+		'<strong>1</strong> Comment'    => '<strong>1</strong> bình luận',
+		'<strong>%</strong> Comments'   => '<strong>%</strong> bình luận',
+		'This entry was posted in %1$s and tagged %2$s.' => 'Chuyên mục: %1$s. Thẻ: %2$s.',
+		'This entry was posted in %1$s. Bookmark the <a href="%3$s" title="Permalink to %4$s" rel="bookmark">permalink</a>.' => 'Chuyên mục: %1$s.',
+	);
+	return ( 'flatsome' === $domain && isset( $map[ $text ] ) ) ? $map[ $text ] : $translation;
+}
+add_filter( 'gettext', 'tps_blog_gettext', 10, 3 );
+
+/**
+ * Blog wording with a context: post date and author.
+ *
+ * @param string $translation Current translation.
+ * @param string $text        Source text.
+ * @param string $context     Context.
+ * @param string $domain      Text domain.
+ * @return string
+ */
+function tps_blog_gettext_context( $translation, $text, $context, $domain ) {
+	if ( 'flatsome' === $domain ) {
+		if ( 'Posted on %s' === $text ) {
+			return 'Đăng ngày %s';
+		}
+		if ( 'by %s' === $text ) {
+			return 'bởi %s';
+		}
+	}
+	return $translation;
+}
+add_filter( 'gettext_with_context', 'tps_blog_gettext_context', 10, 4 );
 
 /**
  * Flatsome options the TPS layout relies on. Filters only, so the

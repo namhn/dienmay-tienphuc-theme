@@ -217,7 +217,10 @@ function tps_footer() {
 					<p class="tps-footer__company"><?php echo esc_html( $data['company'] ); ?></p>
 				<?php endif; ?>
 				<div class="tps-footer__contact">
-					<?php echo do_shortcode( $data['contact'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- editor content from UX Block. ?>
+					<?php
+					// Pictures here (the Bộ Công Thương badge) sit at the bottom of every page: load them when scrolled to.
+					echo preg_replace( '/<img(?![^>]*\sloading=)/i', '<img loading="lazy" decoding="async"', do_shortcode( $data['contact'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- editor content from UX Block.
+					?>
 				</div>
 			</div>
 			<?php
