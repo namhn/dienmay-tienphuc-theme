@@ -158,6 +158,21 @@ function tps_zalo_url() {
 }
 
 /**
+ * Product photos of the home page grids load when scrolled near: they sit
+ * below the banner, and WordPress left ~100 of them (~4 MB) loading at once.
+ *
+ * @param array $attr Image attributes.
+ * @return array
+ */
+function tps_lazy_grid_images( $attr ) {
+	if ( 'tps' === wc_get_loop_prop( 'name' ) && empty( $attr['fetchpriority'] ) ) {
+		$attr['loading']  = 'lazy';
+		$attr['decoding'] = 'async';
+	}
+	return $attr;
+}
+
+/**
  * Render products with the WooCommerce/Flatsome loop card.
  *
  * @param array  $args    WP_Query args (post_type forced to product).
@@ -200,6 +215,7 @@ function tps_render_products( $args, $classes ) {
 	wc_set_loop_prop( 'name', 'tps' );
 	wc_set_loop_prop( 'is_shortcode', true );
 	echo '<div class="products row row-collapse tps-grid ' . esc_attr( $classes ) . '">';
+	add_filter( 'wp_get_attachment_image_attributes', 'tps_lazy_grid_images', 20 );
 	while ( $query->have_posts() ) {
 		$query->the_post();
 		$product = wc_get_product( get_the_ID() );
@@ -207,6 +223,7 @@ function tps_render_products( $args, $classes ) {
 			wc_get_template_part( 'content', 'product' );
 		}
 	}
+	remove_filter( 'wp_get_attachment_image_attributes', 'tps_lazy_grid_images', 20 );
 	echo '</div>';
 	wp_reset_postdata();
 	wc_reset_loop();
