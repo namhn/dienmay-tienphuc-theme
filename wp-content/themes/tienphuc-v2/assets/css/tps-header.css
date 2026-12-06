@@ -3,9 +3,32 @@
  * navy bar with the category menu and page links.
  */
 
-#header.tps-header { position: sticky; top: 0; z-index: 100; background: var(--tps-surface); }
-.admin-bar #header.tps-header { top: 32px; }
+/* The white row and the navy category bar stay at the top of the screen
+   together while the page scrolls; the campaign bar above them scrolls away.
+   The WordPress admin bar is fixed above 600px wide, so the block sits under it. */
+.tps-sticky { position: sticky; top: 0; z-index: 100; }
+.admin-bar .tps-sticky { top: 32px; }
+@media screen and (max-width: 782px) { .admin-bar .tps-sticky { top: 46px; } }
+@media screen and (max-width: 600px) { .admin-bar .tps-sticky { top: 0; } }
+/* Below 850px Flatsome sets overflow-x: hidden on <body>, which makes <body>
+   a scroll box of its own and stops position: sticky on phones. Clip cuts
+   off sideways overflow the same way without that side effect. */
+@supports (overflow-x: clip) {
+	@media (max-width: 849px) {
+		html body { overflow-x: clip; }
+	}
+}
+
+#header.tps-header { position: relative; z-index: 100; background: var(--tps-surface); }
 .tps-header .header-wrapper { position: relative; }
+/* Flatsome's sticky header (has-sticky sticky-jump) still runs while scrolling:
+   it adds .stuck to the wrapper, gives #header a fixed inline height, and its
+   sticky-logo setting enlarges the logo (.stuck #logo img { max-height: 70px
+   !important }). The row is already on screen inside .tps-sticky, so it keeps
+   its normal size: no slide-in, no fixed height, no bigger logo. */
+#header.tps-header { height: auto !important; }
+.tps-header .header-wrapper.stuck { animation: none; }
+.tps-header .header-wrapper.stuck #logo .tps-header__logo-img { max-height: 60px !important; }
 .tps-header .header-bg-color { position: absolute; inset: 0; background: var(--tps-surface); }
 
 .tps-campaign { position: relative; z-index: 90; background: var(--tps-navy); color: #fff; }
@@ -258,6 +281,7 @@
 	.tps-header__logo { flex: 1 1 0; min-width: 0; }
 	.tps-header__logo a { justify-content: center; }
 	.tps-header__logo-img, .tps-header #logo .tps-header__logo-img { max-height: 44px; }
+	.tps-header .header-wrapper.stuck #logo .tps-header__logo-img { max-height: 44px !important; }
 	.tps-header__hotline { display: none; }
 	.tps-header__cart { padding: 0; width: 42px; }
 	.tps-header__cart span { display: none; }
@@ -270,6 +294,9 @@
 .tps-cats__list > .menu-item > a { padding: 11px 30px 11px 15px; color: rgba(74, 74, 74, 0.85); font-weight: 400; }
 .tps-cats__list > .menu-item-has-children > a::after { right: 15px; }
 .tps-cats__list > .menu-item > .sub-menu { width: 260px; max-height: calc(100vh - 220px); padding: 12px 20px; overflow-y: auto; column-count: 1; border: 2px solid #ddd; box-shadow: 1px 1px 15px rgba(0, 0, 0, 0.15); }
+/* A long list (Đồ Gia Dụng) splits into two columns so it fits the screen. */
+.tps-cats__list > .tps-cats__wide > .sub-menu { width: 480px; column-count: 2; column-gap: 28px; }
+.tps-cats__list > .tps-cats__wide > .sub-menu > .menu-item { break-inside: avoid; }
 .tps-cats__list .sub-menu .has-block { display: block; width: auto; margin: 0; }
 .tps-cats__list .sub-menu .has-block > .col { display: block; max-width: 100%; margin: 0; padding: 0; }
 .tps-cats__list .sub-menu .has-block .col-inner { margin: 0; padding: 0; }
@@ -281,6 +308,16 @@
 .tps-cats__list .sub-menu a.menu_lv1 { display: block; padding: 10px 0; color: rgba(74, 74, 74, 0.85); font-weight: 400; line-height: 1.4; text-transform: none; }
 .tps-cats__list .sub-menu a:hover,
 .tps-cats__list .sub-menu a:focus { color: var(--tps-navy); }
+
+/* With tps-catnav.js the open row is the one with .is-open, not the one under
+   the pointer, so a diagonal move to a fly-out does not open the rows it crosses. */
+.tps-cats__list--aim > .menu-item:hover > .sub-menu { display: none; }
+.tps-cats__list--aim > .menu-item.is-open > .sub-menu,
+.tps-cats__list--aim > .menu-item:focus-within > .sub-menu { display: block; }
+.tps-cats__list--aim > .menu-item:hover > a,
+.tps-cats__list--aim > .menu-item > a:hover { color: rgba(74, 74, 74, 0.85); background: transparent; }
+.tps-cats__list--aim > .menu-item.is-open > a,
+.tps-cats__list--aim > .menu-item:focus-within > a { color: var(--tps-navy); background: #f5f7fa; }
 
 /* Same short list in the phone menu: brand rows without the capacity links. */
 .tps #main-menu .sub-menu .has-block .ux-menu { display: none; }

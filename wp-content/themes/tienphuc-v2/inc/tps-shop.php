@@ -391,11 +391,15 @@ add_filter(
 
 /**
  * Brand and category counts of the filter panel follow the current category
- * instead of the whole shop.
+ * instead of the whole shop. A single product page has no list to follow, and
+ * recounting there costs ~2,000 queries, so it shows the plain totals.
  */
 add_filter(
 	'option_woof_show_count_dynamic',
 	static function ( $value ) {
-		return is_admin() ? $value : '1';
+		if ( is_admin() ) {
+			return $value;
+		}
+		return function_exists( 'is_product' ) && is_product() ? '0' : '1';
 	}
 );

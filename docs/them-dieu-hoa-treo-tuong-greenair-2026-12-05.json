@@ -1,0 +1,1999 @@
+{
+ "ngay": "2026-12-05",
+ "viec": "So 152 dieu hoa treo tuong Greenair voi Tien Phuc; dien 81 ban nhap trong + tao 1 mau moi tu Greenair, roi dang",
+ "sao_luu": [
+  "dienmay-truoc-khi-nhap-dieu-hoa-treo-tuong-greenair-2026-12-05.sql.gz",
+  "dienmay-truoc-khi-dang-dieu-hoa-treo-tuong-greenair-2026-12-05.sql.gz"
+ ],
+ "tong": {
+  "greenair": 152,
+  "da_dang_truoc": 70,
+  "chi_co_nhap_trong": 81,
+  "chua_co": 1
+ },
+ "danh_muc_moi": {
+  "495": "Điều hòa Nagakawa",
+  "496": "Điều hòa AUX"
+ },
+ "san_pham": [
+  {
+   "id": 6390,
+   "moi": false,
+   "sku": "RU9CKH-8D",
+   "ten": "Điều hòa Panasonic 9000 BTU 1 chiều inverter RU9CKH-8D",
+   "hang": "panasonic",
+   "gia": 9350000,
+   "gia_hang": 9650000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-9000-btu-1-chieu-inverter-ru9ckh-8d",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-9000-btu-1-chieu-inverter-ru9ckh-8d/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 9000BTU 1HP 1 chiều inverter CU/CS-RU9CKH-8D",
+    "sku": "RU9CKH8D",
+    "price": "9500000",
+    "regular": "9500000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6280,
+   "moi": false,
+   "sku": "CFS-10VGPF",
+   "ten": "Điều hòa Toshiba Comfee 9000 BTU Inverter 1 chiều CFS-10VGPF",
+   "hang": "comfee",
+   "gia": 5000000,
+   "gia_hang": 8290000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-9000-btu-inverter-1-chieu-cfs-10vgpf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-comfee-9000-btu-inverter-1-chieu-cfs-10vgpf/",
+   "lam_sach": [
+    "bỏ câu: Hãy cùng Green Air tìm hiểu những tính năng ưu việt của chiếc điều hòa"
+   ],
+   "truoc": {
+    "title": "Điều hòa Comfee Inverter 1 chiều 1 HP 9350BTU CFS-10VGPF",
+    "sku": "CFS10VGPF",
+    "price": "5350000",
+    "regular": "5350000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6279,
+   "moi": false,
+   "sku": "CFS-10VGX",
+   "ten": "Điều hòa Comfee 1 chiều Inverter 9000BTU CFS-10VGX",
+   "hang": "comfee",
+   "gia": 4950000,
+   "gia_hang": 7890000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-inverter-9000btu-cfs-10vgx",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-1-chieu-inverter-9000btu-cfs-10vgx/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee Inverter 1 chiều 9350 BTU 1HP CFS-10VGX",
+    "sku": "CFS10VGX",
+    "price": "5300000",
+    "regular": "5300000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6476,
+   "moi": false,
+   "sku": "XZ24BKH-8",
+   "ten": "Điều hòa Panasonic 2 chiều Inverter 24.000 BTU CU/CS-XZ24BKH-8",
+   "hang": "panasonic",
+   "gia": 35150000,
+   "gia_hang": 40190000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-2-chieu-inverter-24-000-btu-cu-cs-xz24bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-2-chieu-inverter-24-000-btu-cu-cs-xz24bkh-8/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 Chiều Inverter Lạnh 24.200BTU – Sưởi 27.300BTU/2.5HP CS-XZ24BKH-8",
+    "sku": "XZ24BKH/XZ24BKH8",
+    "price": "35100000",
+    "regular": "35100000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6394,
+   "moi": false,
+   "sku": "RU18CKH-8BD",
+   "ten": "Điều hòa Panasonic Inverter 18000 BTU 1 chiều RU18CKH-8BD",
+   "hang": "panasonic",
+   "gia": 17450000,
+   "gia_hang": 0,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-inverter-18000-btu-1-chieu-ru18ckh-8bd",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-inverter-18000-btu-1-chieu-ru18ckh-8bd/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa treo tường Inverter 1 chiều Panasonic 17700BTU 2HP RU18CKH-8BD",
+    "sku": "RU18CKH8BD",
+    "price": "17500000",
+    "regular": "17500000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6383,
+   "moi": false,
+   "sku": "FTKM25AVMV",
+   "ten": "Điều hòa Daikin 9000 BTU 1 chiều inverter FTKM25AVMV",
+   "hang": "daikin",
+   "gia": 11200000,
+   "gia_hang": 13590000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-inverter-9000-btu-ftkm25avmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-9000-btu-1-chieu-inverter-ftkm25avmv/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Daikin Inverter 1HP 9000btu FTKM25AVMV / RKM25AVMV",
+    "sku": "FTKM25AVMV/RKM25AVMV",
+    "price": "11250000",
+    "regular": "11250000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6272,
+   "moi": false,
+   "sku": "SC-09FB36M",
+   "ten": "Điều hòa Casper 1 chiều 9.200 BTU SC-09FB36M",
+   "hang": "casper",
+   "gia": 4200000,
+   "gia_hang": 5790000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-1-chieu-9-200-btu-sc-09fb36m",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-1-chieu-9-200-btu-sc-09fb36m/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Casper 1 chiều 9200btu 1HP SC-09FB36M",
+    "sku": "SC09FB36M",
+    "price": "4350000",
+    "regular": "4350000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 5942,
+   "moi": false,
+   "sku": "SC-12FB36M",
+   "ten": "Điều hòa Casper 1 chiều 12000BTU SC-12FB36M",
+   "hang": "casper",
+   "gia": 5150000,
+   "gia_hang": 5990000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-1-chieu-12000btu-sc-12fb36m",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-1-chieu-12000btu-sc-12fb36m/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa 1 chiều Casper SC-12FB36M 12.000 BTU",
+    "sku": "SC12FB36M",
+    "price": "5350000",
+    "regular": "5350000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6473,
+   "moi": false,
+   "sku": "SRK/SRC09CTR-S5",
+   "ten": "Điều hòa Mitsubishi Heavy 1 chiều 9000 BTU SRK/SRC09CTR-S5",
+   "hang": "mitsubishi heavy",
+   "gia": 6700000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-1-chieu-9000-btu-srk-src09ctr-s5.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-1-chieu-9000-btu-srk-src09ctr-s5/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy 9000BTU 1 chiều SRK/SRC09CTR-S5",
+    "sku": "SRC09CTRS5/SRK09CTRS5",
+    "price": "6850000",
+    "regular": "6850000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 6688,
+   "moi": false,
+   "sku": "SRK/SRC12CT-S5",
+   "ten": "Điều hòa Mitsubishi Heavy 1 chiều 12000 BTU SRK/SRC12CT-S5",
+   "hang": "mitsubishi heavy",
+   "gia": 8800000,
+   "gia_hang": 0,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-1-chieu-12000-btu-srk-src12ct-s5.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-1-chieu-12000-btu-srk-src12ct-s5/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy 1 chiều 1.5HP 12000BTU SRK/SRC12CT-S5",
+    "sku": "SRC12CTS5/SRK12CTS5",
+    "price": "9000000",
+    "regular": "9000000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 6423,
+   "moi": false,
+   "sku": "SRK/SRC18CS-S5",
+   "ten": "Điều hòa Mitsubishi Heavy 1 chiều 18000 BTU SRK/SRC18CS-S5",
+   "hang": "mitsubishi heavy",
+   "gia": 13600000,
+   "gia_hang": 16200000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-1-chieu-18000-btu-srk-src18cs-s5.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-1-chieu-18000-btu-srk-src18cs-s5/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy 1 chiều 2HP 18.000BTU SRK/SRC18CS-S5",
+    "sku": "SRC18CSS5/SRK18CSS5",
+    "price": "13800000",
+    "regular": "13800000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 6343,
+   "moi": false,
+   "sku": "IFC24M1",
+   "ten": "Điều hòa LG Inverter 1 chiều 24000 BTU IFC24M1",
+   "hang": "lg",
+   "gia": 13750000,
+   "gia_hang": 20790000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-inverter-1-chieu-24000-btu-ifc24m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-inverter-1-chieu-24000-btu-ifc24m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter 24000BTU 2.5HP IFC24M1",
+    "sku": "IFC24M1",
+    "price": "13350000",
+    "regular": "13350000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6504,
+   "moi": false,
+   "sku": "NS-C18R2T30",
+   "ten": "Điều hòa 1 chiều Nagakawa 18000BTU NS-C18R2T30",
+   "hang": "nagakawa",
+   "gia": 7950000,
+   "gia_hang": 12500000,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/dieu-hoa-1-chieu-inverter-nagakawa-18000btu-ns-c18r2t30",
+   "link": "http://127.0.0.1:8080/dieu-hoa-1-chieu-nagakawa-18000btu-ns-c18r2t30/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa 1 chiều Nagakawa 18000Btu NS-C18R2T30",
+    "sku": "NSC18R2T30",
+    "price": "7950000",
+    "regular": "7950000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6440,
+   "moi": false,
+   "sku": "NIS-C18R2U51",
+   "ten": "Điều hòa treo tường Nagakawa 1 chiều Inverter NIS-C18R2U51",
+   "hang": "nagakawa",
+   "gia": 8900000,
+   "gia_hang": 15300000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-treo-tuong-nagakawa-1-chieu-inverter-nis-c18r2u51",
+   "link": "http://127.0.0.1:8080/dieu-hoa-treo-tuong-nagakawa-1-chieu-inverter-nis-c18r2u51/",
+   "lam_sach": [
+    "ảnh lấy từ web khác"
+   ],
+   "truoc": {
+    "title": "Điều hòa Nagakawa Inverter 2HP NIS-C18R2U51",
+    "sku": "C18R2U51/NISC18R2U51",
+    "price": "8800000",
+    "regular": "8800000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6302,
+   "moi": false,
+   "sku": "SC-24FB36M",
+   "ten": "Điều hòa Casper 1 chiều 24000BTU SC-24FB36M",
+   "hang": "casper",
+   "gia": 11950000,
+   "gia_hang": 0,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-1-chieu-23-900-btu-sc-24fb36m",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-1-chieu-24000btu-sc-24fb36m/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Casper 1 chiều 24000BTU SC-24FB36M",
+    "sku": "SC24FB36M",
+    "price": "12000000",
+    "regular": "12000000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6392,
+   "moi": false,
+   "sku": "IEC24M2",
+   "ten": "Điều hòa LG 1 chiều Inverter 24000 BTU IEC24M2",
+   "hang": "lg",
+   "gia": 15550000,
+   "gia_hang": 25290000,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-1-chieu-inverter-24000-btu-iec24m2",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-1-chieu-inverter-24000-btu-iec24m2/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter 21200BTU 2.5HP IEC24M2",
+    "sku": "IEC24M2",
+    "price": "15200000",
+    "regular": "15200000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6412,
+   "moi": false,
+   "sku": "FTKF50ZVMV",
+   "ten": "Điều hòa Daikin 1 chiều 18.000BTU inverter FTKF50ZVMV",
+   "hang": "daikin",
+   "gia": 17000000,
+   "gia_hang": 0,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-1-chieu-18-000btu-inverter-ftkf50zvmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-1-chieu-18-000btu-inverter-ftkf50zvmv/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Daikin Inverter 2 HP FTKF50ZVMV",
+    "sku": "FTKF50ZVMV",
+    "price": "16900000",
+    "regular": "16900000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6436,
+   "moi": false,
+   "sku": "FTKF35ZVMV",
+   "ten": "Điều hòa Daikin 1 chiều 12.000BTU inverter FTKF35ZVMV",
+   "hang": "daikin",
+   "gia": 11150000,
+   "gia_hang": 12970000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-1-chieu-12-000btu-inverter-ftkf35zvmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-1-chieu-12-000btu-inverter-ftkf35zvmv/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Daikin 1 chiều 12.000BTU Inverter FTKF35ZVMV",
+    "sku": "FTKF35ZVMV",
+    "price": "11200000",
+    "regular": "11200000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6421,
+   "moi": false,
+   "sku": "FTKF25ZVMV",
+   "ten": "Điều hòa Daikin 1 chiều 9.000BTU inverter FTKF25ZVMV",
+   "hang": "daikin",
+   "gia": 9200000,
+   "gia_hang": 0,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/may-lanh-daikin-inverter-1-0hp-ftkf25zvmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-1-chieu-9-000btu-inverter-ftkf25zvmv/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Daikin 1 chiều 1 HP 9000Btu Inverter FTKF25ZVMV",
+    "sku": "FTKF25ZVMV",
+    "price": "9200000",
+    "regular": "9200000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6373,
+   "moi": false,
+   "sku": "IEC12G2",
+   "ten": "Điều hòa LG Inverter 1 chiều 12000BTU IEC12G2",
+   "hang": "lg",
+   "gia": 7800000,
+   "gia_hang": 8390000,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-inverter-1-chieu-12000btu-iec12g2",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-inverter-1-chieu-12000btu-iec12g2/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter 1.5 HP IEC12G2",
+    "sku": "IEC12G2",
+    "price": "8250000",
+    "regular": "8250000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6325,
+   "moi": false,
+   "sku": "JA25VF",
+   "ten": "Điều hòa Mitsubishi Electric 1 chiều Inverter 9000BTU MSY/MUY-JA25VF",
+   "hang": "mitsubishi electric",
+   "gia": 8700000,
+   "gia_hang": 9990000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/may-lanh-mitsubishi-inverter-9000btu-msy-muy-ja25vf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-1-chieu-inverter-9000btu-msy-muy-ja25vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Electric 1 chiều 9000BTU 1HP inverter MSY/MUY-JA25VF",
+    "sku": "JA25VF/MUYJA25VF",
+    "price": "8650000",
+    "regular": "8650000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6401,
+   "moi": false,
+   "sku": "SRK/SRC50ZSPS-W5",
+   "ten": "Điều hòa Mitsubishi Heavy 18.000BTU 2 chiều inverter SRK/SRC50ZSPS-W5",
+   "hang": "mitsubishi heavy",
+   "gia": 18900000,
+   "gia_hang": 0,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-18-000btu-2-chieu-inverter-srk-src50zsps-w5",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-18-000btu-2-chieu-inverter-srk-src50zsps-w5/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy 18000BTU 2HP 2 chiều inverter SRK/SRC50ZSPS-W5",
+    "sku": "SRC50ZSPSW5/SRK50ZSPSW5",
+    "price": "18800000",
+    "regular": "18800000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 6511,
+   "moi": false,
+   "sku": "NIS-C09R2U51",
+   "ten": "Điều hòa Nagakawa 1 chiều Inverter 9000BTU NIS-C09R2U51",
+   "hang": "nagakawa",
+   "gia": 4850000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-nagakawa-1-chieu-inverter-9000btu-nis-c09r2u51",
+   "link": "http://127.0.0.1:8080/dieu-hoa-nagakawa-1-chieu-inverter-9000btu-nis-c09r2u51/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa treo tường Inverter 1 chiều NIS-C09R2U51",
+    "sku": "NISC09R2U51",
+    "price": "4700000",
+    "regular": "4700000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6477,
+   "moi": false,
+   "sku": "XZ18BKH-8",
+   "ten": "Điều hòa Panasonic 18000 BTU 2 chiều inverter XZ18BKH-8",
+   "hang": "panasonic",
+   "gia": 24700000,
+   "gia_hang": 29390000,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-18000-btu-2-chieu-inverter-xz18bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-18000-btu-2-chieu-inverter-xz18bkh-8/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 Chiều Inverter Lạnh 17.100BTU – Sưởi 20.600BTU/2HP CS-XZ18BKH-8",
+    "sku": "XZ18BKH/XZ18BKH8",
+    "price": "24800000",
+    "regular": "24800000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6381,
+   "moi": false,
+   "sku": "FTKM50AVMV",
+   "ten": "Điều hòa Daikin inverter 18000 BTU 1 chiều FTKM50AVMV",
+   "hang": "daikin",
+   "gia": 21250000,
+   "gia_hang": 25790000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-inverter-18000-btu-1-chieu-ftkm50avmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-inverter-18000-btu-1-chieu-ftkm50avmv/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Daikin Inverter 2HP 18000BTU FTKM50AVMV/RKM50AVMV",
+    "sku": "FTKM50AVMV/RKM50AVMV",
+    "price": "21250000",
+    "regular": "21250000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6382,
+   "moi": false,
+   "sku": "FTKM35AVMV",
+   "ten": "Điều hòa Daikin 12000 BTU 1 chiều inverter FTKM35AVMV",
+   "hang": "daikin",
+   "gia": 13850000,
+   "gia_hang": 16990000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-12000-btu-1-chieu-inverter-ftkm35avmv",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-12000-btu-1-chieu-inverter-ftkm35avmv/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Daikin Inverter 1.5HP 12000btu FTKM35AVMV/RKM35AVMV",
+    "sku": "FTKM35AVMV/RKM35AVMV",
+    "price": "14000000",
+    "regular": "14000000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6254,
+   "moi": false,
+   "sku": "CFS-24FGY",
+   "ten": "Điều hòa Comfee Toshiba 1 chiều 24000 BTU CFS-24FGY",
+   "hang": "comfee",
+   "gia": 10550000,
+   "gia_hang": 13990000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-toshiba-1-chieu-24000-btu-cfs-24fgy",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-toshiba-1-chieu-24000-btu-cfs-24fgy/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Comfee 1 chiều CFS-24FGY 24000 BTU",
+    "sku": "CFS24FGY/CFS24FGYF",
+    "price": "10900000",
+    "regular": "10900000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6303,
+   "moi": false,
+   "sku": "SC-18FB36M",
+   "ten": "Điều hòa Casper 1 chiều 18000BTU SC-18FB36M",
+   "hang": "casper",
+   "gia": 8750000,
+   "gia_hang": 9300000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-1-chieu-18000btu-sc-18fb36m",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-1-chieu-18000btu-sc-18fb36m/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Casper 18000BTU 1 chiều cơ SC-18FB36M",
+    "sku": "SC18FB36M",
+    "price": "9000000",
+    "regular": "9000000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6260,
+   "moi": false,
+   "sku": "CFS-12FGY",
+   "ten": "Điều hòa Comfee Toshiba 1 chiều 12000 BTU CFS-12FGY",
+   "hang": "comfee",
+   "gia": 5200000,
+   "gia_hang": 7990000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-toshiba-1-chieu-12000-btu-cfs-12fgy",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-toshiba-1-chieu-12000-btu-cfs-12fgy/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee 1 chiều 12000BTU CFS-12FGY",
+    "sku": "CFS12FGY",
+    "price": "5250000",
+    "regular": "5250000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6305,
+   "moi": false,
+   "sku": "CFS-09FGY",
+   "ten": "Điều hòa Comfee Toshiba 1 chiều 9000 BTU CFS-09FGY",
+   "hang": "comfee",
+   "gia": 4300000,
+   "gia_hang": 5990000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-toshiba-1-chieu-9000-btu-cfs-09fgy",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-toshiba-1-chieu-9000-btu-cfs-09fgy/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee 1 HP CFS-09FGY 9.000BTU",
+    "sku": "CFS09FGY",
+    "price": "4250000",
+    "regular": "4250000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6377,
+   "moi": false,
+   "sku": "IFC12M1",
+   "ten": "Điều hòa LG Inverter 1 chiều 12000 BTU IFC12M1",
+   "hang": "lg",
+   "gia": 6350000,
+   "gia_hang": 9290000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-inverter-1-chieu-12000-btu-ifc12m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-inverter-1-chieu-12000-btu-ifc12m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter 1.5HP IFC12M1",
+    "sku": "IFC12M1",
+    "price": "6500000",
+    "regular": "6500000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6378,
+   "moi": false,
+   "sku": "IFC09M1",
+   "ten": "Điều hòa LG Inverter 1 chiều 9000 BTU IFC09M1",
+   "hang": "lg",
+   "gia": 5800000,
+   "gia_hang": 7990000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-inverter-9000-btu-ifc09m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-inverter-1-chieu-9000-btu-ifc09m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter 1 HP IFC09M1",
+    "sku": "IFC09M1",
+    "price": "5700000",
+    "regular": "5700000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6255,
+   "moi": false,
+   "sku": "CFS-18FGY",
+   "ten": "Điều hòa Comfee Toshiba 1 chiều 18000 BTU CFS-18FGY",
+   "hang": "comfee",
+   "gia": 8400000,
+   "gia_hang": 10990000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-toshiba-1-chieu-18000-btu-cfs-18fgy",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-toshiba-1-chieu-18000-btu-cfs-18fgy/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee 1 chiều 18000 BTU CFS-18FGYF",
+    "sku": "CFS18FGYF",
+    "price": "9000000",
+    "regular": "9000000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6396,
+   "moi": false,
+   "sku": "FTF85XV1V",
+   "ten": "Điều hòa Daikin 1 chiều 28000BTU FTF85XV1V",
+   "hang": "daikin",
+   "gia": 22700000,
+   "gia_hang": 25800000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-daikin-28000btu-1-chieu-ftf85xv1v",
+   "link": "http://127.0.0.1:8080/dieu-hoa-daikin-1-chieu-28000btu-ftf85xv1v/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa 1 chiều Daikin 28000BTU 3.5HP FTF85XV1V / RF85XV1V",
+    "sku": "FTF85XV1V/RF85XV1V",
+    "price": "22450000",
+    "regular": "22450000",
+    "sale": "",
+    "cats": [
+     26,
+     49
+    ]
+   }
+  },
+  {
+   "id": 6532,
+   "moi": false,
+   "sku": "JS25VF",
+   "ten": "Điều hòa Mitsubishi electric 9000BTU 1 chiều JS25VF",
+   "hang": "mitsubishi electric",
+   "gia": 6950000,
+   "gia_hang": 9550000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-electric-1-chieu-9000-btu-js25vf.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-9000btu-1-chieu-js25vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Mitsubishi Electric 9000BTU 1HP MS/MU-JS25VF",
+    "sku": "JS25VF/MUJS25VF",
+    "price": "7000000",
+    "regular": "7000000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6531,
+   "moi": false,
+   "sku": "JS35VF",
+   "ten": "Điều hòa Mitsubishi electric 12000BTU 1 chiều JS35VF",
+   "hang": "mitsubishi electric",
+   "gia": 9000000,
+   "gia_hang": 11550000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-electric-1-chieu-12000-btu-js35vf.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-12000btu-1-chieu-js35vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Mitsubishi Electric 12000BTU 1.5HP MS/MU-JS35VF",
+    "sku": "JS35VF/MUJS35VF",
+    "price": "9050000",
+    "regular": "9050000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6595,
+   "moi": false,
+   "sku": "GSC-12IP25",
+   "ten": "Điều hòa Casper inverter 12.000 1 chiều BTU có lọc bụi mịn GSC-12IP25",
+   "hang": "casper",
+   "gia": 6250000,
+   "gia_hang": 9690000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-inverter-1-chieu-12000-btu-gsc-12ip25.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-inverter-12-000-1-chieu-btu-co-loc-bui-min-gsc-12ip25/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Casper 1 chiều Inverter 1.5HP-12.000BTU GSC-12IP25",
+    "sku": "15HP12000BTU/GSC12IP25",
+    "price": "7000000",
+    "regular": "7000000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6576,
+   "moi": false,
+   "sku": "YZ18AKH-8",
+   "ten": "Điều hòa Panasonic 2 chiều 18.000BTU inverter YZ18AKH-8",
+   "hang": "panasonic",
+   "gia": 20200000,
+   "gia_hang": 25890000,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/may-lanh-2-chieu-panasonic-inverter-18000-btu-cu-cs-yz18akh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-2-chieu-18-000btu-inverter-yz18akh-8/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 chiều 18.000BTU inverter YZ18AKH-8",
+    "sku": "YZ18AKH8",
+    "price": "20300000",
+    "regular": "20300000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6533,
+   "moi": false,
+   "sku": "HT35VF",
+   "ten": "Điều hòa Mitsubishi Electric 12000BTU 2 chiều inverter HT35VF",
+   "hang": "mitsubishi electric",
+   "gia": 12900000,
+   "gia_hang": 0,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-electric-12000btu-2-chieu-inverter-msz-muz-ht35vf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-12000btu-2-chieu-inverter-ht35vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Electric 2 chiều Inverter 12.000BTU/1.5HP MSZ-HT35VF",
+    "sku": "HT35VF/MSZHT35VF",
+    "price": "12850000",
+    "regular": "12850000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6422,
+   "moi": false,
+   "sku": "SRK/SRC35ZSPS-W5",
+   "ten": "Điều hòa Mitsubishi Heavy 12.000BTU 2 chiều inverter SRK/SRC35ZSPS-W5",
+   "hang": "mitsubishi heavy",
+   "gia": 12000000,
+   "gia_hang": 14600000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-12.000btu-2-chieu-inverter-srk-src35zsps-w5.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-12-000btu-2-chieu-inverter-srk-src35zsps-w5/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy 2 chiều 1.5HP 12000BTU Inverter SRK/SRC35ZSPS-W5",
+    "sku": "SRC35ZSPSW5/SRK35ZSPSW5",
+    "price": "12050000",
+    "regular": "12050000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 30008,
+   "moi": true,
+   "sku": "MC-12IS33",
+   "ten": "Điều hòa Casper Inverter 1 chiều 12000 BTU MC-12IS33",
+   "hang": "casper",
+   "gia": 5500000,
+   "gia_hang": 8450000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-inverter-1-chieu-12000-btu-mc-12is33.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-inverter-1-chieu-12000-btu-mc-12is33/",
+   "lam_sach": [],
+   "truoc": null
+  },
+  {
+   "id": 6277,
+   "moi": false,
+   "sku": "CFS-18VGX",
+   "ten": "Điều hòa Comfee 1 chiều Inverter 18000BTU CFS-18VGX",
+   "hang": "comfee",
+   "gia": 8950000,
+   "gia_hang": 12990000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-1-chieu-inverter-18000btu-cfs-18vgx",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-1-chieu-inverter-18000btu-cfs-18vgx/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee Inverter 1 chiều 2 HP 18000 BTU CFS-18VGX",
+    "sku": "CFS18VGX",
+    "price": "9150000",
+    "regular": "9150000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6375,
+   "moi": false,
+   "sku": "CFS-25VGX",
+   "ten": "Điều hòa Comfee 1 chiều Inverter 24000 BTU CFS-25VGX",
+   "hang": "comfee",
+   "gia": 11850000,
+   "gia_hang": 15290000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-1-chieu-inverter-24000-btu-cfs-25vgx",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-1-chieu-inverter-24000-btu-cfs-25vgx/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee Inverter 24000BTU 2.5 HP CFS-25VGX",
+    "sku": "CFS25VGX",
+    "price": "11600000",
+    "regular": "11600000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6534,
+   "moi": false,
+   "sku": "HT25VF",
+   "ten": "Điều hòa Mitsubishi Electric 9000BTU 2 chiều inverter HT25VF",
+   "hang": "mitsubishi electric",
+   "gia": 10300000,
+   "gia_hang": 0,
+   "so_anh": 7,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-electric-9000btu-2-chieu-inverter-ht25vf.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-9000btu-2-chieu-inverter-ht25vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Electric 2 chiều Inverter 9.000BTU/1HP MSZ-HT25VF",
+    "sku": "HT25VF/MSZHT25VF",
+    "price": "10300000",
+    "regular": "10300000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6324,
+   "moi": false,
+   "sku": "MSY/MUY-JA35VF",
+   "ten": "Điều hòa Mitsubishi Electric 1 chiều Inverter 12000BTU MSY/MUY-JA35VF",
+   "hang": "mitsubishi electric",
+   "gia": 10750000,
+   "gia_hang": 14290000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-inverter-1-chieu-12000btu-msy-muy-ja35vf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-1-chieu-inverter-12000btu-msy-muy-ja35vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Electric Inverter 12000BTU 1.5hp MSY-JA35VF",
+    "sku": "JA35VF/MSYJA35VF",
+    "price": "10800000",
+    "regular": "10800000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6311,
+   "moi": false,
+   "sku": "MSY/MUY-JA50VF",
+   "ten": "Điều hòa Mitsubishi Electric 1 chiều Inverter 18000BTU MSY/MUY-JA50VF",
+   "hang": "mitsubishi electric",
+   "gia": 17700000,
+   "gia_hang": 22250000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-inverter-1-chieu-18000btu-msy-muy-ja50vf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-electric-1-chieu-inverter-18000btu-msy-muy-ja50vf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Electric 1 chiều 2HP 18000BTU inverter MSY/MUY-JA50VF",
+    "sku": "MSYJA50VF/MUYJA50VF",
+    "price": "17300000",
+    "regular": "17300000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6258,
+   "moi": false,
+   "sku": "QH-24IU36A",
+   "ten": "Điều hòa Casper 2 chiều Inverter 24000BTU QH-24IU36A",
+   "hang": "casper",
+   "gia": 15200000,
+   "gia_hang": 16500000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-2-chieu-inverter-24000btu-qh-24iu36a",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-2-chieu-inverter-24000btu-qh-24iu36a/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Casper 2 chiều Inverter 22000 BTU QH-24IU36A",
+    "sku": "QH24IU36/QH24IU36A",
+    "price": "15500000",
+    "regular": "15500000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6278,
+   "moi": false,
+   "sku": "CFS-13VGX",
+   "ten": "Điều hòa Comfee 1 chiều Inverter 12000BTU CFS-13VGX",
+   "hang": "comfee",
+   "gia": 5950000,
+   "gia_hang": 8890000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-1-chieu-inverter-12000btu-cfs-13vgx",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-1-chieu-inverter-12000btu-cfs-13vgx/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Comfee Inverter 12000btu 1.5 HP CFS-13VGX",
+    "sku": "CFS13VGX",
+    "price": "6300000",
+    "regular": "6300000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6508,
+   "moi": false,
+   "sku": "NIS-C12R2U51",
+   "ten": "Điều hòa Nagakawa 12000BTU 1 chiều inverter NIS-C12R2U51",
+   "hang": "nagakawa",
+   "gia": 5550000,
+   "gia_hang": 10600000,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-nagakawa-12000btu-1-chieu-inverter-nis-c12r2u51",
+   "link": "http://127.0.0.1:8080/dieu-hoa-nagakawa-12000btu-1-chieu-inverter-nis-c12r2u51/",
+   "lam_sach": [
+    "bỏ mục Ưu đãi khi mua hàng tại Điện máy Green Air",
+    "bỏ phần quảng cáo Greenair",
+    "bỏ phần quảng cáo Greenair",
+    "bỏ phần quảng cáo Greenair"
+   ],
+   "truoc": {
+    "title": "Điều hòa treo tường Inverter 1 chiều 12000btu NIS-C12R2U51",
+    "sku": "NISC12R2U51",
+    "price": "5500000",
+    "regular": "5500000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6304,
+   "moi": false,
+   "sku": "QH-18IU36A",
+   "ten": "Điều hòa 2 chiều Casper Inverter 18000 BTU QH-18IU36A",
+   "hang": "casper",
+   "gia": 12550000,
+   "gia_hang": 16790000,
+   "so_anh": 8,
+   "nguon": "https://greenair.com.vn/dieu-hoa-2-chieu-casper-inverter-18000-btu-qh-18iu36a",
+   "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-casper-inverter-18000-btu-qh-18iu36a/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa 2 chiều Casper Inverter 2 HP QH-18IU36A",
+    "sku": "QH18IU36A",
+    "price": "12700000",
+    "regular": "12700000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6397,
+   "moi": false,
+   "sku": "CFS-13FWFF-V",
+   "ten": "Điều hòa Comfee Toshiba 12.000 BTU CFS-13FWFF-V",
+   "hang": "comfee",
+   "gia": 5200000,
+   "gia_hang": 7800000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-toshiba-12000-btu-cfs-13fwff-v.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-toshiba-12-000-btu-cfs-13fwff-v/",
+   "lam_sach": [
+    "bỏ đoạn: Đọc thêm: Combo lắp đặt siêu rẻ - Chỉ có tại Điện máy GreenAir",
+    "bỏ đoạn: Hotline: 024.999.55.888"
+   ],
+   "truoc": {
+    "title": "Điều hoà Comfee 1 chiều 11500BTU 1.5HP CFS-13FWFF-V",
+    "sku": "CFS13FWFFV",
+    "price": "5150000",
+    "regular": "5150000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6495,
+   "moi": false,
+   "sku": "CFS-10VCB1",
+   "ten": "Điều hòa Toshiba Comfee Inverter 1HP CFS-10VCB1",
+   "hang": "comfee",
+   "gia": 6900000,
+   "gia_hang": 9490000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-inverter-1-hp-cfs-10vcb1.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-comfee-inverter-1hp-cfs-10vcb1/",
+   "lam_sach": [
+    "bỏ đoạn: Đọc thêm: Combo lắp đặt siêu rẻ - Chỉ có tại Điện máy GreenAir",
+    "bỏ đoạn: Hotline: 024.999.55.888"
+   ],
+   "truoc": {
+    "title": "Điều hoà Comfee Inverter 10000btu 1 HP CFS-10VCB1",
+    "sku": "CFS10VCB1",
+    "price": "6300000",
+    "regular": "6300000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6577,
+   "moi": false,
+   "sku": "YZ12AKH-8",
+   "ten": "Điều hòa Panasonic 2 chiều 12.000BTU inverter YZ12AKH-8",
+   "hang": "panasonic",
+   "gia": 13150000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-2-chieu-12.000btu-inverter-yz12akh-8.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-2-chieu-12-000btu-inverter-yz12akh-8/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 chiều 12.000BTU inverter YZ12AKH-8",
+    "sku": "YZ12AKH8",
+    "price": "13350000",
+    "regular": "13350000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6447,
+   "moi": false,
+   "sku": "SC-09FS36",
+   "ten": "Điều hòa Casper 9000 BTU 1 chiều SC-09FS36",
+   "hang": "casper",
+   "gia": 3850000,
+   "gia_hang": 6600000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-9000-btu-1-chieu-sc-09fs36.html",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-9000-btu-1-chieu-sc-09fs36/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa 1 chiều Casper 9.000BTU SC-09FS36",
+    "sku": "SC09FS36",
+    "price": "4600000",
+    "regular": "4600000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6425,
+   "moi": false,
+   "sku": "SC-09FB36A",
+   "ten": "Điều hòa Casper 1 chiều 9000BTU SC-09FB36A",
+   "hang": "casper",
+   "gia": 4200000,
+   "gia_hang": 6990000,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-casper-9000-btu-1-chieu-sc-09fb36a",
+   "link": "http://127.0.0.1:8080/dieu-hoa-casper-1-chieu-9000btu-sc-09fb36a/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hoà Casper 1 HP 9000btu SC-09FB36A",
+    "sku": "SC09FB36A",
+    "price": "4300000",
+    "regular": "4300000",
+    "sale": "",
+    "cats": [
+     26,
+     48
+    ]
+   }
+  },
+  {
+   "id": 6419,
+   "moi": false,
+   "sku": "RAS-H10S5KCV2G-V",
+   "ten": "Điều hòa Toshiba Inverter 9000 BTU RAS-H10S5KCV2G-V",
+   "hang": "toshiba",
+   "gia": 7600000,
+   "gia_hang": 10500000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/may-lanh-toshiba-inverter-9000btu-ras-h10s5kcv2g-v",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-inverter-9000-btu-ras-h10s5kcv2g-v/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Toshiba Inverter 1 HP 9000btu RAS-H10S5KCV2G-V",
+    "sku": "RASH10S5KCV2GV",
+    "price": "7800000",
+    "regular": "7800000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6418,
+   "moi": false,
+   "sku": "RAS-H13S5KCV2G-V",
+   "ten": "Điều hoà Toshiba Inverter 12000 BTU RAS-H13S5KCV2G-V",
+   "hang": "toshiba",
+   "gia": 9800000,
+   "gia_hang": 12400000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-toshiba-inverter-12000-btu-ras-h13s5kcv2g-v",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-inverter-12000-btu-ras-h13s5kcv2g-v/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Toshiba Inverter 1.5 HP 12000btu RAS-H13S5KCV2G-V",
+    "sku": "RASH13S5KCV2GV",
+    "price": "9200000",
+    "regular": "9200000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6417,
+   "moi": false,
+   "sku": "RAS-H18S5KCV2G-V",
+   "ten": "Điều hoà Toshiba Inverter 18000 BTU RAS-H18S5KCV2G-V",
+   "hang": "toshiba",
+   "gia": 15700000,
+   "gia_hang": 18500000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-toshiba-inverter-18000-btu-ras-h18s5kcv2g-v",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-inverter-18000-btu-ras-h18s5kcv2g-v/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Toshiba Inverter 2HP 17000btu RAS-H18S5KCV2G-V",
+    "sku": "RASH18S5KCV2GV",
+    "price": "16200000",
+    "regular": "16200000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6416,
+   "moi": false,
+   "sku": "RAS-H24S5KCV2G-V",
+   "ten": "Điều hoà Toshiba Inverter 24000 BTU RAS-H24S5KCV2G-V",
+   "hang": "toshiba",
+   "gia": 18000000,
+   "gia_hang": 23500000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-toshiba-inverter-24000-btu-ras-h24s5kcv2g-v",
+   "link": "http://127.0.0.1:8080/dieu-hoa-toshiba-inverter-24000-btu-ras-h24s5kcv2g-v/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà Toshiba Inverter 2.5 HP 20400btu RAS-H24S5KCV2G-V",
+    "sku": "RASH24S5KCV2GV",
+    "price": "18800000",
+    "regular": "18800000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6497,
+   "moi": false,
+   "sku": "AW10CAA4DI-3VN",
+   "ten": "Điều hoà Aux Inverter 9000 BTU 1 chiều AW10CAA4DI-3VN",
+   "hang": "aux",
+   "gia": 4850000,
+   "gia_hang": 5250000,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-aux-inverter-9000-btu-1-chieu-aw10caa4di-3vn",
+   "link": "http://127.0.0.1:8080/dieu-hoa-aux-inverter-9000-btu-1-chieu-aw10caa4di-3vn/",
+   "lam_sach": [
+    "bỏ mục Liên hệ Green Air Việt Nam ngay để mua điều hòa giá rẻ 2025",
+    "bỏ đoạn: GreenAir Việt Nam là một đơn vị chuyên cung cấp các sản phẩm điện máy "
+   ],
+   "truoc": {
+    "title": "Điều hoà AUX Inverter 9200btu 1 HP AW10CAA4DI-3VN",
+    "sku": "AW10CAA4DI3VN",
+    "price": "4800000",
+    "regular": "4800000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6496,
+   "moi": false,
+   "sku": "AW13CAA4DI-3VN",
+   "ten": "Điều hoà Aux Inverter 12000 BTU 1 chiều AW13CAA4DI-3VN",
+   "hang": "aux",
+   "gia": 5650000,
+   "gia_hang": 0,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-aux-inverter-12000-btu-1-chieu-aw13caa4di-3vn",
+   "link": "http://127.0.0.1:8080/dieu-hoa-aux-inverter-12000-btu-1-chieu-aw13caa4di-3vn/",
+   "lam_sach": [
+    "bỏ đoạn: GreenAir Việt Nam là một đơn vị chuyên cung cấp các sản phẩm điện máy "
+   ],
+   "truoc": {
+    "title": "Điều hoà AUX Inverter 12100btu 1.5 HP AW13CAA4DI-3VN",
+    "sku": "AW13CAA4DI3VN",
+    "price": "5550000",
+    "regular": "5550000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6338,
+   "moi": false,
+   "sku": "AW18CAA4DI-5VN",
+   "ten": "Điều hoà Aux Inverter 18000 BTU 1 chiều AW18CAA4DI-5VN",
+   "hang": "aux",
+   "gia": 10850000,
+   "gia_hang": 0,
+   "so_anh": 6,
+   "nguon": "https://greenair.com.vn/dieu-hoa-aux-inverter-18000-btu-1-chieu-aw18caa4di-5vn",
+   "link": "http://127.0.0.1:8080/dieu-hoa-aux-inverter-18000-btu-1-chieu-aw18caa4di-5vn/",
+   "lam_sach": [
+    "bỏ đoạn: GreenAir Việt Nam là một đơn vị chuyên cung cấp các sản phẩm điện máy "
+   ],
+   "truoc": {
+    "title": "Điều hoà AUX 18000btu Inverter 2 HP AW18CAA4DI-5VN",
+    "sku": "AW18CAA4DI5VN",
+    "price": "8600000",
+    "regular": "8600000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6337,
+   "moi": false,
+   "sku": "AW24CAA4DI-3VN",
+   "ten": "Điều hoà Aux Inverter 24000 BTU 1 chiều AW24CAA4DI-3VN",
+   "hang": "aux",
+   "gia": 11650000,
+   "gia_hang": 0,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-aux-inverter-24000-btu-1-chieu-aw24caa4di-3vn",
+   "link": "http://127.0.0.1:8080/dieu-hoa-aux-inverter-24000-btu-1-chieu-aw24caa4di-3vn/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà AUX 21600btu Inverter 2.5 HP AW24CAA4DI-3VN",
+    "sku": "AW24CAA4DI3VN",
+    "price": "11050000",
+    "regular": "11050000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6466,
+   "moi": false,
+   "sku": "IDH09M1",
+   "ten": "Điều hoà LG 2 chiều 9000 BTU inverter IDH09M1",
+   "hang": "lg",
+   "gia": 9050000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-2-chieu-9000-btu-inverter-idh09m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-2-chieu-9000-btu-inverter-idh09m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà 2 chiều LG Inverter 9200btu 1 HP IDH09M1",
+    "sku": "IDH09M1",
+    "price": "9100000",
+    "regular": "9100000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6492,
+   "moi": false,
+   "sku": "IDH12M1",
+   "ten": "Điều hoà LG 2 chiều 12000 BTU inverter IDH12M1",
+   "hang": "lg",
+   "gia": 11000000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-2-chieu-12000-btu-inverter-idh12m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-2-chieu-12000-btu-inverter-idh12m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter AI Air 1.5HP 2 chiều 12.000btu IDH12M1",
+    "sku": "IDH12M1",
+    "price": "11150000",
+    "regular": "11150000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6465,
+   "moi": false,
+   "sku": "IDH18M1",
+   "ten": "Điều hoà LG 18000BTU 2 chiều inverter IDH18M1",
+   "hang": "lg",
+   "gia": 17250000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-18000btu-2-chieu-inverter-idh18m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-18000btu-2-chieu-inverter-idh18m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà 2 chiều LG Inverter 18100btu 2 HP IDH18M1",
+    "sku": "IDH18M1",
+    "price": "16700000",
+    "regular": "16700000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6464,
+   "moi": false,
+   "sku": "IDH24M1",
+   "ten": "Điều hoà LG 24000BTU 2 chiều inverter IDH24M1",
+   "hang": "lg",
+   "gia": 22400000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-24000btu-2-chieu-inverter-idh24m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-24000btu-2-chieu-inverter-idh24m1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG Inverter AI Air 2 chiều 24.000btu 2.5HP IDH24M1",
+    "sku": "IDH24M1",
+    "price": "21700000",
+    "regular": "21700000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6467,
+   "moi": false,
+   "sku": "IDC18M1",
+   "ten": "Điều hòa LG 18000 BTU 1 chiều inverter IDC18M1",
+   "hang": "lg",
+   "gia": 15650000,
+   "gia_hang": 18500000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-18000-btu-1-chieu-inverter-idc18m1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-18000-btu-1-chieu-inverter-idc18m1/",
+   "lam_sach": [
+    "bỏ câu: Để hiểu rõ hơn về máy điều hòa LG IDC18M1 mời Bạn xem ngay thông tin c"
+   ],
+   "truoc": {
+    "title": "Điều hoà LG Inverter 2 HP 18000btu IDC18M1",
+    "sku": "IDC18M1",
+    "price": "15100000",
+    "regular": "15100000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6538,
+   "moi": false,
+   "sku": "IEC09G1",
+   "ten": "Điều hòa LG 9000 BTU 1 chiều inverter IEC09G1",
+   "hang": "lg",
+   "gia": 6350000,
+   "gia_hang": 9550000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-9000-btu-1-chieu-inverter-iec09g1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-9000-btu-1-chieu-inverter-iec09g1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG 1 chiều 9000Btu Inverter IEC09G1",
+    "sku": "IEC09G1",
+    "price": "6400000",
+    "regular": "6400000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6537,
+   "moi": false,
+   "sku": "IEC12G1",
+   "ten": "Điều hòa LG 12000 BTU 1 chiều inverter IEC12G1",
+   "hang": "lg",
+   "gia": 7200000,
+   "gia_hang": 11250000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-lg-12000-btu-1-chieu-inverter-iec12g1",
+   "link": "http://127.0.0.1:8080/dieu-hoa-lg-12000-btu-1-chieu-inverter-iec12g1/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa LG 1 chiều 12000Btu Inverter IEC12G1",
+    "sku": "IEC12G1",
+    "price": "7300000",
+    "regular": "7300000",
+    "sale": "",
+    "cats": [
+     26,
+     174
+    ]
+   }
+  },
+  {
+   "id": 6474,
+   "moi": false,
+   "sku": "SRK/SRC13YZP-W5",
+   "ten": "Điều hòa Mitsubishi Heavy inverter 12000BTU 1 chiều SRK/SRC13YZP-W5",
+   "hang": "mitsubishi heavy",
+   "gia": 10200000,
+   "gia_hang": 12500000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-mitsubishi-heavy-srk-src13yyp-w5-12000btu-1-chieu-inverter",
+   "link": "http://127.0.0.1:8080/dieu-hoa-mitsubishi-heavy-inverter-12000btu-1-chieu-srk-src13yzp-w5/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Mitsubishi Heavy inverter 12000BTU 1 chiều SRK/SRC13YZP-W5",
+    "sku": "SRC13YZPW5/SRK13YZPW5",
+    "price": "10350000",
+    "regular": "10350000",
+    "sale": "",
+    "cats": [
+     26,
+     169
+    ]
+   }
+  },
+  {
+   "id": 6575,
+   "moi": false,
+   "sku": "XU18BKH-8",
+   "ten": "Điều hòa Panasonic 18000BTU 1 chiều inverter cao cấp XU18BKH-8",
+   "hang": "panasonic",
+   "gia": 21350000,
+   "gia_hang": 24850000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-18000btu-1-chieu-inverter-cao-cap-xu18bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-18000btu-1-chieu-inverter-cao-cap-xu18bkh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)",
+    "ảnh hỏng (thư viện Greenair)",
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Panasonic Inverter 2 HP CU/CS-XU18BKH-8",
+    "sku": "XU18BKH8",
+    "price": "21400000",
+    "regular": "21400000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6580,
+   "moi": false,
+   "sku": "N18AKH-8",
+   "ten": "Điều hòa Panasonic 18000 BTU 1 chiều N18AKH-8",
+   "hang": "panasonic",
+   "gia": 14300000,
+   "gia_hang": 0,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-18000-btu-1-chieu-n18akh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-18000-btu-1-chieu-n18akh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)",
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Panasonic 18000 BTU 1 chiều N18AKH-8",
+    "sku": "N18AKH8",
+    "price": "14400000",
+    "regular": "14400000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6581,
+   "moi": false,
+   "sku": "N12AKH-8",
+   "ten": "Điều hòa Panasonic 1 chiều 12000BTU N12AKH-8",
+   "hang": "panasonic",
+   "gia": 9250000,
+   "gia_hang": 11800000,
+   "so_anh": 2,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-1-chieu-12000btu-n12akh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-1-chieu-12000btu-n12akh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Panasonic 1 chiều 12000BTU N12AKH-8",
+    "sku": "N12AKH8",
+    "price": "9300000",
+    "regular": "9300000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6335,
+   "moi": false,
+   "sku": "CFS-13VHAF",
+   "ten": "Điều hòa Comfee 2 chiều inverter 12000BTU CFS-13VHAF",
+   "hang": "comfee",
+   "gia": 7500000,
+   "gia_hang": 10100000,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-2-chieu-inverter-12000btu-cfs-13vhaf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-2-chieu-inverter-12000btu-cfs-13vhaf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà 2 chiều Comfee 12500btu Inverter 1.5 HP CFS-13VHAFF",
+    "sku": "CFS13VHAFF",
+    "price": "7600000",
+    "regular": "7600000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6336,
+   "moi": false,
+   "sku": "CFS-10VHAF",
+   "ten": "Điều hòa Comfee 2 chiều inverter 9000BTU CFS-10VHAF",
+   "hang": "comfee",
+   "gia": 6500000,
+   "gia_hang": 8950000,
+   "so_anh": 3,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-2-chieu-inverter-9000btu-cfs-10vhaf",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-2-chieu-inverter-9000btu-cfs-10vhaf/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hoà 2 chiều Comfee 10000btu Inverter 1 HP CFS-10VHAFF",
+    "sku": "CFS10VHAFF",
+    "price": "6600000",
+    "regular": "6600000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6430,
+   "moi": false,
+   "sku": "XZ9BKH-8",
+   "ten": "Điều hòa Panasonic 9000 BTU 2 chiều inverter XZ9BKH-8",
+   "hang": "panasonic",
+   "gia": 14550000,
+   "gia_hang": 15150000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-9000-btu-2-chieu-inverter-xz9bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-9000-btu-2-chieu-inverter-xz9bkh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)",
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 chiều Inverter 8530BTU 1HP CU/CS-XZ9BKH-8",
+    "sku": "XZ9BKH8",
+    "price": "14450000",
+    "regular": "14450000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6478,
+   "moi": false,
+   "sku": "XZ12BKH-8",
+   "ten": "Điều hòa Panasonic 12000 BTU 2 chiều inverter XZ12BKH-8",
+   "hang": "panasonic",
+   "gia": 16900000,
+   "gia_hang": 17650000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-12000-btu-2-chieu-inverter-xz12bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-12000-btu-2-chieu-inverter-xz12bkh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa Panasonic 2 Chiều Inverter Lạnh 11.900BTU – Sưởi 12.600BTU/1.5HP CS-XZ12BKH-8",
+    "sku": "XZ12BKH/XZ12BKH8",
+    "price": "16900000",
+    "regular": "16900000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6489,
+   "moi": false,
+   "sku": "YZ24BKH-8",
+   "ten": "Điều hòa Panasonic 2 chiều 24.000BTU inverter YZ24BKH-8",
+   "hang": "panasonic",
+   "gia": 29250000,
+   "gia_hang": 29300000,
+   "so_anh": 4,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-2-chieu-24-000btu-inverter-yz24bkh-8",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-2-chieu-24-000btu-inverter-yz24bkh-8/",
+   "lam_sach": [
+    "ảnh hỏng (thư viện Greenair)",
+    "ảnh hỏng (thư viện Greenair)"
+   ],
+   "truoc": {
+    "title": "Điều hòa hai chiều Panasonic 2.5HP 24200btu CS-YZ24BKH-8",
+    "sku": "YZ24BKH8",
+    "price": "29300000",
+    "regular": "29300000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6334,
+   "moi": false,
+   "sku": "CFS-18VHAFF",
+   "ten": "Điều hòa Comfee 2 chiều Inverter 18000 BTU CFS-18VHAFF",
+   "hang": "comfee",
+   "gia": 12500000,
+   "gia_hang": 13590000,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-comfee-2-chieu-inverter-cfs-18vhaff",
+   "link": "http://127.0.0.1:8080/dieu-hoa-comfee-2-chieu-inverter-18000-btu-cfs-18vhaff/",
+   "lam_sach": [
+    "bỏ mục Ưu đãi khi mua hàng tại Điện máy Green Air",
+    "bỏ phần quảng cáo Greenair",
+    "bỏ phần quảng cáo Greenair",
+    "bỏ phần quảng cáo Greenair"
+   ],
+   "truoc": {
+    "title": "Điều hoà 2 chiều Comfee 18250btu Inverter 2 HP CFS-18VHAFF",
+    "sku": "CFS18VHAFF",
+    "price": "12200000",
+    "regular": "12200000",
+    "sale": "",
+    "cats": [
+     26
+    ]
+   }
+  },
+  {
+   "id": 6386,
+   "moi": false,
+   "sku": "RU24CKH-8D",
+   "ten": "Điều hòa Panasonic 24000 BTU 1 chiều inverter RU24CKH-8D",
+   "hang": "panasonic",
+   "gia": 23600000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-24000-btu-1-chieu-inverter-ru24ckh-8d",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-24000-btu-1-chieu-inverter-ru24ckh-8d/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic 24000BTU 2.5HP 1 chiều inverter CU/CS-RU24CKH-8D",
+    "sku": "RU24CKH8D",
+    "price": "23550000",
+    "regular": "23550000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  },
+  {
+   "id": 6391,
+   "moi": false,
+   "sku": "RU12CKH-8D",
+   "ten": "Điều hòa Panasonic 12000 BTU 1 chiều inverter RU12CKH-8D",
+   "hang": "panasonic",
+   "gia": 11350000,
+   "gia_hang": 0,
+   "so_anh": 5,
+   "nguon": "https://greenair.com.vn/dieu-hoa-panasonic-12000-btu-1-chieu-inverter-ru12ckh-8d",
+   "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-12000-btu-1-chieu-inverter-ru12ckh-8d/",
+   "lam_sach": [],
+   "truoc": {
+    "title": "Điều hòa Panasonic RU12CKH-8D 1 chiều inverter 12000BTU",
+    "sku": "RU12CKH/RU12CKH8D",
+    "price": "11400000",
+    "regular": "11400000",
+    "sale": "",
+    "cats": [
+     26,
+     50
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+    "ngay": "2026-12-05",
+    "gia": [
+        {
+            "id": 1174,
+            "ten": "Điều hòa Funiki 1 chiều Inverter 12000 BTU HIC12TMU",
+            "truoc": {
+                "price": "5860000",
+                "regular": "8980000",
+                "sale": "5860000"
+            },
+            "sau": {
+                "price": "5950000",
+                "regular": "8980000",
+                "sale": "5950000"
+            }
+        },
+        {
+            "id": 4819,
+            "ten": "Điều hòa Funiki inverter 1 chiều 12000btu HIC12TMU",
+            "truoc": {
+                "price": "5860000",
+                "regular": "8900000",
+                "sale": "5860000"
+            },
+            "sau": {
+                "price": "5950000",
+                "regular": "8900000",
+                "sale": "5950000"
+            }
+        },
+        {
+            "id": 7153,
+            "ten": "Điều hòa Funiki 12000BTU 1 chiều inverter HIC12TMM-6",
+            "truoc": {
+                "price": "5860000",
+                "regular": "9190000",
+                "sale": "5860000"
+            },
+            "sau": {
+                "price": "5950000",
+                "regular": "9190000",
+                "sale": "5950000"
+            }
+        }
+    ],
+    "nhap": [
+        {
+            "id": 4811,
+            "ten": "Điều hòa Funiki 1 chiều 9000btu HSC09TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-9000btu-hsc09tmu/",
+            "giu_lai": 1162,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-9000-btu-hsc09tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-1-chieu-9000btu-hsc09tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-9000-btu-hsc09tmu/",
+                "rank_math_id": 1
+            }
+        },
+        {
+            "id": 4812,
+            "ten": "Điều hòa Funiki 2 chiều 9000btu HSH10TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-9000btu-hsh10tmu/",
+            "giu_lai": 1165,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-9000-btu-hsh10tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-2-chieu-9000btu-hsh10tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-9000-btu-hsh10tmu/",
+                "rank_math_id": 2
+            }
+        },
+        {
+            "id": 4813,
+            "ten": "Điều hòa Funiki inverter 1 chiều 9000btu HIC09TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-1-chieu-9000btu-hic09tmu/",
+            "giu_lai": 1157,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-inverter-9000-btu-hic09tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-1-chieu-9000btu-hic09tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-inverter-9000-btu-hic09tmu/",
+                "rank_math_id": 3
+            }
+        },
+        {
+            "id": 4815,
+            "ten": "Điều hòa Funiki inverter 2 chiều 9000btu HIH09TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-2-chieu-9000btu-hih09tmu/",
+            "giu_lai": 1169,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-inverter-9000-btu-hih09tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-2-chieu-9000btu-hih09tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-inverter-9000-btu-hih09tmu/",
+                "rank_math_id": 4
+            }
+        },
+        {
+            "id": 4816,
+            "ten": "Điều hòa Funiki 1 chiều 12000btu HSC12TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-12000btu-hsc12tmu/",
+            "giu_lai": 1176,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-12000-btu-hsc12tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-1-chieu-12000btu-hsc12tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-12000-btu-hsc12tmu/",
+                "rank_math_id": 5
+            }
+        },
+        {
+            "id": 4818,
+            "ten": "Điều hòa Funiki 2 chiều 12000btu HSH12TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-12000btu-hsh12tmu/",
+            "giu_lai": 1178,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-12000-btu-hsh12tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-2-chieu-12000btu-hsh12tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-12000-btu-hsh12tmu/",
+                "rank_math_id": 6
+            }
+        },
+        {
+            "id": 4819,
+            "ten": "Điều hòa Funiki inverter 1 chiều 12000btu HIC12TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-1-chieu-12000btu-hic12tmu/",
+            "giu_lai": 1174,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-inverter-12000-btu-hic12tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-1-chieu-12000btu-hic12tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-inverter-12000-btu-hic12tmu/",
+                "rank_math_id": 7
+            }
+        },
+        {
+            "id": 4820,
+            "ten": "Điều hòa Funiki inverter 2 chiều 12000btu HIH12TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-2-chieu-12000btu-hih12tmu/",
+            "giu_lai": 1180,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-inverter-12000-btu-hih12tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-2-chieu-12000btu-hih12tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-inverter-12000-btu-hih12tmu/",
+                "rank_math_id": 8
+            }
+        },
+        {
+            "id": 4825,
+            "ten": "Điều hòa Funiki 1 chiều 18000btu HSC18TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-18000btu-hsc18tmu/",
+            "giu_lai": 1185,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-18000-btu-hsc18tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-1-chieu-18000btu-hsc18tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-18000-btu-hsc18tmu/",
+                "rank_math_id": 9
+            }
+        },
+        {
+            "id": 4828,
+            "ten": "Điều hòa Funiki 2 chiều 18000btu HSH18TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-18000btu-hsh18tmu/",
+            "giu_lai": 1190,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-18000-btu-hsh18tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-2-chieu-18000btu-hsh18tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-18000-btu-hsh18tmu/",
+                "rank_math_id": 10
+            }
+        },
+        {
+            "id": 4829,
+            "ten": "Điều hòa Funiki inverter 1 chiều 18000btu HIC18TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-1-chieu-18000btu-hic18tmu/",
+            "giu_lai": 1182,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-inverter-18000-btu-hic18tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-1-chieu-18000btu-hic18tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-inverter-18000-btu-hic18tmu/",
+                "rank_math_id": 11
+            }
+        },
+        {
+            "id": 4830,
+            "ten": "Điều hòa Funiki inverter 2 chiều 18000btu HIH18TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-2-chieu-18000btu-hih18tmu/",
+            "giu_lai": 1188,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-inverter-18000-btu-hih18tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-2-chieu-18000btu-hih18tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-inverter-18000-btu-hih18tmu/",
+                "rank_math_id": 12
+            }
+        },
+        {
+            "id": 4831,
+            "ten": "Điều hòa Funiki 1 chiều 24000btu HSC24TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-24000btu-hsc24tmu/",
+            "giu_lai": 1194,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-24000-btu-hsc24tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-1-chieu-24000btu-hsc24tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-24000-btu-hsc24tmu/",
+                "rank_math_id": 13
+            }
+        },
+        {
+            "id": 4833,
+            "ten": "Điều hòa Funiki 2 chiều 24000btu HSH24TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-24000btu-hsh24tmu/",
+            "giu_lai": 1192,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-24000-btu-hsh24tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-2-chieu-24000btu-hsh24tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-24000-btu-hsh24tmu/",
+                "rank_math_id": 14
+            }
+        },
+        {
+            "id": 4835,
+            "ten": "Điều hòa Funiki inverter 1 chiều 24000btu HIC24TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-1-chieu-24000btu-hic24tmu/",
+            "giu_lai": 1196,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-1-chieu-inverter-24000-btu-hic24tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-1-chieu-24000btu-hic24tmu/",
+                "den": "/dieu-hoa-funiki-1-chieu-inverter-24000-btu-hic24tmu/",
+                "rank_math_id": 15
+            }
+        },
+        {
+            "id": 4836,
+            "ten": "Điều hòa Funiki inverter 2 chiều 24000btu HIH24TMU",
+            "link_cu": "http://127.0.0.1:8080/dieu-hoa-funiki-inverter-2-chieu-24000btu-hih24tmu/",
+            "giu_lai": 1198,
+            "link_giu_lai": "http://127.0.0.1:8080/dieu-hoa-funiki-2-chieu-inverter-24000-btu-hih24tmu/",
+            "chuyen_huong": {
+                "tu": "/dieu-hoa-funiki-inverter-2-chieu-24000btu-hih24tmu/",
+                "den": "/dieu-hoa-funiki-2-chieu-inverter-24000-btu-hih24tmu/",
+                "rank_math_id": 16
+            }
+        }
+    ]
+}

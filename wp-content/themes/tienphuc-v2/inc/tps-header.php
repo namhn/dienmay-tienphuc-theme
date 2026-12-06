@@ -221,23 +221,30 @@ function tps_cart_fragment( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'tps_cart_fragment' );
 
 /**
- * Links of the navy bar: price list from the category menu, then the top menu.
+ * WooCommerce no longer loads its cart-fragments script on every page. With
+ * a full-page cache the header cart would show whatever was cached, so load
+ * it: the script refreshes the cart button from the visitor's own session
+ * (and reuses its sessionStorage copy while the cart is unchanged).
+ */
+function tps_cart_fragments_enqueue() {
+	if ( function_exists( 'is_cart' ) && ! is_cart() && ! is_checkout() ) {
+		wp_enqueue_script( 'wc-cart-fragments' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'tps_cart_fragments_enqueue', 30 );
+
+/**
+ * Links of the navy bar: the top menu (price lists hidden), then the account page.
  *
  * @return array<int, array{text: string, url: string}>
  */
 function tps_header_links() {
 	$locations = get_nav_menu_locations();
 	$links     = array();
-	foreach ( array( 'tp_vertical_menu', 'top_bar_nav' ) as $location ) {
-		if ( empty( $locations[ $location ] ) ) {
-			continue;
-		}
-		foreach ( (array) wp_get_nav_menu_items( $locations[ $location ] ) as $item ) {
+	if ( ! empty( $locations['top_bar_nav'] ) ) {
+		foreach ( (array) wp_get_nav_menu_items( $locations['top_bar_nav'] ) as $item ) {
 			$title = trim( wp_strip_all_tags( $item->title ) );
-			if ( (int) $item->menu_item_parent !== 0 || '' === $title ) {
-				continue;
-			}
-			if ( 'tp_vertical_menu' === $location && false === stripos( remove_accents( $title ), 'bang gia' ) ) {
+			if ( (int) $item->menu_item_parent !== 0 || '' === $title || false !== stripos( remove_accents( $title ), 'bang gia' ) ) {
 				continue;
 			}
 			$promo = false !== stripos( remove_accents( $title ), 'khuyen mai' );
@@ -287,9 +294,13 @@ function tps_header_bottom() {
 }
 
 /**
- * Category menu without fly-outs: a category with its own page is a plain
- * link. Items with no page (the installation price lists) keep their
- * children, which are the only way to reach them.
+ * Category menu without the old mega menus: under a category with its own
+ * page, the [e_menu] shortcode item (columns of every sub-category and brand)
+ * is dropped, so the category is a plain link. Plain links added under it in
+ * Giao diện → Menu stay, as a short fly-out with one link per line (Thiết bị
+ * bếp: Bếp từ, Máy hút mùi…). Other items with no page keep all their
+ * children. "Bảng Giá Lắp Đặt" is hidden with everything under it; the same
+ * menu also feeds the mobile menu, so it is hidden there too.
  *
  * @param array    $items Menu item objects.
  * @param stdClass $args  Menu args.
@@ -301,22 +312,58 @@ function tps_catnav_flat_items( $items, $args ) {
 	if ( is_admin() || empty( $locations['tp_vertical_menu'] ) || ! $menu || (int) $menu->term_id !== (int) $locations['tp_vertical_menu'] ) {
 		return $items;
 	}
-	$flat = array();
+	$linked = array();
+	$hidden = array();
 	foreach ( $items as $item ) {
-		if ( 0 === (int) $item->menu_item_parent && '' !== trim( (string) $item->url, " #" ) ) {
-			$flat[ (int) $item->ID ] = true;
-			$item->classes           = array_diff( (array) $item->classes, array( 'menu-item-has-children' ) );
+		if ( 0 !== (int) $item->menu_item_parent ) {
+			continue;
+		}
+		// "Bảng Giá Lắp Đặt" and its price lists are hidden from the menu.
+		if ( false !== stripos( remove_accents( wp_strip_all_tags( $item->title ) ), 'bang gia' ) ) {
+			$hidden[ (int) $item->ID ] = true;
+		} elseif ( '' !== trim( (string) $item->url, " #" ) ) {
+			$linked[ (int) $item->ID ] = true;
 		}
 	}
-	$hidden = $flat;
-	$kept   = array();
+	$parents = array();
+	$kept    = array();
 	foreach ( $items as $key => $item ) {
-		if ( isset( $hidden[ (int) $item->menu_item_parent ] ) ) {
+		$parent = (int) $item->menu_item_parent;
+		if ( isset( $hidden[ (int) $item->ID ] ) || isset( $hidden[ $parent ] ) || ( isset( $linked[ $parent ] ) && 'gs_sim' === $item->type ) ) {
 			$hidden[ (int) $item->ID ] = true;
 			continue;
 		}
-		$kept[ $key ] = $item;
+		$kept[ $key ]       = $item;
+		$parents[ $parent ] = ( isset( $parents[ $parent ] ) ? $parents[ $parent ] : 0 ) + 1;
+	}
+	// A category left without children shows no arrow; one with a long list
+	// (Đồ Gia Dụng: 19 groups) gets a two-column fly-out.
+	foreach ( $kept as $item ) {
+		if ( isset( $linked[ (int) $item->ID ] ) && ! isset( $parents[ (int) $item->ID ] ) ) {
+			$item->classes = array_diff( (array) $item->classes, array( 'menu-item-has-children' ) );
+		} elseif ( isset( $linked[ (int) $item->ID ] ) && $parents[ (int) $item->ID ] > 10 ) {
+			$item->classes   = (array) $item->classes;
+			$item->classes[] = 'tps-cats__wide';
+		}
 	}
 	return $kept;
 }
 add_filter( 'wp_nav_menu_objects', 'tps_catnav_flat_items', 20, 2 );
+
+/**
+ * Script that keeps a category fly-out open while the pointer heads for it.
+ */
+function tps_catnav_enqueue() {
+	if ( ! has_nav_menu( 'tp_vertical_menu' ) ) {
+		return;
+	}
+	$path = TPS_DIR . '/assets/js/tps-catnav.js';
+	wp_enqueue_script(
+		'tienphuc-tps-catnav',
+		TPS_URI . '/assets/js/tps-catnav.js',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'tps_catnav_enqueue', 30 );

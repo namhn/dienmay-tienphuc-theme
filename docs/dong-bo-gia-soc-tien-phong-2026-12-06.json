@@ -1,0 +1,965 @@
+{
+ "ngay": "2026-12-06",
+ "pham_vi": "chỉ web local http://127.0.0.1:8080, chưa đưa lên web thật",
+ "viec": "Đồng bộ mục \"Giá sốc đang diễn ra\" trên trang chủ với khối \"Giảm giá sock đến 50%\" trên trang chủ Tiên Phong: cùng 10 sản phẩm, cùng thứ tự, cùng giá",
+ "cach_lam": "Danh sách lưu trong option tps_home_hot_ids (thứ tự hiển thị). tps_home_hot_ids() trong inc/tps-home.php dùng danh sách này trước, bỏ qua sản phẩm chưa đăng, hết hàng hoặc không có ảnh; xóa option thì trở về cách chọn tự động cũ (giảm nhiều nhất trong điều hòa treo tường, máy giặt, tivi)",
+ "san_pham": [
+  {
+   "thu_tu": 1,
+   "id": 30867,
+   "ten_tien_phong": "Máy giặt Aqua Inverter 11 kg AQD-DW1100J.BK",
+   "link_tien_phong": "https://dienmaytienphong.com/may-giat-aqua-inverter-11-kg-aqd-dw1100j-bk",
+   "gia_goc": 13990000,
+   "gia_soc": 7000000
+  },
+  {
+   "thu_tu": 2,
+   "id": 19494,
+   "ten_tien_phong": "Tủ lạnh Hitachi Inverter 382 lít R-WB475PGV2 GBW",
+   "link_tien_phong": "https://dienmaytienphong.com/tu-lanh-hitachi-inverter-382-lit-r-wb475pgv2-gbw",
+   "gia_goc": 22790000,
+   "gia_soc": 18800000
+  },
+  {
+   "thu_tu": 3,
+   "id": 19413,
+   "ten_tien_phong": "Tủ lạnh Aqua Inverter 226 lít AQR-I247BN (DC)",
+   "link_tien_phong": "https://dienmaytienphong.com/tu-lanh-aqua-inverter-226-lit-aqr-i247bn-dc",
+   "gia_goc": 6290000,
+   "gia_soc": 5500000
+  },
+  {
+   "thu_tu": 4,
+   "id": 18059,
+   "ten_tien_phong": "Smart Tivi Samsung 55 inch Crystal UHD 4K 55CU8500",
+   "link_tien_phong": "https://dienmaytienphong.com/smart-tivi-samsung-55-inch-crystal-uhd-4k-55cu8500",
+   "gia_goc": 14400000,
+   "gia_soc": 10050000
+  },
+  {
+   "thu_tu": 5,
+   "id": 6595,
+   "ten_tien_phong": "Điều hòa Casper 1 chiều Inverter 1.5HP-12.000BTU GSC-12IP25",
+   "link_tien_phong": "https://dienmaytienphong.com/dieu-hoa-casper-1-chieu-inverter-1-5hp-12-000btu-gsc-12ip25",
+   "gia_goc": 8000000,
+   "gia_soc": 7000000
+  },
+  {
+   "thu_tu": 6,
+   "id": 19647,
+   "ten_tien_phong": "Máy giặt Aqua Inverter 11 kg AQW-FR110JT.BK",
+   "link_tien_phong": "https://dienmaytienphong.com/may-giat-aqua-inverter-11-kg-aqw-fr110jt-bk",
+   "gia_goc": 7490000,
+   "gia_soc": 6350000
+  },
+  {
+   "thu_tu": 7,
+   "id": 6695,
+   "ten_tien_phong": "Máy lạnh Panasonic 1 HP CU/CS-N9WKH-8",
+   "link_tien_phong": "https://dienmaytienphong.com/may-lanh-panasonic-1-hp-cu-cs-n9wkh-8",
+   "gia_goc": 8890000,
+   "gia_soc": 7850000
+  },
+  {
+   "thu_tu": 8,
+   "id": 1941,
+   "ten_tien_phong": "Tủ lạnh LG Inverter 506 lít GN-L702GB",
+   "link_tien_phong": "https://dienmaytienphong.com/tu-lanh-lg-inverter-506-lit-gn-l702gb",
+   "gia_goc": 17000000,
+   "gia_soc": 14300000
+  },
+  {
+   "thu_tu": 9,
+   "id": 18217,
+   "ten_tien_phong": "Smart Tivi OLED LG 4K 55 inch 55C3PSA",
+   "link_tien_phong": "https://dienmaytienphong.com/smart-tivi-oled-lg-4k-55-inch-55c3psa",
+   "gia_goc": 42900000,
+   "gia_soc": 23500000
+  },
+  {
+   "thu_tu": 10,
+   "id": 17446,
+   "ten_tien_phong": "Smart Tivi Samsung 4K 75 inch 75DU7000 Crystal UHD",
+   "link_tien_phong": "https://dienmaytienphong.com/smart-tivi-samsung-4k-75-inch-75du7000-crystal-uhd",
+   "gia_goc": 25900000,
+   "gia_soc": 14500000
+  }
+ ],
+ "sua_gia": [
+  {
+   "id": 6595,
+   "truoc": {
+    "gia_goc": "9690000",
+    "gia_giam": "6250000"
+   },
+   "sau": {
+    "gia_goc": 8000000,
+    "gia_giam": 7000000
+   }
+  },
+  {
+   "id": 1941,
+   "truoc": {
+    "gia_goc": "20000000",
+    "gia_giam": "14300000"
+   },
+   "sau": {
+    "gia_goc": 17000000,
+    "gia_giam": 14300000
+   }
+  },
+  {
+   "id": 6695,
+   "truoc": {
+    "gia_goc": "7850000",
+    "gia_giam": ""
+   },
+   "sau": {
+    "gia_goc": 8890000,
+    "gia_giam": 7850000
+   }
+  }
+ ],
+ "dang_moi": {
+  "id": 6695,
+  "ten": "Máy lạnh Panasonic 1 HP CU/CS-N9WKH-8",
+  "truoc": "bản nháp lô dieu-hoa-2026-12-03, chỉ có tên, mã N9WKH8 và giá, không ảnh",
+  "sau": "đã đăng: mã CU/CS-N9WKH-8, 6 ảnh sản phẩm (không logo), bảng thông số 21 dòng, tính năng nổi bật và mô tả tự viết từ thông số, khuyến mãi và cam kết lấy như điều hòa #6595, bảo hành 12 tháng",
+  "anh": [
+   43233,
+   43234,
+   43235,
+   43236,
+   43237,
+   43238
+  ],
+  "link": "http://127.0.0.1:8080/may-lanh-panasonic-1-hp-cu-cs-n9wkh-8/"
+ },
+ "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-dong-bo-gia-soc-tien-phong-2026-12-06.sql.gz",
+ "khi_dua_len_web_that": "Chưa làm. Cần: đưa inc/tps-home.php lên, sửa giá 3 sản phẩm, đăng #6695 (ảnh tải lại từ Tiên Phong), đặt option tps_home_hot_ids theo id trên web thật.",
+ "doi_ten": {
+  "id": 1941,
+  "truoc": "Tủ lạnh LG Inverter 547 Lít GN-L702GB (2 Cánh)",
+  "sau": "Tủ lạnh LG Inverter 506 lít GN-L702GB",
+  "ghi_chu": "Đổi theo tên Tiên Phong (chủ shop duyệt). Sửa cả tiêu đề, chú thích ảnh và một câu trong mô tả, tiêu đề bảng thông số. Bảng thông số giữ Dung tích tổng 547, Dung tích thực 506. Đường dẫn giữ nguyên /tu-lanh-lg-inverter-547-lit-gn-l702gb-2-canh/ để link cũ không hỏng.",
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-doi-ten-lg-gn-l702gb-2026-12-06.sql.gz"
+ },
+ "bo_69": {
+  "phat_hien": "Khối giá sốc trên trang chủ Tiên Phong không cố định: mỗi lần tải chọn ngẫu nhiên 10 trong 69 sản phẩm (tải 80 lần, từ lần 46 không thấy sản phẩm mới).",
+  "cach_lam": "Option tps_home_hot_ids nay chứa cả 69 id; tps_home_hot_ids() lọc sản phẩm đã đăng, còn hàng, có ảnh, xáo trộn rồi lấy 10 mỗi lần tải trang.",
+  "tps_home_hot_ids_truoc": [
+   30867,
+   19494,
+   19413,
+   18059,
+   6595,
+   19647,
+   6695,
+   1941,
+   18217,
+   17446
+  ],
+  "tps_home_hot_ids": [
+   10076,
+   5684,
+   30867,
+   19647,
+   19660,
+   888,
+   19681,
+   31011,
+   31082,
+   6589,
+   6591,
+   6595,
+   3581,
+   6620,
+   6621,
+   6622,
+   6623,
+   6627,
+   6666,
+   6671,
+   6674,
+   6690,
+   6695,
+   6713,
+   6723,
+   6724,
+   6725,
+   6726,
+   6729,
+   6730,
+   6749,
+   6752,
+   3821,
+   6772,
+   6773,
+   6774,
+   6776,
+   8301,
+   9167,
+   18558,
+   18627,
+   1429,
+   1205,
+   1551,
+   2022,
+   1483,
+   1941,
+   19370,
+   19410,
+   19413,
+   19426,
+   19441,
+   19455,
+   19468,
+   19481,
+   19494,
+   19508,
+   19512,
+   17385,
+   17398,
+   17446,
+   17671,
+   43352,
+   18059,
+   18095,
+   18112,
+   18217,
+   18284,
+   18291
+  ],
+  "sua_gia_11": {
+   "888": {
+    "ten": "Máy Giặt LG Inverter 11kg FV1411S4P Lồng Ngang",
+    "truoc": [
+     "18300000",
+     "13200000"
+    ],
+    "sau": [
+     9800000,
+     9050000
+    ]
+   },
+   "1205": {
+    "ten": "Tủ lạnh Toshiba Inverter 509 lít GR-RF605WI-PMV(06)-MG",
+    "truoc": [
+     "24449000",
+     "21890000"
+    ],
+    "sau": [
+     16000000,
+     15400000
+    ]
+   },
+   "10076": {
+    "ten": "Smart Tivi Samsung Micro RGB 4K Vision AI 65 Inch MRA65R85H",
+    "truoc": [
+     "32700000",
+     ""
+    ],
+    "sau": [
+     30200000,
+     28300000
+    ]
+   },
+   "8301": {
+    "ten": "Tủ lạnh Funiki Inverter 209 lít HR T8209TDG",
+    "truoc": [
+     "7690000",
+     "4480000"
+    ],
+    "sau": [
+     5470000,
+     4890000
+    ]
+   },
+   "9167": {
+    "ten": "Tủ lạnh Aqua Inverter 660 lít Multi Door AQR-M727XA(GS)U1",
+    "truoc": [
+     "32430000",
+     "28620000"
+    ],
+    "sau": [
+     34990000,
+     28400000
+    ]
+   },
+   "3821": {
+    "ten": "Điều hòa LG Inverter 1 chiều 21500 BTU V24ENF",
+    "truoc": [
+     "20000000",
+     "15690000"
+    ],
+    "sau": [
+     21490000,
+     15690000
+    ]
+   },
+   "2022": {
+    "ten": "Tủ Lạnh LG 335 Lít Inverter GN-M332BL (2 cánh)",
+    "truoc": [
+     "13990000",
+     "7690000"
+    ],
+    "sau": [
+     8350000,
+     7690000
+    ]
+   },
+   "1551": {
+    "ten": "Tủ Lạnh Aqua 283 Lít Inverter AQR-T299FA(FB) (2 cánh)",
+    "truoc": [
+     "7790000",
+     "6590000"
+    ],
+    "sau": [
+     7300000,
+     6590000
+    ]
+   },
+   "3581": {
+    "ten": "Điều hòa tủ đứng Funiki 1 chiều 50000 BTU FC50",
+    "truoc": [
+     "28700000",
+     ""
+    ],
+    "sau": [
+     31950000,
+     28700000
+    ]
+   },
+   "1429": {
+    "ten": "Tủ lạnh Aqua Inverter 524 lít AQR-SW541XA(BL)",
+    "truoc": [
+     "13100000",
+     ""
+    ],
+    "sau": [
+     13300000,
+     13100000
+    ]
+   },
+   "1483": {
+    "ten": "Tủ lạnh Aqua 350L Inverter AQR-IW378EB(BS) (2 cánh)",
+    "truoc": [
+     "9050000",
+     ""
+    ],
+    "sau": [
+     9300000,
+     9050000
+    ]
+   }
+  },
+  "dang_dieu_hoa": [
+   {
+    "id": 6589,
+    "ten": "Điều hoà 2 chiều Gree Inverter 1 HP CHARM9HI",
+    "truoc": {
+     "status": "draft",
+     "sku": "CHARM9HI",
+     "gia": [
+      "8950000",
+      ""
+     ],
+     "ten": "Điều hoà 2 chiều Gree Inverter 1 HP CHARM9HI"
+    },
+    "ma": "CHARM9HI",
+    "gia": [
+     11590000,
+     8950000
+    ],
+    "anh": 5,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-gree-inverter-1-hp-charm9hi/"
+   },
+   {
+    "id": 6591,
+    "ten": "Điều hòa Daikin Inverter 17100 BTU FTKB50YVMV",
+    "truoc": {
+     "status": "draft",
+     "sku": "FTKB50YVMV",
+     "gia": [
+      "16600000",
+      ""
+     ],
+     "ten": "Điều hòa Daikin Inverter 17100 BTU FTKB50YVMV"
+    },
+    "ma": "FTKB50YVMV",
+    "gia": [
+     16700000,
+     16600000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/dieu-hoa-daikin-inverter-17100-btu-ftkb50yvmv/"
+   },
+   {
+    "id": 6620,
+    "ten": "Điều hòa 2 chiều Gree Inverter 11942 BTU GWH12PB-K6D1B4",
+    "truoc": {
+     "status": "draft",
+     "sku": "GWH12PBK6D1B4/GWH12PBK6D1P4",
+     "gia": [
+      "10600000",
+      ""
+     ],
+     "ten": "Điều hòa 2 chiều Gree Inverter 11942 BTU GWH12PB-K6D1B4"
+    },
+    "ma": "GWH12PB-K6D1B4",
+    "gia": [
+     13800000,
+     10600000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-gree-inverter-11942-btu-gwh12pb-k6d1b4/"
+   },
+   {
+    "id": 6621,
+    "ten": "Điều hòa 2 chiều Gree Inverter 1 HP GWH09PA-K6D1P4",
+    "truoc": {
+     "status": "draft",
+     "sku": "GWH09PAK6D1P4",
+     "gia": [
+      "8300000",
+      ""
+     ],
+     "ten": "Điều hòa 2 chiều Gree Inverter 1 HP GWH09PA-K6D1P4"
+    },
+    "ma": "GWH09PA-K6D1P4",
+    "gia": [
+     10990000,
+     8300000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-gree-inverter-1-hp-gwh09pa-k6d1p4/"
+   },
+   {
+    "id": 6622,
+    "ten": "Máy lạnh Sharp Inverter 2 HP AH-X18ZW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHX18ZW",
+     "gia": [
+      "11500000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 2 HP AH-X18ZW"
+    },
+    "ma": "AH-X18ZW",
+    "gia": [
+     18500000,
+     11500000
+    ],
+    "anh": 5,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-2-hp-ah-x18zw/"
+   },
+   {
+    "id": 6623,
+    "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-X13ZW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHX13ZW",
+     "gia": [
+      "7400000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-X13ZW"
+    },
+    "ma": "AH-X13ZW",
+    "gia": [
+     12200000,
+     7400000
+    ],
+    "anh": 5,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-1-5-hp-ah-x13zw/"
+   },
+   {
+    "id": 6627,
+    "ten": "Máy lạnh Casper Inverter 1 HP GC-09IS32",
+    "truoc": {
+     "status": "draft",
+     "sku": "GC09IS32",
+     "gia": [
+      "5950000",
+      ""
+     ],
+     "ten": "Máy lạnh Casper Inverter 1 HP GC-09IS32"
+    },
+    "ma": "GC-09IS32",
+    "gia": [
+     9000000,
+     5950000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/may-lanh-casper-inverter-1-hp-gc-09is32/"
+   },
+   {
+    "id": 6666,
+    "ten": "Điều hòa Gree Inverter 2 HP GWC18PC-K3D0P4",
+    "truoc": {
+     "status": "draft",
+     "sku": "GWC18PCK3D0P4",
+     "gia": [
+      "14000000",
+      ""
+     ],
+     "ten": "Điều hòa Gree Inverter 2 HP GWC18PC-K3D0P4"
+    },
+    "ma": "GWC18PC-K3D0P4",
+    "gia": [
+     14990000,
+     14000000
+    ],
+    "anh": 5,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-gree-inverter-2-hp-gwc18pc-k3d0p4/"
+   },
+   {
+    "id": 6671,
+    "ten": "Máy lạnh LG Inverter 1 HP V10ENH1",
+    "truoc": {
+     "status": "draft",
+     "sku": "V10ENH/V10ENH1",
+     "gia": [
+      "6500000",
+      ""
+     ],
+     "ten": "Máy lạnh LG Inverter 1 HP V10ENH1"
+    },
+    "ma": "V10ENH1",
+    "gia": [
+     8690000,
+     6500000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/may-lanh-lg-inverter-1-hp-v10enh1/"
+   },
+   {
+    "id": 6674,
+    "ten": "Máy lạnh Gree Inverter 1 HP GWC09PB-K3D0P4 Model 2020",
+    "truoc": {
+     "status": "draft",
+     "sku": "GWC09PBK3D0P4",
+     "gia": [
+      "6800000",
+      ""
+     ],
+     "ten": "Máy lạnh Gree Inverter 1 HP GWC09PB-K3D0P4 Model 2020"
+    },
+    "ma": "GWC09PB-K3D0P4",
+    "gia": [
+     7990000,
+     6800000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-gree-inverter-1-hp-gwc09pb-k3d0p4-model-2020/"
+   },
+   {
+    "id": 6690,
+    "ten": "Điều hòa Casper LC-18TL32 18000 Btu",
+    "truoc": {
+     "status": "draft",
+     "sku": "LC18TL32",
+     "gia": [
+      "9450000",
+      ""
+     ],
+     "ten": "Điều hòa Casper LC-18TL32 18000 Btu"
+    },
+    "ma": "LC-18TL32",
+    "gia": [
+     12590000,
+     9450000
+    ],
+    "anh": 2,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-casper-lc-18tl32-18000-btu/"
+   },
+   {
+    "id": 6723,
+    "ten": "Điều hòa 1 chiều Mitsubishi MS-HP25VF 9.000BTU",
+    "truoc": {
+     "status": "draft",
+     "sku": "MSHP25VF",
+     "gia": [
+      "7450000",
+      ""
+     ],
+     "ten": "Điều hòa 1 chiều Mitsubishi MS-HP25VF 9.000BTU"
+    },
+    "ma": "MS-HP25VF",
+    "gia": [
+     7990000,
+     7450000
+    ],
+    "anh": 2,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-1-chieu-mitsubishi-ms-hp25vf-9-000btu/"
+   },
+   {
+    "id": 6724,
+    "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-XP13WHW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHXP13WHW",
+     "gia": [
+      "10400000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-XP13WHW"
+    },
+    "ma": "AH-XP13WHW",
+    "gia": [
+     11590000,
+     10400000
+    ],
+    "anh": 5,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-1-5-hp-ah-xp13whw/"
+   },
+   {
+    "id": 6725,
+    "ten": "Máy lạnh Sharp Wifi Inverter 1 HP AH-XP10WHW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHXP10WHW",
+     "gia": [
+      "9000000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Wifi Inverter 1 HP AH-XP10WHW"
+    },
+    "ma": "AH-XP10WHW",
+    "gia": [
+     10190000,
+     9000000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-wifi-inverter-1-hp-ah-xp10whw/"
+   },
+   {
+    "id": 6726,
+    "ten": "Máy lạnh Sharp Inverter 2 HP AH-XP18WMW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHXP18WMW",
+     "gia": [
+      "13400000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 2 HP AH-XP18WMW"
+    },
+    "ma": "AH-XP18WMW",
+    "gia": [
+     14990000,
+     13400000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-2-hp-ah-xp18wmw/"
+   },
+   {
+    "id": 6729,
+    "ten": "Máy lạnh Sharp Inverter 2 HP AH-X18XEW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHX18XEW",
+     "gia": [
+      "11500000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 2 HP AH-X18XEW"
+    },
+    "ma": "AH-X18XEW",
+    "gia": [
+     14590000,
+     11500000
+    ],
+    "anh": 2,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-2-hp-ah-x18xew/"
+   },
+   {
+    "id": 6730,
+    "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-X12XEW",
+    "truoc": {
+     "status": "draft",
+     "sku": "AHX12XEW",
+     "gia": [
+      "7700000",
+      ""
+     ],
+     "ten": "Máy lạnh Sharp Inverter 1.5 HP AH-X12XEW"
+    },
+    "ma": "AH-X12XEW",
+    "gia": [
+     9790000,
+     7700000
+    ],
+    "anh": 2,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-sharp-inverter-1-5-hp-ah-x12xew/"
+   },
+   {
+    "id": 6749,
+    "ten": "Máy lạnh Nagakawa Inverter NIS-C09R2T01 9000 BTU",
+    "truoc": {
+     "status": "draft",
+     "sku": "NISC09R2T01",
+     "gia": [
+      "5650000",
+      ""
+     ],
+     "ten": "Máy lạnh Nagakawa Inverter NIS-C09R2T01 9000 BTU"
+    },
+    "ma": "NIS-C09R2T01",
+    "gia": [
+     9700000,
+     5650000
+    ],
+    "anh": 2,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/may-lanh-nagakawa-inverter-nis-c09r2t01-9000-btu/"
+   },
+   {
+    "id": 6752,
+    "ten": "Điều hòa 2 chiều Daikin 17100btu Inverter 2.0 HP FTHF50RVMV",
+    "truoc": {
+     "status": "draft",
+     "sku": "FTHF50RVMV/HF50RVMV",
+     "gia": [
+      "19750000",
+      ""
+     ],
+     "ten": "Điều hòa 2 chiều Daikin 17100btu Inverter 2.0 HP FTHF50RVMV"
+    },
+    "ma": "FTHF50RVMV",
+    "gia": [
+     24500000,
+     19750000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-daikin-17100btu-inverter-2-0-hp-fthf50rvmv/"
+   },
+   {
+    "id": 6772,
+    "ten": "Điều hòa Panasonic 12.000 BTU CU/CS-N12VKH-8",
+    "truoc": {
+     "status": "draft",
+     "sku": "N12UKH8/N12VKH8",
+     "gia": [
+      "9750000",
+      ""
+     ],
+     "ten": "Điều hòa Panasonic 12.000 BTU CU/CS-N12VKH-8"
+    },
+    "ma": "CU/CS-N12VKH-8",
+    "gia": [
+     10990000,
+     9750000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-panasonic-12-000-btu-cu-cs-n12vkh-8/"
+   },
+   {
+    "id": 6773,
+    "ten": "Điều hòa Daikin Inverter 12000 BTU FTKQ35SAVMV",
+    "truoc": {
+     "status": "draft",
+     "sku": "FTKQ35SAVMV",
+     "gia": [
+      "10700000",
+      ""
+     ],
+     "ten": "Điều hòa Daikin Inverter 12000 BTU FTKQ35SAVMV"
+    },
+    "ma": "FTKQ35SAVMV",
+    "gia": [
+     13090000,
+     10700000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-daikin-inverter-12000-btu-ftkq35savmv/"
+   },
+   {
+    "id": 6774,
+    "ten": "Điều hòa Daikin Inverter 9000 BTU FTKQ25SAVMV",
+    "truoc": {
+     "status": "draft",
+     "sku": "FTKQ25SAVMV",
+     "gia": [
+      "8700000",
+      ""
+     ],
+     "ten": "Điều hòa Daikin Inverter 9000 BTU FTKQ25SAVMV"
+    },
+    "ma": "FTKQ25SAVMV",
+    "gia": [
+     9710000,
+     8700000
+    ],
+    "anh": 6,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/dieu-hoa-daikin-inverter-9000-btu-ftkq25savmv/"
+   },
+   {
+    "id": 6776,
+    "ten": "Máy lạnh LG Inverter 1 HP V10ENV",
+    "truoc": {
+     "status": "draft",
+     "sku": "V10ENV",
+     "gia": [
+      "6500000",
+      ""
+     ],
+     "ten": "Máy lạnh LG Inverter 1 HP V10ENV"
+    },
+    "ma": "V10ENV",
+    "gia": [
+     8690000,
+     6500000
+    ],
+    "anh": 6,
+    "bang_thong_so": "có",
+    "link": "http://127.0.0.1:8080/may-lanh-lg-inverter-1-hp-v10env/"
+   }
+  ],
+  "giu_nhap": [
+   {
+    "id": 6713,
+    "ten": "Điều hòa 2 chiều Midea MSAB1-24HRN1 24.000BTU",
+    "truoc": {
+     "status": "draft",
+     "sku": "MSAB124HRN1",
+     "gia": [
+      "13490000",
+      ""
+     ],
+     "ten": "Điều hòa 2 chiều Midea MSAB1-24HRN1 24.000BTU"
+    },
+    "ma": "MSAB1-24HRN1",
+    "gia": [
+     14490000,
+     13490000
+    ],
+    "anh": 0,
+    "bang_thong_so": "không (Tiên Phong không có bảng)",
+    "link": "http://127.0.0.1:8080/?post_type=product&p=6713",
+    "ly_do": "ảnh trên Tiên Phong bị hỏng (404), web chưa có ảnh khác"
+   }
+  ],
+  "danh_muc_moi": {
+   "id": 812,
+   "ten": "Điều hòa Sharp",
+   "cha": 26,
+   "slug": "sharp-dieu-hoa-treo-tuong",
+   "ghi_chu": "đã làm mới luật đường dẫn (flush_rewrite_rules) để trang danh mục chạy"
+  },
+  "them_moi": {
+   "id": 43352,
+   "ten": "Google Tivi Mini LED Sony 4K 75 inch K-75XR90",
+   "ma": "K-75XR90",
+   "gia": [
+    74900000,
+    74400000
+   ],
+   "anh": 6,
+   "link": "http://127.0.0.1:8080/google-tivi-mini-led-sony-4k-75-inch-k-75xr90/"
+  },
+  "mo_ta": "Mô tả, tính năng nổi bật và bảng thông số viết lại từ thông số Tiên Phong, không chép văn. 13 điều hòa không có bảng vì trang Tiên Phong không có bảng.",
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-dong-bo-69-gia-soc-tien-phong-2026-12-06.sql.gz",
+  "khi_dua_len_web_that": "Chưa làm. Cần: sửa 11 giá, đăng 23 điều hòa (ảnh tải lại từ Tiên Phong), tạo danh mục Điều hòa Sharp và thêm vào menu Danh mục dưới Điều Hòa Treo Tường, nhập Sony K-75XR90, đặt option tps_home_hot_ids (đối chiếu lại id trên web thật), đưa inc/tps-home.php lên.",
+  "menu": {
+   "menu": "Danh mục #158",
+   "muc": 43359,
+   "cha": "#3485 Điều Hòa Treo Tường",
+   "vi_tri": "cuối nhóm, sau Điều hòa Comfee (menu_order 28; 83 mục phía sau lùi 1)",
+   "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-them-menu-dieu-hoa-sharp-2026-12-06.sql.gz"
+  }
+ },
+ "ghim_10": {
+  "viec": "Ghim 10 sản phẩm theo ảnh khối giá sốc Tiên Phong người dùng gửi, đúng thứ tự trong ảnh.",
+  "option": "tps_home_hot_pin",
+  "ids": [
+   3581,
+   17446,
+   6713,
+   19410,
+   19494,
+   6776,
+   6726,
+   31011,
+   1429,
+   888
+  ],
+  "cach_lam": "tps_home_hot_ids() hiện các sản phẩm ghim trước (bỏ sản phẩm chưa đăng, hết hàng, không ảnh), chỗ còn trống lấy ngẫu nhiên từ tps_home_hot_ids. Đủ 10 sản phẩm ghim thì mục giá sốc cố định; xóa option tps_home_hot_pin thì về xoay ngẫu nhiên 10/69.",
+  "midea": {
+   "id": 6713,
+   "trang_thai": "đã đăng",
+   "link": "http://127.0.0.1:8080/dieu-hoa-2-chieu-midea-msab1-24hrn1-24-000btu/",
+   "anh": [
+    43360,
+    43361
+   ],
+   "nguon_anh": [
+    "https://media.meta.vn/Data/image/2019/05/23/dieu-hoa-2-chieu-midea-msab1-24hrn1-24-000btu-to.jpg",
+    "https://dienmaydieuhoa.vn/wp-content/uploads/2020/09/dieu-hoa-midea-24-000btu-2-chieu-msab1-24hrn1-2814-4.jpg"
+   ],
+   "ghi_chu": "Ảnh trên Tiên Phong hỏng (máy chủ trả trang lỗi), nên lấy ảnh sản phẩm từ meta.vn và dienmaydieuhoa.vn. Chưa có danh mục hãng Midea dưới Điều Hòa Treo Tường; chưa có bảng thông số vì Tiên Phong không có."
+  },
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-ghim-gia-soc-midea-2026-12-06.sql.gz",
+  "khi_dua_len_web_that": "Đăng Midea kèm ảnh, đưa inc/tps-home.php lên. Không đặt option tps_home_hot_pin.",
+  "bo_ghim": {
+   "ngay": "2026-12-06",
+   "viec": "Đã xóa option tps_home_hot_pin theo yêu cầu; mục giá sốc về xoay ngẫu nhiên 10/69. Mã ghim trong tps_home_hot_ids() vẫn giữ, đặt lại option là ghim lại được. Midea #6713 vẫn đăng, vẫn trong danh sách 69.",
+   "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-bo-ghim-gia-soc-2026-12-06.sql.gz"
+  }
+ },
+ "anh_vuong": {
+  "viec": "Ảnh đại diện nằm ngang (phần lớn 1020x680) bị cắt vuông 300x300 ở thẻ sản phẩm nên mất hai bên dàn lạnh. Bù nền trắng thành ảnh vuông (sips --padToHeightWidth) rồi tạo lại các cỡ ảnh, xóa file cỡ cũ.",
+  "san_pham": [
+   6589,
+   6591,
+   6620,
+   6621,
+   6623,
+   6627,
+   6666,
+   6671,
+   6674,
+   6690,
+   6723,
+   6724,
+   6725,
+   6726,
+   6729,
+   6730,
+   6749,
+   6752,
+   6772,
+   6773,
+   6774,
+   6776,
+   6713,
+   43352
+  ],
+  "bo_qua": "#6622 ảnh vốn đã vuông",
+  "anh_goc": "bản gốc giữ tạm trong scratchpad (không lưu lâu); tải lại từ Tiên Phong nếu cần",
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-sua-anh-vuong-dieu-hoa-2026-12-06.sql.gz",
+  "khi_dua_len_web_that": "Khi nhập ảnh lên web thật, bù ảnh ngang thành vuông trước khi tải lên."
+ }
+}

@@ -46,6 +46,7 @@ function tps_list_profile() {
 		'tu-lanh-tu-dong'     => 'fridge',
 		'may-giat-may-say'    => 'washer',
 		'do-gia-dung'         => 'heater',
+		'thiet-bi-bep'        => 'kitchen',
 	);
 	return $root instanceof WP_Term && isset( $roots[ $root->slug ] ) ? $roots[ $root->slug ] : 'plain';
 }
@@ -65,13 +66,56 @@ function tps_is_list_page() {
  * @return array<string, string> Slug => label.
  */
 function tps_list_brands() {
-	$names = array( 'Daikin', 'Casper', 'Funiki', 'Panasonic', 'LG', 'Samsung', 'Mitsubishi Electric', 'Mitsubishi Heavy', 'Gree', 'Nagakawa', 'Midea', 'Sumikura', 'Aqua', 'Sharp', 'Comfee', 'TCL', 'Fujiaire', 'Fujitsu', 'Electrolux', 'FujiHome', 'Akito', 'Hisense', 'Lenson', 'Toshiba', 'Sunhouse', 'AUX', 'Hitachi', 'Sony', 'Carrier', 'Reetech', 'Karofi', 'Kangaroo', 'Sanaky', 'Rossi', 'Ariston', 'Ferroli', 'Xiaomi', 'Coocaa', 'Bosch', 'Candy', 'Alaska', 'Sanyo', 'Beko', 'Mutosi', 'Asanzo', 'Hòa Phát', 'Renova', 'Viessmann', 'Junger', 'Hafele', 'Ecovacs', 'Whirlpool', 'Hawonkoo', 'Taijutsu', 'Liebherr', 'Miele', 'Kaff', 'Teka', 'Malloca', 'Klarstein' );
+	// Brands whose names hold another brand's word come first: "Ferroli Aqua",
+	// "Dreame Aqua 10", "Xiaomi New Widetech", "Xiaomi Mi-Lux", "Apollo Sumikura",
+	// "Sharp PJ-L40RV-LG" (LG there is a colour code).
+	$names = array( 'Ferroli', 'Dreame', 'New Widetech', 'Mi-Lux', 'Apollo', 'Sharp', 'Daikin', 'Casper', 'Funiki', 'Panasonic', 'LG', 'Samsung', 'Mitsubishi Electric', 'Mitsubishi Heavy', 'Gree', 'Nagakawa', 'Midea', 'Sumikura', 'Aqua', 'Sharp', 'Comfee', 'TCL', 'Fujiaire', 'Fujitsu', 'Electrolux', 'FujiHome', 'Akito', 'Hisense', 'Lenson', 'Toshiba', 'Sunhouse', 'AUX', 'Hitachi', 'Sony', 'Carrier', 'Reetech', 'Karofi', 'Kangaroo', 'Sanaky', 'Rossi', 'Ariston', 'Ferroli', 'Xiaomi', 'Coocaa', 'Bosch', 'Candy', 'Alaska', 'Sanyo', 'Beko', 'Mutosi', 'Asanzo', 'Hòa Phát', 'Renova', 'Viessmann', 'Junger', 'Hafele', 'Ecovacs', 'Whirlpool', 'Hawonkoo', 'Taijutsu', 'Liebherr', 'Miele', 'Kaff', 'Teka', 'Malloca', 'Klarstein', 'Canzy', 'Eurosun', 'Faster', 'Konox', 'GrandX', 'Kocher', 'Fandi', 'Eurogold', 'Kluger', 'Latino', 'Chefs', 'Nobinox', 'Roslerer', 'Dmestik', 'Lorca', 'Blanc', 'Spelier', 'Reginox', 'Nobili', 'Rudiger', 'Gento', 'Furst', 'BlueStone', 'Galanz', 'Kieler', 'Daikiosan', 'Tiross', 'Siemens', 'Fujishan', 'Mutlich', 'Ferroli', 'Makano', 'Forci', 'Habibullet', 'Philips', 'Zemmer', 'Eurofire', 'Joyoung', 'Kipor', 'Sowun', 'Kologer', 'Kalite', 'Lumias', 'Mabe', 'Roborock', 'Speed Queen', 'Elmich', 'Darling', 'Denver', 'Pinimax', 'Nishu', 'Atlantic', 'Rheem', 'Picenza', 'Cores', 'Goodman', 'Sơn Hà', 'Rapido', 'Dreame', 'Tineco', 'Neato', 'Neabot', 'ILIFE', 'Liectroux', 'Lavor', 'Masuto', 'Lydsto', 'Fujie', 'Fujihaia', 'Kosmen', 'Airplus', 'Amcom', 'Apollo', 'Steiger', 'GCool', 'Cello', 'Boneco', 'Boss', 'Daichipro', 'Hans', 'Hatari', 'Keheal', 'Korichi', 'Kottmann', 'Vinawind', 'Tefal', 'Tiger', 'Cuckoo', 'Braun', 'Delonghi', 'Nikatei', 'Unie', 'Olivo', 'Kalpen', 'Tapuho', 'Andbon', 'Heizen', 'Korihome', 'Erito', '2Good', 'A.O.Smith', 'Chungho', 'Coway', 'Geyser', 'Etugi', 'Cleansui', 'Perfect' );
 	$out   = array();
 	foreach ( $names as $name ) {
 		$out[ sanitize_title( $name ) ] = $name;
 	}
 	return $out;
 }
+
+/**
+ * Kinds in the "Loại Sản Phẩm" filter of "Thiết bị bếp": the slugs of its
+ * seven sub-categories, in the order of the kitchen menu on Tiên Phong.
+ *
+ * @return array<string, string> Sub-category slug => filter label.
+ */
+function tps_kitchen_groups() {
+	return array(
+		'bep-dien-tu' => 'Bếp từ, bếp điện',
+		'may-hut-mui' => 'Máy hút mùi',
+		'may-rua-bat' => 'Máy rửa bát',
+		'lo-vi-song'  => 'Lò vi sóng',
+		'lo-nuong'    => 'Lò nướng',
+		'chau-rua'    => 'Chậu rửa',
+		'voi-rua'     => 'Vòi rửa',
+	);
+}
+
+/**
+ * "Lò Nướng - Lò Vi Sóng" (/lo-nuong-lo-vi-song/) was split into Lò Vi Sóng
+ * (/lo-vi-song/) and Lò Nướng (/lo-nuong/, the same category renamed). Old
+ * links still land: ?loai=lo-vi-song on Lò Vi Sóng, anything else on Lò Nướng.
+ * Runs on "wp" before Rank Math (priority 11), which sends unknown URLs home.
+ */
+function tps_kitchen_old_oven_redirect() {
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	if ( ! preg_match( '#/lo-nuong-lo-vi-song(?:/page/\d+)?/?$#', $path ) ) {
+		return;
+	}
+	$kind = isset( $_GET['loai'] ) ? sanitize_title( wp_unslash( $_GET['loai'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$term = get_term_by( 'slug', 'lo-vi-song' === $kind ? 'lo-vi-song' : 'lo-nuong', 'product_cat' );
+	$url  = $term instanceof WP_Term ? get_term_link( $term ) : '';
+	if ( is_string( $url ) && '' !== $url ) {
+		wp_safe_redirect( $url, 301 );
+		exit;
+	}
+}
+add_action( 'wp', 'tps_kitchen_old_oven_redirect', 5 );
 
 /**
  * Filters of a profile: query key => title and options.
@@ -233,6 +277,14 @@ function tps_list_facets( $profile ) {
 					),
 				),
 			);
+		case 'kitchen':
+			return array(
+				'gia'  => $price,
+				'loai' => array(
+					'Loại Sản Phẩm',
+					tps_kitchen_groups(),
+				),
+			);
 		default:
 			return array( 'gia' => $price );
 	}
@@ -361,6 +413,9 @@ function tps_list_index() {
 	$index = array();
 	$rows  = $wpdb->get_results( "SELECT p.ID, p.post_title, x.term_id, l.min_price FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'product_cat' LEFT JOIN {$wpdb->prefix}wc_product_meta_lookup l ON l.product_id = p.ID WHERE p.post_type = 'product' AND p.post_status = 'publish'" ); // phpcs:ignore WordPress.DB
 	$brands = tps_list_brands();
+	// Load every product category at once so get_ancestors() below reads the
+	// term cache instead of running one query per category.
+	get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false, 'update_term_meta_cache' => false ) );
 	foreach ( $rows as $row ) {
 		$id = (int) $row->ID;
 		if ( ! isset( $index[ $id ] ) ) {
@@ -491,6 +546,16 @@ function tps_list_values( $id, $profile ) {
 		$out['tn']   = $inverter;
 	} elseif ( 'heater' === $profile ) {
 		$out['dt'] = ! $litres ? '' : ( $litres <= 15 ? '15' : ( $litres <= 20 ? '20' : 'lon' ) );
+	} elseif ( 'kitchen' === $profile ) {
+		// The kind is the product's sub-category (Bếp Từ, Lò Vi Sóng, Chậu Rửa…).
+		$out['loai'] = '';
+		foreach ( array_keys( tps_kitchen_groups() ) as $slug ) {
+			$term = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( $term instanceof WP_Term && in_array( $term->term_id, $item['cats'], true ) ) {
+				$out['loai'] = $slug;
+				break;
+			}
+		}
 	}
 
 	$cache[ $profile ][ $id ] = $out;
@@ -637,11 +702,72 @@ function tps_list_brand_face( $slug, $label ) {
 }
 
 /**
+ * Sub-category pages of Tủ Lạnh - Tủ Đông, Máy Giặt - Máy Sấy, Máy Lọc Không
+ * Khí and Máy Lọc Nước are named by the brand alone ("Aqua"): their heading
+ * is not shown, only read by search engines and screen readers. The
+ * breadcrumb still names the page.
+ *
+ * @return bool
+ */
+function tps_list_hide_title() {
+	if ( ! is_product_category() ) {
+		return false;
+	}
+	$term = get_queried_object();
+	if ( ! $term instanceof WP_Term ) {
+		return false;
+	}
+	$ancestors = array_map( 'intval', get_ancestors( $term->term_id, 'product_cat' ) );
+	foreach ( array( 'tu-lanh-tu-dong', 'may-giat-may-say', 'may-loc-khong-khi', 'may-loc-nuoc' ) as $slug ) {
+		$root = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $root instanceof WP_Term && in_array( (int) $root->term_id, $ancestors, true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * A sub-category named after a brand (Tivi Samsung, Điều hòa Toshiba…). A few
+ * products of other brands filed there by mistake do not make it a list to
+ * choose a brand from.
+ *
+ * @return bool
+ */
+function tps_list_is_brand_page() {
+	if ( ! is_product_category() ) {
+		return false;
+	}
+	$term = get_queried_object();
+	if ( ! $term instanceof WP_Term || ! $term->parent ) {
+		return false;
+	}
+	$name = mb_strtolower( html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) );
+	foreach ( tps_list_brands() as $label ) {
+		if ( preg_match( '/\b' . preg_quote( mb_strtolower( $label ), '/' ) . '\b/u', $name ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Category pages that show no brand grid, as asked by the shop: the seven
+ * kitchen pages of the menu (Thiết bị bếp → Bếp từ, Máy hút mùi…).
+ *
+ * @return bool
+ */
+function tps_list_no_brand_grid() {
+	return is_product_category( array_keys( tps_kitchen_groups() ) );
+}
+
+/**
  * Title and breadcrumb on the left; result count and sort list on the right.
  */
 function tps_list_head() {
 	$total = (int) wc_get_loop_prop( 'total' );
-	echo '<div class="tps-listhead"><div class="tps-listhead__title"><h1>' . esc_html( wp_strip_all_tags( woocommerce_page_title( false ) ) ) . '</h1>';
+	$h1    = tps_list_hide_title() ? '<h1 class="screen-reader-text">' : '<h1>';
+	echo '<div class="tps-listhead"><div class="tps-listhead__title">' . $h1 . esc_html( wp_strip_all_tags( woocommerce_page_title( false ) ) ) . '</h1>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed tag.
 	woocommerce_breadcrumb( array( 'delimiter' => '<span class="divider">/</span>' ) );
 	echo '</div>';
 	if ( $total > 0 ) {
@@ -704,7 +830,12 @@ function tps_list_filters() {
 	};
 
 	tps_list_head();
-	$brands = $count( 'hang' );
+	// A brand page (Tủ lạnh Aqua, Tivi Samsung…) needs no brand grid: it
+	// would hold one tile.
+	$brands = tps_list_hide_title() || tps_list_is_brand_page() || tps_list_no_brand_grid() ? array() : $count( 'hang' );
+	if ( count( $brands ) < 2 && ! isset( $selected['hang'] ) ) {
+		$brands = array();
+	}
 	if ( $brands ) {
 		ksort( $brands );
 		echo '<div class="tps-list"><h2 class="tps-list__title">Thương hiệu</h2><nav class="tps-list__brands" aria-label="Thương hiệu">';
@@ -857,7 +988,7 @@ function tps_is_uncropped_product( $product_id ) {
 	static $terms = null;
 	if ( null === $terms ) {
 		$terms = array();
-		foreach ( array( 'do-gia-dung', 'tivi-am-thanh' ) as $slug ) {
+		foreach ( array( 'do-gia-dung', 'tivi-am-thanh', 'thiet-bi-bep' ) as $slug ) {
 			$root = get_term_by( 'slug', $slug, 'product_cat' );
 			if ( $root instanceof WP_Term ) {
 				$terms = array_merge( $terms, array( $root->term_id ), (array) get_term_children( $root->term_id, 'product_cat' ) );

@@ -115,7 +115,7 @@ function tps_hotline() {
 function tps_phone_extra() {
 	return array(
 		'tel'   => '0981563126',
-		'label' => '098.156.3126',
+		'label' => '0981.563.126',
 	);
 }
 
@@ -191,6 +191,7 @@ function tps_render_products( $args, $classes ) {
 	if ( ! $query->have_posts() ) {
 		return '';
 	}
+	update_post_thumbnail_cache( $query );
 
 	global $product;
 	$previous = $product;
@@ -249,9 +250,13 @@ add_filter( 'rank_math/frontend/breadcrumb/items', 'tps_breadcrumb_items' );
 function tps_sale_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
-		$ids = function_exists( 'wc_get_product_ids_on_sale' ) ? array_values( array_filter( array_map( 'absint', wc_get_product_ids_on_sale() ), static function ( $id ) {
-			return 'product' === get_post_type( $id ) && 'publish' === get_post_status( $id );
-		} ) ) : array();
+		$ids  = array();
+		$sale = function_exists( 'wc_get_product_ids_on_sale' ) ? array_filter( array_map( 'absint', wc_get_product_ids_on_sale() ) ) : array();
+		if ( $sale ) {
+			// One query instead of loading each of the ~1,300 posts one by one.
+			global $wpdb;
+			$ids = array_map( 'absint', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND ID IN (" . implode( ',', $sale ) . ')' ) ); // phpcs:ignore WordPress.DB
+		}
 	}
 	return $ids;
 }
