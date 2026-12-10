@@ -196,6 +196,22 @@
 	margin: 0 4px 0 0;
 }
 
+/* Plain inputs since tps_woof_plain_inputs(), in the sidebar and in the
+   "Bộ lọc sản phẩm" panel: about the size of the old iCheck ones. The theme's
+   1em bottom margin on inputs lifted them above the text; 6px matches the
+   label's own bottom margin, so both sit on the same middle line. */
+.tps .woof_list input[type="radio"],
+.tps .woof_list input[type="checkbox"] {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 0;
+	margin-bottom: 6px;
+	vertical-align: middle;
+	accent-color: var(--tps-navy);
+	cursor: pointer;
+}
+
 .tps #shop-sidebar .woof_container_inner ul.woof_childs_list {
 	grid-column: 1 / -1;
 }

@@ -228,6 +228,16 @@
 	.tps-fx--fall i, .tps-fx--fall i::before, .tps-noel__lights b, .tps-noel__baubles i, .tps-noel__tw circle, .tps-tet__lanterns i, .tps-tet__branch, .tps-tet__fireworks i, .tps-hero__brand--festive .tps-hero__headline em { animation: none; }
 	.tps-tet__fireworks i:nth-child(-n+2) { opacity: 0.8; }
 }
+/* Paused while the banner is scrolled out of sight (tps_home_rotate_script). */
+.tps-hero.is-offscreen *, .tps-hero.is-offscreen *::before, .tps-hero.is-offscreen *::after { animation-play-state: paused !important; }
+/* Phones: the banner is about 375x280, so about half as many falling things
+   still fill it, with half the moving layers; the gold title shines twice,
+   then rests (its shine repaints the text on every frame). */
+@media (max-width: 549px) {
+	.tps-fx--snow i:nth-child(n+19), .tps-fx--petals i:nth-child(n+13),
+	.tps-hero__brand--both .tps-fx--snow i:nth-child(n+13), .tps-hero__brand--both .tps-fx--petals i:nth-child(n+8) { display: none; }
+	.tps-hero__brand--festive .tps-hero__headline em { animation-iteration-count: 2; animation-fill-mode: forwards; }
+}
 /* Narrower screens: the text reaches the top, so fewer things hang over it. */
 @media (max-width: 1229px) {
 	.tps-noel__baubles i:nth-child(-n+3) { display: none; }

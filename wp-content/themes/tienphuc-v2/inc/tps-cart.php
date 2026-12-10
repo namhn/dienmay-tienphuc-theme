@@ -119,7 +119,6 @@ function tps_cart_script() {
 	<script>
 	jQuery(function ($) {
 		var timer;
-		document.body.classList.add("tps-autocart");
 		$(document.body).on("change input", ".woocommerce-cart-form input.qty", function () {
 			clearTimeout(timer);
 			if (this.value === "") { return; }
@@ -132,6 +131,19 @@ function tps_cart_script() {
 	<?php
 }
 add_action( 'wp_footer', 'tps_cart_script', 50 );
+
+/**
+ * The "Update cart" button is hidden once scripts run (tps-cart.css), since a
+ * quantity change updates the cart by itself. Marking the page this early,
+ * before anything is drawn, keeps the totals from jumping up when the button
+ * goes; without scripts the button stays.
+ */
+function tps_cart_autocart_class() {
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		echo '<script>document.body.classList.add("tps-autocart")</script>' . "\n";
+	}
+}
+add_action( 'wp_body_open', 'tps_cart_autocart_class', 1 );
 
 /**
  * "Billing First name is a required field": WooCommerce adds "Billing" in
@@ -266,3 +278,13 @@ function tps_checkout_title( $title ) {
 }
 add_filter( 'rank_math/frontend/title', 'tps_checkout_title', 20 );
 add_filter( 'pre_get_document_title', 'tps_checkout_title', 20 );
+
+/**
+ * "Quay trở lại cửa hàng" on the empty cart goes to the home page.
+ *
+ * @return string
+ */
+function tps_return_to_shop_url() {
+	return home_url( '/' );
+}
+add_filter( 'woocommerce_return_to_shop_redirect', 'tps_return_to_shop_url' );

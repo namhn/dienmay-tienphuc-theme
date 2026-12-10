@@ -59,10 +59,12 @@ function tps_trim_assets() {
 		$drop = array_merge( $drop, array( 'jsthem', 'slick-js', 'owl-carousel', 'slick-css', 'slick-theme' ) );
 	}
 	// selectWoo (~76 KB) only dresses up select boxes. The checkout's only one,
-	// the country, is a hidden field (tps_checkout_fields), and the cart has
-	// none unless it shows the shipping calculator.
+	// the country, is a hidden field (tps_checkout_fields), the cart has none
+	// unless it shows the shipping calculator, and the account pages only on
+	// the address form.
 	$calculator = function_exists( 'is_cart' ) && is_cart() && WC()->cart && WC()->cart->needs_shipping() && 'yes' === get_option( 'woocommerce_enable_shipping_calc' );
-	if ( function_exists( 'is_checkout' ) && ( is_checkout() || ( is_cart() && ! $calculator ) ) ) {
+	$account    = function_exists( 'is_account_page' ) && is_account_page() && ! is_wc_endpoint_url( 'edit-address' );
+	if ( function_exists( 'is_checkout' ) && ( is_checkout() || ( is_cart() && ! $calculator ) || $account ) ) {
 		$drop = array_merge( $drop, array( 'selectWoo', 'select2' ) );
 	}
 	foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
@@ -75,6 +77,34 @@ function tps_trim_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'tps_trim_assets', 100 );
 add_action( 'wp_footer', 'tps_trim_assets', 1 );
+
+/**
+ * WordPress's emoji support: a test script in the head of every page, then a
+ * 22 KB file that draws the newest emoji as pictures where the browser lacks
+ * them. Phones and computers draw emoji themselves.
+ */
+function tps_no_emoji_script() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+}
+add_action( 'init', 'tps_no_emoji_script' );
+add_filter( 'emoji_svg_url', '__return_false' );
+
+/**
+ * Avatars (the author box under a post, comments) sit at the end of the page
+ * but were fetched from Gravatar as soon as a post opened.
+ *
+ * @param string $avatar Avatar image tag.
+ * @return string
+ */
+function tps_lazy_avatar( $avatar ) {
+	if ( ! is_string( $avatar ) || false !== strpos( $avatar, 'loading=' ) ) {
+		return $avatar;
+	}
+	return (string) preg_replace( '/<img\b/', '<img loading="lazy"', $avatar, 1 );
+}
+add_filter( 'get_avatar', 'tps_lazy_avatar' );
 
 /**
  * Has a Contact Form 7 form been printed on this page? Every form passes
@@ -500,3 +530,39 @@ if ( ! is_admin() || wp_doing_ajax() ) {
 		}
 	);
 }
+
+/**
+ * Google Tag Manager (GTM-KMXP2VBP: GA4 G-MNXNTVWHH2 and Google Ads). The old
+ * flatsome-child theme kept it in its own Customizer scripts, which did not
+ * carry over to this theme, so the shop had no analytics from the switch on.
+ * Only the real domain sends data: local copies stay out of the reports.
+ */
+function tps_gtm_enabled() {
+	return 'thegioidienmay360.com' === wp_parse_url( home_url(), PHP_URL_HOST );
+}
+
+/**
+ * GTM loader, as early in <head> as possible.
+ */
+function tps_gtm_head() {
+	if ( ! tps_gtm_enabled() ) {
+		return;
+	}
+	?>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KMXP2VBP');</script>
+<!-- End Google Tag Manager -->
+	<?php
+}
+add_action( 'wp_head', 'tps_gtm_head', 1 );
+
+/**
+ * GTM fallback for browsers without JavaScript, right after <body>.
+ */
+function tps_gtm_body() {
+	if ( ! tps_gtm_enabled() ) {
+		return;
+	}
+	echo '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMXP2VBP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n";
+}
+add_action( 'wp_body_open', 'tps_gtm_body', 0 );

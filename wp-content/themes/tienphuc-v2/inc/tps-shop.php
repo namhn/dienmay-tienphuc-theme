@@ -694,6 +694,21 @@ add_filter(
 );
 
 /**
+ * WOOF dressed its choices with iCheck, which rebuilds every radio button and
+ * checkbox one by one when the page starts: on /shop/ (714 categories) that
+ * froze the page ~0.7 s on a laptop and several seconds on a phone. Plain
+ * inputs (sized and coloured in tps-shop.css) filter the same way. WOOF reads
+ * its settings before the theme loads, so the value is changed on the loaded
+ * object; the setting in the admin is unchanged.
+ */
+function tps_woof_plain_inputs() {
+	if ( isset( $GLOBALS['WOOF'] ) && is_object( $GLOBALS['WOOF'] ) && is_array( $GLOBALS['WOOF']->settings ) ) {
+		$GLOBALS['WOOF']->settings['icheck_skin'] = 'none';
+	}
+}
+add_action( 'wp', 'tps_woof_plain_inputs' );
+
+/**
  * A product page has no filter button, yet Flatsome's product layout draws
  * the shop sidebar (price list and WOOF with every category, ~680 KB and 714
  * images) in a hidden box when the product sidebar is empty. Leave it empty
@@ -938,3 +953,20 @@ function tps_price_list_counts( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'tps_price_list_counts' );
+
+/**
+ * Suggestions under the search box: Flatsome asks for up to 100 products and
+ * 100 articles, and its box drew every one with its picture, so typing
+ * "tu lanh lg" on a phone fetched ~100 thumbnails (~390 KB) for a box that
+ * shows about 8. 12 products and 3 articles are plenty; Enter still opens
+ * the full results page.
+ *
+ * @param WP_Query $query Query.
+ */
+function tps_live_search_limit( $query ) {
+	if ( ! wp_doing_ajax() || ! isset( $_REQUEST['action'] ) || 'flatsome_ajax_search_products' !== $_REQUEST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only search.
+		return;
+	}
+	$query->set( 'posts_per_page', in_array( 'product', (array) $query->get( 'post_type' ), true ) ? 12 : 3 );
+}
+add_action( 'pre_get_posts', 'tps_live_search_limit' );

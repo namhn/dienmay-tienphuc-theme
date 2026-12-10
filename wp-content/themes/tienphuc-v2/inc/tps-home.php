@@ -852,8 +852,13 @@ add_action( 'wp_footer', 'tps_home_rail_script' );
 
 /**
  * Promo cards slide to the next picture every 3 seconds, all together. A card
- * waits while the pointer or keyboard focus is on it; nothing starts if the
- * visitor asks for less motion.
+ * waits while the pointer or keyboard focus is on it, or while it is scrolled
+ * out of sight; nothing starts if the visitor asks for less motion.
+ *
+ * The holiday banner's falling snow, lights and fireworks (~90 animations)
+ * pause while the banner is scrolled out of sight (tps-home.css,
+ * .tps-hero.is-offscreen), so phones do not keep drawing them under the
+ * product lists.
  */
 function tps_home_rotate_script() {
 	if ( ! is_front_page() ) {
@@ -862,11 +867,14 @@ function tps_home_rotate_script() {
 	?>
 	<script>
 	(function(){
+		var io="IntersectionObserver" in window,hero=document.querySelector(".tps-hero");
+		if(io&&hero){new IntersectionObserver(function(e){hero.classList.toggle("is-offscreen",!e[e.length-1].isIntersecting)}).observe(hero)}
 		var cards=[];
 		document.querySelectorAll(".tps-rotate").forEach(function(box){
 			var slides=box.querySelectorAll(":scope > .tps-slide");
 			if(slides.length<2)return;
-			var card={now:0,hover:false,box:box};
+			var card={now:0,hover:false,seen:true,box:box};
+			if(io){new IntersectionObserver(function(e){card.seen=e[e.length-1].isIntersecting}).observe(box)}
 			var dots=document.createElement("div");dots.className="tps-dots";
 			function mark(){
 				slides.forEach(function(s,i){s.classList.toggle("is-active",i===card.now);s.inert=i!==card.now});
@@ -898,7 +906,7 @@ function tps_home_rotate_script() {
 		if(!cards.length||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 		setInterval(function(){
 			if(document.hidden)return;
-			cards.forEach(function(c){if(!c.hover&&!c.box.querySelector(":focus-visible"))c.go(c.now+1,1)});
+			cards.forEach(function(c){if(c.seen&&!c.hover&&!c.box.querySelector(":focus-visible"))c.go(c.now+1,1)});
 		},3000);
 	})();
 	</script>
@@ -1014,3 +1022,42 @@ function tps_home_keywords() {
 	</nav>
 	<?php
 }
+
+/**
+ * The home page sections under the hero. Building them takes about 5 seconds
+ * on the shop's server (hundreds of product queries), which every visitor
+ * after a page-cache clear and every logged-in admin waited for. The HTML is
+ * kept for 30 minutes and dropped when products, categories, posts or the
+ * website settings change. Only a logged-out visit stores it, so nothing an
+ * admin alone sees can reach shoppers.
+ */
+function tps_home_body() {
+	$html = get_transient( 'tps_home_body_v1' );
+	if ( is_string( $html ) && '' !== $html ) {
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- built below by the escaped section functions.
+		return;
+	}
+	ob_start();
+	tps_home_promos();
+	tps_home_deals();
+	tps_home_icons();
+	tps_home_hot_sale();
+	tps_home_category_blocks();
+	tps_home_news();
+	$html = (string) ob_get_clean();
+	if ( '' !== $html && ! is_user_logged_in() ) {
+		set_transient( 'tps_home_body_v1', $html, 30 * MINUTE_IN_SECONDS );
+	}
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- see above.
+}
+
+/**
+ * Drop the stored home sections.
+ */
+function tps_home_body_flush() {
+	delete_transient( 'tps_home_body_v1' );
+}
+foreach ( array( 'save_post_product', 'save_post_post', 'woocommerce_update_product', 'woocommerce_new_product', 'trashed_post', 'untrashed_post', 'deleted_post', 'created_product_cat', 'edited_product_cat', 'delete_product_cat', 'acf/save_post' ) as $tps_hook ) {
+	add_action( $tps_hook, 'tps_home_body_flush' );
+}
+unset( $tps_hook );

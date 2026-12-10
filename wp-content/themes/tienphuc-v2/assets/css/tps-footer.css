@@ -224,3 +224,12 @@
 	.tps-footer__links a { display: block; padding: 5px 0; }
 	.tps-footer-bar a { display: inline-block; padding: 4px 0; }
 }
+
+/* Facebook and Messenger logos are round already: fill the whole circle, no red disc behind (2026-12-09). */
+.tps #button-contact-vr #fanpage-vr .phone-vr-img-circle,
+.tps #button-contact-vr #messenger-vr .phone-vr-img-circle,
+.tps #button-contact-vr #fanpage-vr .phone-vr-img-circle img,
+.tps #button-contact-vr #messenger-vr .phone-vr-img-circle img {
+	padding: 0;
+	background: transparent;
+}

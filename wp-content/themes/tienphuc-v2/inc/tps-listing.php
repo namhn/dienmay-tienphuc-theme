@@ -409,6 +409,14 @@ function tps_list_index() {
 	if ( null !== $index ) {
 		return $index;
 	}
+	// Building it reads every product and matches ~170 brand names against
+	// each title: about 0.3 s locally and several seconds on the host, on every
+	// uncached listing page. Kept for 6 hours, dropped when products change.
+	$cached = get_transient( 'tps_list_index_v1' );
+	if ( is_array( $cached ) && $cached ) {
+		$index = $cached;
+		return $index;
+	}
 	global $wpdb;
 	$index = array();
 	$rows  = $wpdb->get_results( "SELECT p.ID, p.post_title, x.term_id, l.min_price FROM {$wpdb->posts} p JOIN {$wpdb->term_relationships} r ON r.object_id = p.ID JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'product_cat' LEFT JOIN {$wpdb->prefix}wc_product_meta_lookup l ON l.product_id = p.ID WHERE p.post_type = 'product' AND p.post_status = 'publish'" ); // phpcs:ignore WordPress.DB
@@ -445,8 +453,22 @@ function tps_list_index() {
 		$term                 = (int) $row->term_id;
 		$index[ $id ]['cats'] = array_merge( $index[ $id ]['cats'], array( $term ), get_ancestors( $term, 'product_cat' ) );
 	}
+	if ( $index ) {
+		set_transient( 'tps_list_index_v1', $index, 6 * HOUR_IN_SECONDS );
+	}
 	return $index;
 }
+
+/**
+ * Drop the cached product index when products or their categories change.
+ */
+function tps_list_index_flush() {
+	delete_transient( 'tps_list_index_v1' );
+}
+foreach ( array( 'save_post_product', 'woocommerce_update_product', 'woocommerce_new_product', 'trashed_post', 'untrashed_post', 'deleted_post', 'created_product_cat', 'edited_product_cat', 'delete_product_cat' ) as $tps_hook ) {
+	add_action( $tps_hook, 'tps_list_index_flush' );
+}
+unset( $tps_hook );
 
 /**
  * First matching key of a list of patterns.

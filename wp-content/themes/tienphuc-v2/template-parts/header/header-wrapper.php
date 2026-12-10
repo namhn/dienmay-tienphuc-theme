@@ -36,6 +36,15 @@ $logo_id   = tps_header_logo_id();
 			} else {
 				echo '<span class="tps-header__logo-text">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
 			}
+			// Shop name and slogan beside the logo (tps-header.css).
+			$tps_brand = array_map( 'trim', preg_split( '/[\/|]/', get_bloginfo( 'name' ), 2 ) );
+			if ( $logo_id && '' !== $tps_brand[0] ) {
+				echo '<span class="tps-header__brand"><strong>' . esc_html( $tps_brand[0] ) . '</strong>';
+				if ( ! empty( $tps_brand[1] ) ) {
+					echo '<small>' . esc_html( $tps_brand[1] ) . '</small>';
+				}
+				echo '</span>';
+			}
 			?>
 		</a>
 	</div>

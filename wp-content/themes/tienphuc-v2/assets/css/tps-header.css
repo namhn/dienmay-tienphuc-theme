@@ -25,9 +25,11 @@
    it adds .stuck to the wrapper, gives #header a fixed inline height, and its
    sticky-logo setting enlarges the logo (.stuck #logo img { max-height: 70px
    !important }). The row is already on screen inside .tps-sticky, so it keeps
-   its normal size: no slide-in, no fixed height, no bigger logo. */
+   its normal size: no slide-in, no fixed height, no bigger logo. With the
+   admin bar Flatsome also sets .stuck { top: 32px }, which pushed the row down
+   over the category bar; .tps-sticky already leaves room for the admin bar. */
 #header.tps-header { height: auto !important; }
-.tps-header .header-wrapper.stuck { animation: none; }
+.tps-header .header-wrapper.stuck { animation: none; top: 0 !important; }
 .tps-header .header-wrapper.stuck #logo .tps-header__logo-img { max-height: 60px !important; }
 .tps-header .header-bg-color { position: absolute; inset: 0; background: var(--tps-surface); }
 
@@ -324,3 +326,76 @@
 .tps #main-menu .sub-menu .has-block > .col { max-width: 100%; flex-basis: 100%; margin: 0; padding: 0; }
 .tps #main-menu .sub-menu .has-block .col-inner { margin: 0; }
 .tps #main-menu .sub-menu .has-block a.menu_lv1 { display: block; padding: 10px 20px; font-size: 14px; font-weight: 400; text-transform: none; }
+
+/* Phone header (2026-12-09): navy row with the logo and shop name on the left,
+   a plain cart icon with a red count and the menu lines on the right, and a
+   white rounded search box underneath. Desktop keeps the white row. */
+.tps-header__brand, .tps-header__count { display: none; }
+@media (max-width: 849px) {
+	#header.tps-header, .tps-header .header-bg-color { background: var(--tps-navy); }
+	.tps-header__main { gap: 10px 6px; padding: 10px 12px 12px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+	.tps-header__logo { order: 1; }
+	.tps-header__cart { order: 2; }
+	.tps-header__menu-toggle { order: 3; }
+	.tps-header__logo a { justify-content: flex-start; gap: 10px; }
+	.tps-header__logo-img, .tps-header #logo .tps-header__logo-img,
+	.tps-header .header-wrapper.stuck #logo .tps-header__logo-img { flex: 0 0 auto; width: 46px; height: 46px; max-height: 46px !important; border-radius: 50%; background: #fff; object-fit: cover; }
+	.tps-header__brand { display: flex; flex-direction: column; min-width: 0; color: #fff; line-height: 1.2; }
+	.tps-header__brand strong { overflow: hidden; font-size: 18px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+	.tps-header__brand small { overflow: hidden; margin-top: 2px; color: rgba(255, 255, 255, 0.85); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+	.tps-header__cart, .tps-header__menu-toggle { position: relative; width: 44px; min-width: 44px; height: 44px; padding: 0; border-radius: 0; background: transparent; color: #fff; }
+	.tps-header__cart:hover, .tps-header__menu-toggle:hover { color: #fff; filter: none; }
+	.tps-header__cart i { font-size: 28px; }
+	.tps-header__menu-toggle i { font-size: 30px; }
+	.tps-header__count { position: absolute; top: 2px; right: 0; display: flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #e11d2a; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px var(--tps-navy); }
+	.tps-header__search .flex-row { height: 46px; border: 0; border-radius: 8px; background: #fff; }
+	.tps-header__search .search-field { height: 46px; padding: 0 14px; font-size: 16px; }
+	.tps-header__search .search-field::placeholder { color: #9aa0a6; }
+	.tps-header__search button.ux-search-submit.button { width: 46px; min-width: 46px; height: 46px; min-height: 46px; color: #111; font-size: 20px; }
+}
+/* Computers: the shop name and slogan beside the logo too, in navy on the white row. */
+@media (min-width: 850px) {
+	.tps-header__logo, .tps-header #logo.tps-header__logo { flex: 0 0 auto; width: auto; } /* Flatsome: #logo { width: 200px } */
+	.tps-header__logo a { gap: 12px; }
+	.tps-header__brand { display: flex; flex-direction: column; color: var(--tps-navy); line-height: 1.25; white-space: nowrap; }
+	.tps-header__brand strong { font-size: 22px; font-weight: 800; }
+	.tps-header__brand small { margin-top: 3px; color: var(--tps-muted); font-size: 13px; }
+}
+@media (min-width: 850px) and (max-width: 1229px) {
+	.tps-header__brand strong { font-size: 18px; }
+	.tps-header__brand small { font-size: 12px; }
+}
+/* Narrow phones (iPhone SE 1st gen, small Android): keep the whole shop name on one line. */
+@media (max-width: 374px) {
+	.tps-header__main { gap: 8px 2px; padding-right: 8px; padding-left: 10px; }
+	.tps-header__logo a { gap: 7px; }
+	.tps-header__logo-img, .tps-header #logo .tps-header__logo-img,
+	.tps-header .header-wrapper.stuck #logo .tps-header__logo-img { width: 40px; height: 40px; max-height: 40px !important; }
+	.tps-header__brand strong { font-size: 15px; }
+	.tps-header__brand small { font-size: 10px; }
+	.tps-header__cart, .tps-header__menu-toggle { width: 40px; min-width: 40px; }
+}
+
+/* Phone menu (2026-12-09): white head with the logo and shop name, the close
+   button inside it, no search box. The default close button that floats over
+   the page is hidden while this menu is open. */
+.tps-menu-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 12px 14px 16px; border-bottom: 1px solid #ececec; background: #fff; }
+.tps-menu-head__logo { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; min-width: 0; }
+.tps-menu-head__img { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.tps-menu-head__brand { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.tps-menu-head__brand strong { overflow: hidden; color: var(--tps-navy); font-size: 16px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+.tps-menu-head__brand small { overflow: hidden; margin-top: 2px; color: #6b7280; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.mfp-wrap .tps-menu-head button.tps-menu-head__close { position: static; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: #111; opacity: 1; mix-blend-mode: normal; animation: none; transform: none; cursor: pointer; }
+.mfp-wrap .tps-menu-head button.tps-menu-head__close svg { pointer-events: none; }
+.mfp-wrap.off-canvas:has(.tps-menu-head) > .mfp-close { display: none; }
+#main-menu .sidebar-menu { padding-top: 0; }
+.off-canvas:has(.tps-menu-head) .mfp-content { width: min(340px, 86vw); }
+.off-canvas:has(.tps-menu-head) #main-menu { width: 100%; }
+@media (max-width: 374px) {
+	.tps-menu-head { gap: 6px; padding: 14px 6px 12px 12px; }
+	.tps-menu-head__logo { gap: 8px; }
+	.tps-menu-head__img { width: 42px; height: 42px; }
+	.tps-menu-head__brand strong { font-size: 14px; }
+	.tps-menu-head__brand small { font-size: 10px; }
+	.off-canvas:has(.tps-menu-head) .mfp-content { width: 90vw; }
+}

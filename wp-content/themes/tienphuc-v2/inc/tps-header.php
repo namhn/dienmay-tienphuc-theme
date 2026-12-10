@@ -202,6 +202,9 @@ function tps_header_cart() {
 	<a class="tps-header__cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Giỏ hàng, %d sản phẩm', $count ) ); ?>">
 		<span>Giỏ hàng / <?php echo wp_kses_post( $total ); ?></span>
 		<i class="icon-shopping-cart" aria-hidden="true"></i>
+		<?php if ( $count > 0 ) : ?>
+			<b class="tps-header__count" aria-hidden="true"><?php echo esc_html( $count > 99 ? '99+' : (string) $count ); ?></b>
+		<?php endif; ?>
 	</a>
 	<?php
 }
@@ -219,6 +222,19 @@ function tps_cart_fragment( $fragments ) {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'tps_cart_fragment' );
+
+/**
+ * Browsers keep the cart button HTML in sessionStorage and reuse it while the
+ * cart is unchanged. Renaming the store when the button markup changes makes
+ * them fetch the new markup (2026-12-09: red count on the phone cart icon).
+ *
+ * @param string $name Storage key.
+ * @return string
+ */
+function tps_cart_fragment_name( $name ) {
+	return $name . '_h2';
+}
+add_filter( 'woocommerce_cart_fragment_name', 'tps_cart_fragment_name' );
 
 /**
  * WooCommerce no longer loads its cart-fragments script on every page. With
@@ -383,3 +399,103 @@ function tps_lazy_menu_icons( $output ) {
 	return str_replace( '<img class="ux-sidebar-menu-icon"', '<img loading="lazy" decoding="async" class="ux-sidebar-menu-icon"', $output );
 }
 add_filter( 'walker_nav_menu_start_el', 'tps_lazy_menu_icons' );
+
+/**
+ * Phones (below 850px): no search suggestions while typing. The search runs
+ * only when the visitor presses the search button or Enter. Flatsome's live
+ * search stays on for desktop; it is switched back on if the screen widens.
+ */
+function tps_mobile_no_live_search() {
+	if ( ! wp_script_is( 'flatsome-live-search', 'enqueued' ) ) {
+		return;
+	}
+	$js = '(function($){if(!$||!window.matchMedia){return;}'
+		. 'var mq=window.matchMedia("(max-width: 849px)");'
+		. 'function tpsLiveSearch(){$(".search-field").each(function(){var ac=$(this).data("autocomplete");'
+		. 'if(!ac){return;}if(mq.matches){ac.hide();ac.disable();}else{ac.enable();}});}'
+		. '$(tpsLiveSearch);$(window).on("load",tpsLiveSearch);'
+		. 'if(mq.addEventListener){mq.addEventListener("change",tpsLiveSearch);}else if(mq.addListener){mq.addListener(tpsLiveSearch);}'
+		. '})(window.jQuery);';
+	wp_add_inline_script( 'flatsome-live-search', $js );
+}
+add_action( 'wp_enqueue_scripts', 'tps_mobile_no_live_search', 40 );
+
+/**
+ * Phone menu: no search box (the header already has one).
+ *
+ * @param mixed $elements Elements chosen for the phone menu.
+ * @return mixed
+ */
+function tps_mobile_menu_no_search( $elements ) {
+	return is_array( $elements ) ? array_values( array_diff( $elements, array( 'search', 'search-form' ) ) ) : $elements;
+}
+add_filter( 'theme_mod_mobile_sidebar', 'tps_mobile_menu_no_search' );
+
+/**
+ * Phone menu head: logo with the shop name on the left, close button on the right.
+ */
+function tps_mobile_menu_head() {
+	$logo_id = tps_header_logo_id();
+	$brand   = array_map( 'trim', preg_split( '/[\/|]/', get_bloginfo( 'name' ), 2 ) );
+	?>
+	<div class="tps-menu-head">
+		<a class="tps-menu-head__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php
+			if ( $logo_id ) {
+				echo wp_get_attachment_image(
+					$logo_id,
+					'medium',
+					false,
+					array(
+						'class'   => 'tps-menu-head__img',
+						'alt'     => '',
+						'sizes'   => '52px',
+						'loading' => 'lazy',
+					)
+				);
+			}
+			?>
+			<span class="tps-menu-head__brand">
+				<strong><?php echo esc_html( $brand[0] ); ?></strong>
+				<?php if ( ! empty( $brand[1] ) ) : ?>
+					<small><?php echo esc_html( $brand[1] ); ?></small>
+				<?php endif; ?>
+			</span>
+		</a>
+		<button type="button" class="tps-menu-head__close mfp-close" aria-label="Đóng menu">
+			<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+		</button>
+	</div>
+	<?php
+}
+add_action( 'flatsome_before_sidebar_menu', 'tps_mobile_menu_head' );
+
+/**
+ * "Thiết bị bếp" was the only top menu item without a Flatsome icon, and its
+ * category has no picture. Until one is chosen in Appearance > Menus, it gets
+ * the theme's cooktop drawing, read by Flatsome as an HTML icon.
+ *
+ * @param mixed  $value    Meta value so far (null = read from the database).
+ * @param int    $post_id  Menu item ID.
+ * @param string $meta_key Meta key.
+ * @param bool   $single   Single value wanted.
+ * @return mixed
+ */
+function tps_kitchen_menu_icon( $value, $post_id, $meta_key, $single ) {
+	static $busy = false;
+	if ( $busy || ( '_menu_item_icon-type' !== $meta_key && '_menu_item_icon-html' !== $meta_key ) ) {
+		return $value;
+	}
+	$busy = true;
+	$own  = get_post_meta( $post_id, '_menu_item_icon-type', true );
+	$cat  = 'product_cat' === get_post_meta( $post_id, '_menu_item_object', true ) ? get_term( (int) get_post_meta( $post_id, '_menu_item_object_id', true ), 'product_cat' ) : null;
+	$busy = false;
+	if ( '' !== $own || ! $cat instanceof WP_Term || 'thiet-bi-bep' !== $cat->slug ) {
+		return $value;
+	}
+	$out = '_menu_item_icon-type' === $meta_key
+		? 'html'
+		: '<img class="ux-sidebar-menu-icon" width="20" height="20" src="' . esc_url( get_stylesheet_directory_uri() . '/assets/images/menu-thiet-bi-bep.svg' ) . '" alt="">';
+	return $single ? $out : array( $out );
+}
+add_filter( 'get_post_metadata', 'tps_kitchen_menu_icon', 10, 4 );
