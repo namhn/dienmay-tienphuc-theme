@@ -33,3 +33,43 @@
 .tps.woocommerce-cart .woocommerce-cart-form .product-name a { color: #333; }
 .tps.woocommerce-cart .product-thumbnail img { width: 76px; height: auto; max-height: 76px; object-fit: contain; }
 .tps.woocommerce-cart .button.checkout-button { min-height: 39px; border-radius: 0; font-size: 15.5px; }
+
+/* Checkout and order complete: same page frame as the cart (2026-12-05). */
+.tps.woocommerce-checkout #main, .tps.woocommerce-checkout #wrapper { background: var(--tps-page); }
+.tps.woocommerce-checkout .checkout-page-title { padding: 0; }
+.tps.woocommerce-checkout .checkout-page-title .page-title-inner { justify-content: flex-start; min-height: 0; padding-top: 6px; padding-bottom: 12px; }
+.tps.woocommerce-checkout .checkout-page-title .flex-col { margin: 0; text-align: left; }
+.tps.woocommerce-checkout .checkout-breadcrumbs { justify-content: flex-start; font-size: 16px; font-weight: 400; text-transform: none; }
+.tps.woocommerce-checkout .checkout-breadcrumbs a.current::before { content: "\1F512"; margin-right: 6px; font-size: 13px; filter: grayscale(1); }
+.tps.woocommerce-checkout .cart-container { padding-top: 0; }
+.tps.woocommerce-checkout .woocommerce { max-width: 1250px; margin: 0 auto 24px; padding: 20px 15px 10px; border-radius: var(--tps-radius-box); background: #fff; }
+.tps.woocommerce-checkout .woocommerce > .row, .tps.woocommerce-checkout form.checkout > .row { margin-right: 0; margin-left: 0; }
+.tps.woocommerce-checkout .tps-footer-bar { text-align: center; }
+.tps.woocommerce-checkout .tps-footer-bar__inner { justify-content: center; }
+.tps.woocommerce-checkout .tps-hidden-field { display: none; }
+.tps.woocommerce-checkout h3, .tps.woocommerce-checkout .woocommerce-billing-fields h3 { font-size: 17px; text-transform: none; }
+.tps.woocommerce-checkout .form-row label { font-size: 14px; }
+.tps.woocommerce-checkout .form-row .optional { font-weight: 400; color: #888; }
+.tps.woocommerce-checkout #order_comments { min-height: 90px; }
+.tps.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info { margin-bottom: 14px; border: 0; text-align: left; font-size: 14px; }
+.tps.woocommerce-checkout #place_order { width: 100%; min-height: 44px; border-radius: 0; background-color: var(--tps-navy) !important; color: #fff; font-size: 16px; text-transform: none; }
+.tps.woocommerce-checkout .shop_table th, .tps.woocommerce-checkout .shop_table td { font-size: 14px; }
+.tps.woocommerce-checkout .order-total .amount { color: var(--tps-price); font-size: 18px; }
+/* Order complete: confirmation box first on phones. */
+.tps.woocommerce-order-received .woocommerce-thankyou-order-received { font-size: 17px; }
+.tps.woocommerce-order-received .woocommerce-order-overview { margin-bottom: 0; }
+.tps.woocommerce-order-received .woocommerce-order-overview li { padding: 6px 0; border-bottom: 1px solid #eee; }
+@media (max-width: 849px) {
+	.tps.woocommerce-order-received .woocommerce > .row > .large-5 { order: -1; }
+}
+
+/* Phone pass (2026-12-06): 16px quantity (iOS zooms the page on smaller
+   text), larger - and + buttons, 40px tap area on the remove cross. */
+@media (max-width: 849px) {
+	.tps.woocommerce-cart .quantity input.qty { width: 40px; max-width: 40px; height: 40px; font-size: 16px; }
+	.tps.woocommerce-cart .quantity .minus, .tps.woocommerce-cart .quantity .plus { width: 32px; min-width: 32px; height: 40px; font-size: 16px; }
+	.tps.woocommerce-cart a.remove::after { position: absolute; inset: -10px; content: ""; } /* from the padding box */
+}
+
+/* The logo file has a white background: let the grey page show through it. */
+.tps-plainhead img { mix-blend-mode: multiply; }

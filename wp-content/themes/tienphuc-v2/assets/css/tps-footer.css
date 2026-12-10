@@ -201,10 +201,35 @@
 
 /* V2: dark grey footer, grey bottom bar, floating contact buttons on the left */
 .tps #footer, .tps-footer { background: var(--tps-footer-bg); }
-.tps-footer__logo { padding: 8px 14px; border-radius: var(--tps-radius); background: #fff; }
+/* The theme's transparent logo sits on the dark grey; the uploaded JPG (white background) keeps a white box. */
+.tps-footer__logo--boxed { padding: 8px 14px; border-radius: var(--tps-radius); background: #fff; }
 .tps-footer__title { text-transform: none; font-size: 18px; }
 .tps-footer-bar { background: var(--tps-navy-deep); }
 @media (max-width: 549px) {
 	.tps #button-contact-vr .phone-vr, .tps #button-contact-vr .phone-vr-img-circle, .tps #button-contact-vr .phone-vr-img-circle a, .tps #button-contact-vr .phone-vr-img-circle img { width: 34px; height: 34px; }
 	.tps #button-contact-vr .phone-vr-img-circle img { padding: 7px; }
+}
+
+/* Call and Zalo links in the footer contact block (2026-12-05) */
+.tps-footer__contact a[href^="tel:"],
+.tps-footer__contact a[href*="zalo.me"] {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* Phone pass (2026-12-06): each footer link is a whole row (same spacing as
+   before), call and mail links in the bottom bar a little taller. */
+@media (max-width: 849px) {
+	.tps-footer__links li { margin: 0; }
+	.tps-footer__links a { display: block; padding: 5px 0; }
+	.tps-footer-bar a { display: inline-block; padding: 4px 0; }
+}
+
+/* Facebook and Messenger logos are round already: fill the whole circle, no red disc behind (2026-12-09). */
+.tps #button-contact-vr #fanpage-vr .phone-vr-img-circle,
+.tps #button-contact-vr #messenger-vr .phone-vr-img-circle,
+.tps #button-contact-vr #fanpage-vr .phone-vr-img-circle img,
+.tps #button-contact-vr #messenger-vr .phone-vr-img-circle img {
+	padding: 0;
+	background: transparent;
 }

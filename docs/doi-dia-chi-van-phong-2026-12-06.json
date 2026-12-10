@@ -1,0 +1,156 @@
+{
+ "ngay": "2026-12-06",
+ "pham_vi": "chỉ web local http://127.0.0.1:8080, chưa đưa lên web thật",
+ "viec": "Đổi địa chỉ văn phòng sang \"Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội\" (theo người dùng gửi) và link bản đồ",
+ "dia_chi": [
+  {
+   "id": 164,
+   "tieu_de": "Footer",
+   "truoc": "Đối diện số 8 Liền Kề 8,Tổng cục 5, Tân Triều, Thanh Trì, Hà Nội",
+   "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội"
+  },
+  {
+   "id": 348,
+   "tieu_de": "Chính sách bảo hành",
+   "truoc": "Đối diện số 8 LK8 Tổng cục 5 – Tân Triều – Thanh Trì – Hà Nội",
+   "sau": "Số 67 Nhà Vườn 1 – Tổng cục 5 – Thanh Liệt – Hà Nội"
+  },
+  {
+   "id": 350,
+   "tieu_de": "Chính sách vận chuyển",
+   "truoc": "Đối diện số 8 Liền Kề 8, Tổng Cục 5, Tân Triều, Thanh Trì, Hà Nội",
+   "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội"
+  },
+  {
+   "id": 808,
+   "tieu_de": "Hình thức thanh toán",
+   "truoc": "Đối diện số 8 LK8 - Tổng cục 5 - Tân Triều - Thanh Trì - Hà Nội",
+   "sau": "Số 67 Nhà Vườn 1 - Tổng cục 5 - Thanh Liệt - Hà Nội"
+  },
+  {
+   "id": 812,
+   "tieu_de": "Chính sách đổi trả hàng",
+   "truoc": "Đối diện số 8 Liền Kề 8, Tổng Cục 5, Tân Triều, Thanh Trì, Hà Nội",
+   "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội"
+  },
+  {
+   "id": 808,
+   "tieu_de": "Hình thức thanh toán",
+   "truoc": "Số Lô B13 – B15 Khu đấu giá Yên Xá – Tân Triều – Thanh Trì – Hà Nội (chữ tổ hợp NFD)",
+   "sau": "Số 67 Nhà Vườn 1 – Tổng cục 5 – Thanh Liệt – Hà Nội",
+   "ghi_chu": "mục thanh toán tiền mặt tại văn phòng công ty"
+  }
+ ],
+ "link_ban_do": {
+  "noi": "Footer (khối #164) \"Xem bản đồ đường đi\"",
+  "truoc": "https://maps.app.goo.gl/MuEbAXwTxHs4Mhfp7",
+  "sau": "https://maps.app.goo.gl/ZwCzVK3ttoxHzQki6",
+  "dia_diem": "Google Maps \"Điều Hoà Tiến Phúc\" 20.9729132, 105.7962876"
+ },
+ "sao_luu": [
+  "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-doi-dia-chi-van-phong-2026-12-06.sql.gz",
+  "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-doi-link-ban-do-2026-12-06.sql.gz",
+  "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-doi-dia-chi-thanh-toan-2026-12-06.sql.gz",
+  "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-sua-nha-vuon-2026-12-06.sql.gz"
+ ],
+ "khi_dua_len_web_that": "Sửa tay trong admin: khối Footer (Flatsome Blocks) và 4 trang chính sách, theo các cặp trước/sau ở trên.",
+ "ghi_chu": "Ban đầu viết \"Nhà Vường\" theo tin nhắn, sau đó sửa thành \"Nhà Vườn\" theo yêu cầu.",
+ "dot_2_phuong_moi": {
+  "viec": "Ghi địa chỉ theo tên phường mới: công ty \"Số 35 ngõ 259 Chiến Thắng, Phường Hà Đông, TP Hà Nội\", văn phòng \"Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội\" (giữ \"Nhà Vườn\" theo yêu cầu trước).",
+  "thay_doi": [
+   {
+    "id": 164,
+    "tieu_de": "Footer",
+    "truoc": "Số 35 ngõ 259 Chiến Thắng, Văn Quán, Hà Đông, Hà Nội",
+    "sau": "Số 35 ngõ 259 Chiến Thắng, Phường Hà Đông, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 164,
+    "tieu_de": "Footer",
+    "truoc": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 3,
+    "tieu_de": "Chính sách bảo mật",
+    "truoc": "Số 35 ngõ 259 Chiến Thắng, Hà Đông, Hà Nội",
+    "sau": "Số 35 ngõ 259 Chiến Thắng, Phường Hà Đông, TP Hà Nội",
+    "so_cho": 1,
+    "ghi_chu": "sửa riêng theo đoạn <p>; lần thử đầu cắt nhầm nội dung, đã khôi phục từ sao lưu và so khớp, xóa bản lưu sửa đổi hỏng"
+   },
+   {
+    "id": 103,
+    "tieu_de": "Giới thiệu",
+    "truoc": "Số Nhà 35, Ngõ 259 Chiến Thắng, Phường Văn Quán, Quận Hà Đông, Thành Phố Hà Nội",
+    "sau": "Số 35 ngõ 259 Chiến Thắng, Phường Hà Đông, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 348,
+    "tieu_de": "Chính sách bảo hành",
+    "truoc": "Số 67 Nhà Vườn 1 – Tổng cục 5 – Thanh Liệt – Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 350,
+    "tieu_de": "Chính sách vận chuyển",
+    "truoc": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 808,
+    "tieu_de": "Hình thức thanh toán",
+    "truoc": "Số 67 Nhà Vườn 1 – Tổng cục 5 – Thanh Liệt – Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 808,
+    "tieu_de": "Hình thức thanh toán",
+    "truoc": "Số 67 Nhà Vườn 1 - Tổng cục 5 - Thanh Liệt - Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "id": 812,
+    "tieu_de": "Chính sách đổi trả hàng",
+    "truoc": "Số 67 Nhà Vườn 1, Tổng cục 5, Thanh Liệt, Hà Nội",
+    "sau": "Số 67 Nhà Vườn 1, Tổng cục 5, Phường Thanh Liệt, TP Hà Nội",
+    "so_cho": 1
+   },
+   {
+    "rank_math_local_address": {
+     "truoc": {
+      "streetAddress": "Số 35 ngõ 259 Chiến Thắng - Văn Quán - Hà Đông - Hà Nội",
+      "addressLocality": "",
+      "addressRegion": "",
+      "postalCode": "",
+      "addressCountry": ""
+     },
+     "sau": {
+      "streetAddress": "Số 35 ngõ 259 Chiến Thắng",
+      "addressLocality": "Phường Hà Đông",
+      "addressRegion": "Hà Nội",
+      "postalCode": "",
+      "addressCountry": "VN"
+     }
+    }
+   }
+  ],
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-doi-dia-chi-phuong-moi-2026-12-06.sql.gz",
+  "khi_dua_len_web_that": "Sửa tay: khối Footer, trang Chính sách bảo mật, Giới thiệu, 4 trang chính sách; Rank Math > Titles & Meta > Local SEO: địa chỉ."
+ },
+ "trang_lien_he": {
+  "id": 105,
+  "viec": "Thay bản đồ nhúng cũ (35 ngõ 259 Văn Quán) bằng khối thông tin văn phòng: tiêu đề \"Văn phòng Điện Máy Tiến Phúc\", địa chỉ văn phòng + link Xem bản đồ đường đi, hotline 0981.563.126 (gọi/Zalo), giờ làm việc 8h00 - 22h00, email, bản đồ nhúng vị trí văn phòng mới. Form liên hệ và mục Sản phẩm đã xem giữ nguyên.",
+  "ban_do_nhung": "https://maps.google.com/maps?q=20.9729132,105.7962876&hl=vi&z=17&output=embed (toạ độ của link https://maps.app.goo.gl/ZwCzVK3ttoxHzQki6)",
+  "css": ".tps-contact* trong assets/css/ds-tps.css",
+  "luu_y": "Lưu bằng script phải tắt bộ lọc kses (kses_remove_filters), nếu không iframe bị xoá. Đã đối chiếu các trang sửa địa chỉ trước với sao lưu: chỉ đổi địa chỉ, kses chỉ bỏ dấu \";\" thừa trong style ở Footer.",
+  "sao_luu": "/Users/admin/Desktop/Cursor/tienphuc-db-backups/dienmay-truoc-khi-sua-trang-lien-he-2026-12-06.sql.gz",
+  "khi_dua_len_web_that": "Sửa trang Liên hệ trong admin (chế độ văn bản/HTML), dán khối tps-contact; đưa ds-tps.css lên."
+ }
+}

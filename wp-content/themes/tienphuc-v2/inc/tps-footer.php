@@ -206,15 +206,21 @@ function tps_footer() {
 	<div class="tps-footer">
 		<div class="tps-footer__inner">
 			<div class="tps-footer__col tps-footer__col--contact">
-				<?php if ( $logo_id ) : ?>
-					<a class="tps-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => get_bloginfo( 'name' ) ) ); ?></a>
+				<?php // Transparent copy of the logo for the dark footer; the uploaded logo has a white background. ?>
+				<?php if ( file_exists( TPS_DIR . '/assets/images/logo-tien-phuc.png' ) ) : ?>
+					<a class="tps-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( TPS_URI . '/assets/images/logo-tien-phuc.png' ); ?>" width="214" height="210" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy" decoding="async"></a>
+				<?php elseif ( $logo_id ) : ?>
+					<a class="tps-footer__logo tps-footer__logo--boxed" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => get_bloginfo( 'name' ) ) ); ?></a>
 				<?php endif; ?>
 				<h3 class="tps-footer__title"><?php esc_html_e( 'Thông tin liên hệ', 'tienphuc-v2' ); ?></h3>
 				<?php if ( $data['company'] ) : ?>
 					<p class="tps-footer__company"><?php echo esc_html( $data['company'] ); ?></p>
 				<?php endif; ?>
 				<div class="tps-footer__contact">
-					<?php echo do_shortcode( $data['contact'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- editor content from UX Block. ?>
+					<?php
+					// Pictures here (the Bộ Công Thương badge) sit at the bottom of every page: load them when scrolled to.
+					echo preg_replace( '/<img(?![^>]*\sloading=)/i', '<img loading="lazy" decoding="async"', do_shortcode( $data['contact'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- editor content from UX Block.
+					?>
 				</div>
 			</div>
 			<?php

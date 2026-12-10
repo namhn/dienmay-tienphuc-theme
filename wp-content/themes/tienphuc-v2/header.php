@@ -16,13 +16,15 @@
 	<?php tps_plain_header(); ?>
 	<?php else : ?>
 	<?php tps_campaign_bar(); ?>
-	<header id="header" class="header tps-header <?php flatsome_header_classes(); ?>">
-		<div class="header-wrapper">
-			<div class="header-bg-color fill"></div>
-			<?php get_template_part( 'template-parts/header/header', 'wrapper' ); ?>
-		</div>
-	</header>
-	<?php tps_header_bottom(); ?>
+	<div class="tps-sticky">
+		<header id="header" class="header tps-header <?php flatsome_header_classes(); ?>">
+			<div class="header-wrapper">
+				<div class="header-bg-color fill"></div>
+				<?php get_template_part( 'template-parts/header/header', 'wrapper' ); ?>
+			</div>
+		</header>
+		<?php tps_header_bottom(); ?>
+	</div>
 	<?php if ( is_page() && ! is_front_page() && function_exists( 'rank_math_the_breadcrumbs' ) ) : ?>
 		<div class="rank_math_the_breadcrumbs tps-breadcrumbs">
 			<div class="container">

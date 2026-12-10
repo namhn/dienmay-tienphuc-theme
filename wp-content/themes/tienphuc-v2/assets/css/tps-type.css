@@ -96,3 +96,13 @@ body.tps, .tps h1, .tps h2, .tps h3, .tps h4, .tps h5, .tps button, .tps input, 
 @media (max-width: 849px) { .tps .tps-promo__text strong.tps-promo__price { font-size: 19px; } }
 
 .tps #tab-test_tab, .tps #tab-test_tab td, .tps #tab-test_tab th, .tps .parameter__list > li { font-size: 13px; }
+
+/* Phone pass (2026-12-06): Flatsome's Lato was still downloaded for h6 (blog
+   categories), .heading-font (cart and checkout steps) and the phone menu's
+   second level. */
+.tps h6, .tps .heading-font, .tps .alt-font,
+.tps .mobile-sidebar-levels-2 .nav > li > ul > li > a,
+.tps .off-canvas-center .nav-sidebar.nav-vertical > li > a { font-family: var(--tps-font); }
+/* Blog category and date lines were 11.2px with 13-14px tall links. */
+.tps .entry-category, .tps .entry-header .entry-meta { font-size: var(--fs-xs); }
+.tps .entry-category a, .tps .entry-header .entry-meta a { display: inline-block; padding: 5px 0; }

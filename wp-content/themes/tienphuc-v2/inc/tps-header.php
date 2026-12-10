@@ -202,6 +202,9 @@ function tps_header_cart() {
 	<a class="tps-header__cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Giỏ hàng, %d sản phẩm', $count ) ); ?>">
 		<span>Giỏ hàng / <?php echo wp_kses_post( $total ); ?></span>
 		<i class="icon-shopping-cart" aria-hidden="true"></i>
+		<?php if ( $count > 0 ) : ?>
+			<b class="tps-header__count" aria-hidden="true"><?php echo esc_html( $count > 99 ? '99+' : (string) $count ); ?></b>
+		<?php endif; ?>
 	</a>
 	<?php
 }
@@ -221,23 +224,43 @@ function tps_cart_fragment( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'tps_cart_fragment' );
 
 /**
- * Links of the navy bar: price list from the category menu, then the top menu.
+ * Browsers keep the cart button HTML in sessionStorage and reuse it while the
+ * cart is unchanged. Renaming the store when the button markup changes makes
+ * them fetch the new markup (2026-12-09: red count on the phone cart icon).
+ *
+ * @param string $name Storage key.
+ * @return string
+ */
+function tps_cart_fragment_name( $name ) {
+	return $name . '_h2';
+}
+add_filter( 'woocommerce_cart_fragment_name', 'tps_cart_fragment_name' );
+
+/**
+ * WooCommerce no longer loads its cart-fragments script on every page. With
+ * a full-page cache the header cart would show whatever was cached, so load
+ * it: the script refreshes the cart button from the visitor's own session
+ * (and reuses its sessionStorage copy while the cart is unchanged).
+ */
+function tps_cart_fragments_enqueue() {
+	if ( function_exists( 'is_cart' ) && ! is_cart() && ! is_checkout() ) {
+		wp_enqueue_script( 'wc-cart-fragments' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'tps_cart_fragments_enqueue', 30 );
+
+/**
+ * Links of the navy bar: the top menu (price lists hidden), then the account page.
  *
  * @return array<int, array{text: string, url: string}>
  */
 function tps_header_links() {
 	$locations = get_nav_menu_locations();
 	$links     = array();
-	foreach ( array( 'tp_vertical_menu', 'top_bar_nav' ) as $location ) {
-		if ( empty( $locations[ $location ] ) ) {
-			continue;
-		}
-		foreach ( (array) wp_get_nav_menu_items( $locations[ $location ] ) as $item ) {
+	if ( ! empty( $locations['top_bar_nav'] ) ) {
+		foreach ( (array) wp_get_nav_menu_items( $locations['top_bar_nav'] ) as $item ) {
 			$title = trim( wp_strip_all_tags( $item->title ) );
-			if ( (int) $item->menu_item_parent !== 0 || '' === $title ) {
-				continue;
-			}
-			if ( 'tp_vertical_menu' === $location && false === stripos( remove_accents( $title ), 'bang gia' ) ) {
+			if ( (int) $item->menu_item_parent !== 0 || '' === $title || false !== stripos( remove_accents( $title ), 'bang gia' ) ) {
 				continue;
 			}
 			$promo = false !== stripos( remove_accents( $title ), 'khuyen mai' );
@@ -287,9 +310,13 @@ function tps_header_bottom() {
 }
 
 /**
- * Category menu without fly-outs: a category with its own page is a plain
- * link. Items with no page (the installation price lists) keep their
- * children, which are the only way to reach them.
+ * Category menu without the old mega menus: under a category with its own
+ * page, the [e_menu] shortcode item (columns of every sub-category and brand)
+ * is dropped, so the category is a plain link. Plain links added under it in
+ * Giao diện → Menu stay, as a short fly-out with one link per line (Thiết bị
+ * bếp: Bếp từ, Máy hút mùi…). Other items with no page keep all their
+ * children. "Bảng Giá Lắp Đặt" is hidden with everything under it; the same
+ * menu also feeds the mobile menu, so it is hidden there too.
  *
  * @param array    $items Menu item objects.
  * @param stdClass $args  Menu args.
@@ -301,22 +328,174 @@ function tps_catnav_flat_items( $items, $args ) {
 	if ( is_admin() || empty( $locations['tp_vertical_menu'] ) || ! $menu || (int) $menu->term_id !== (int) $locations['tp_vertical_menu'] ) {
 		return $items;
 	}
-	$flat = array();
+	$linked = array();
+	$hidden = array();
 	foreach ( $items as $item ) {
-		if ( 0 === (int) $item->menu_item_parent && '' !== trim( (string) $item->url, " #" ) ) {
-			$flat[ (int) $item->ID ] = true;
-			$item->classes           = array_diff( (array) $item->classes, array( 'menu-item-has-children' ) );
+		if ( 0 !== (int) $item->menu_item_parent ) {
+			continue;
+		}
+		// "Bảng Giá Lắp Đặt" and its price lists are hidden from the menu.
+		if ( false !== stripos( remove_accents( wp_strip_all_tags( $item->title ) ), 'bang gia' ) ) {
+			$hidden[ (int) $item->ID ] = true;
+		} elseif ( '' !== trim( (string) $item->url, " #" ) ) {
+			$linked[ (int) $item->ID ] = true;
 		}
 	}
-	$hidden = $flat;
-	$kept   = array();
+	$parents = array();
+	$kept    = array();
 	foreach ( $items as $key => $item ) {
-		if ( isset( $hidden[ (int) $item->menu_item_parent ] ) ) {
+		$parent = (int) $item->menu_item_parent;
+		if ( isset( $hidden[ (int) $item->ID ] ) || isset( $hidden[ $parent ] ) || ( isset( $linked[ $parent ] ) && 'gs_sim' === $item->type ) ) {
 			$hidden[ (int) $item->ID ] = true;
 			continue;
 		}
-		$kept[ $key ] = $item;
+		$kept[ $key ]       = $item;
+		$parents[ $parent ] = ( isset( $parents[ $parent ] ) ? $parents[ $parent ] : 0 ) + 1;
+	}
+	// A category left without children shows no arrow; one with a long list
+	// (Đồ Gia Dụng: 19 groups) gets a two-column fly-out.
+	foreach ( $kept as $item ) {
+		if ( isset( $linked[ (int) $item->ID ] ) && ! isset( $parents[ (int) $item->ID ] ) ) {
+			$item->classes = array_diff( (array) $item->classes, array( 'menu-item-has-children' ) );
+		} elseif ( isset( $linked[ (int) $item->ID ] ) && $parents[ (int) $item->ID ] > 10 ) {
+			$item->classes   = (array) $item->classes;
+			$item->classes[] = 'tps-cats__wide';
+		}
 	}
 	return $kept;
 }
 add_filter( 'wp_nav_menu_objects', 'tps_catnav_flat_items', 20, 2 );
+
+/**
+ * Script that keeps a category fly-out open while the pointer heads for it.
+ */
+function tps_catnav_enqueue() {
+	if ( ! has_nav_menu( 'tp_vertical_menu' ) ) {
+		return;
+	}
+	$path = TPS_DIR . '/assets/js/tps-catnav.js';
+	wp_enqueue_script(
+		'tienphuc-tps-catnav',
+		TPS_URI . '/assets/js/tps-catnav.js',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'tps_catnav_enqueue', 30 );
+
+/**
+ * Category icons of the phone menu sit in a panel that stays hidden until
+ * the menu opens; Flatsome printed them without lazy loading, so every page
+ * fetched them (~75 KB on the home page).
+ *
+ * @param string $output Menu item start HTML.
+ * @return string
+ */
+function tps_lazy_menu_icons( $output ) {
+	if ( false === strpos( $output, '<img class="ux-sidebar-menu-icon"' ) ) {
+		return $output;
+	}
+	return str_replace( '<img class="ux-sidebar-menu-icon"', '<img loading="lazy" decoding="async" class="ux-sidebar-menu-icon"', $output );
+}
+add_filter( 'walker_nav_menu_start_el', 'tps_lazy_menu_icons' );
+
+/**
+ * Phones (below 850px): no search suggestions while typing. The search runs
+ * only when the visitor presses the search button or Enter. Flatsome's live
+ * search stays on for desktop; it is switched back on if the screen widens.
+ */
+function tps_mobile_no_live_search() {
+	if ( ! wp_script_is( 'flatsome-live-search', 'enqueued' ) ) {
+		return;
+	}
+	$js = '(function($){if(!$||!window.matchMedia){return;}'
+		. 'var mq=window.matchMedia("(max-width: 849px)");'
+		. 'function tpsLiveSearch(){$(".search-field").each(function(){var ac=$(this).data("autocomplete");'
+		. 'if(!ac){return;}if(mq.matches){ac.hide();ac.disable();}else{ac.enable();}});}'
+		. '$(tpsLiveSearch);$(window).on("load",tpsLiveSearch);'
+		. 'if(mq.addEventListener){mq.addEventListener("change",tpsLiveSearch);}else if(mq.addListener){mq.addListener(tpsLiveSearch);}'
+		. '})(window.jQuery);';
+	wp_add_inline_script( 'flatsome-live-search', $js );
+}
+add_action( 'wp_enqueue_scripts', 'tps_mobile_no_live_search', 40 );
+
+/**
+ * Phone menu: no search box (the header already has one).
+ *
+ * @param mixed $elements Elements chosen for the phone menu.
+ * @return mixed
+ */
+function tps_mobile_menu_no_search( $elements ) {
+	return is_array( $elements ) ? array_values( array_diff( $elements, array( 'search', 'search-form' ) ) ) : $elements;
+}
+add_filter( 'theme_mod_mobile_sidebar', 'tps_mobile_menu_no_search' );
+
+/**
+ * Phone menu head: logo with the shop name on the left, close button on the right.
+ */
+function tps_mobile_menu_head() {
+	$logo_id = tps_header_logo_id();
+	$brand   = array_map( 'trim', preg_split( '/[\/|]/', get_bloginfo( 'name' ), 2 ) );
+	?>
+	<div class="tps-menu-head">
+		<a class="tps-menu-head__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php
+			if ( $logo_id ) {
+				echo wp_get_attachment_image(
+					$logo_id,
+					'medium',
+					false,
+					array(
+						'class'   => 'tps-menu-head__img',
+						'alt'     => '',
+						'sizes'   => '52px',
+						'loading' => 'lazy',
+					)
+				);
+			}
+			?>
+			<span class="tps-menu-head__brand">
+				<strong><?php echo esc_html( $brand[0] ); ?></strong>
+				<?php if ( ! empty( $brand[1] ) ) : ?>
+					<small><?php echo esc_html( $brand[1] ); ?></small>
+				<?php endif; ?>
+			</span>
+		</a>
+		<button type="button" class="tps-menu-head__close mfp-close" aria-label="Đóng menu">
+			<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+		</button>
+	</div>
+	<?php
+}
+add_action( 'flatsome_before_sidebar_menu', 'tps_mobile_menu_head' );
+
+/**
+ * "Thiết bị bếp" was the only top menu item without a Flatsome icon, and its
+ * category has no picture. Until one is chosen in Appearance > Menus, it gets
+ * the theme's cooktop drawing, read by Flatsome as an HTML icon.
+ *
+ * @param mixed  $value    Meta value so far (null = read from the database).
+ * @param int    $post_id  Menu item ID.
+ * @param string $meta_key Meta key.
+ * @param bool   $single   Single value wanted.
+ * @return mixed
+ */
+function tps_kitchen_menu_icon( $value, $post_id, $meta_key, $single ) {
+	static $busy = false;
+	if ( $busy || ( '_menu_item_icon-type' !== $meta_key && '_menu_item_icon-html' !== $meta_key ) ) {
+		return $value;
+	}
+	$busy = true;
+	$own  = get_post_meta( $post_id, '_menu_item_icon-type', true );
+	$cat  = 'product_cat' === get_post_meta( $post_id, '_menu_item_object', true ) ? get_term( (int) get_post_meta( $post_id, '_menu_item_object_id', true ), 'product_cat' ) : null;
+	$busy = false;
+	if ( '' !== $own || ! $cat instanceof WP_Term || 'thiet-bi-bep' !== $cat->slug ) {
+		return $value;
+	}
+	$out = '_menu_item_icon-type' === $meta_key
+		? 'html'
+		: '<img class="ux-sidebar-menu-icon" width="20" height="20" src="' . esc_url( get_stylesheet_directory_uri() . '/assets/images/menu-thiet-bi-bep.svg' ) . '" alt="">';
+	return $single ? $out : array( $out );
+}
+add_filter( 'get_post_metadata', 'tps_kitchen_menu_icon', 10, 4 );

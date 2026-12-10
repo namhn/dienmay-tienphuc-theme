@@ -20,9 +20,30 @@ $logo_id   = tps_header_logo_id();
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<?php
 			if ( $logo_id ) {
-				echo wp_get_attachment_image( $logo_id, 'full', false, array( 'class' => 'tps-header__logo-img', 'alt' => get_bloginfo( 'name' ) ) );
+				// Shown at most 60px high (tps-header.css): the 300px size covers
+				// sharp screens; the full file was 372 KB.
+				echo wp_get_attachment_image(
+					$logo_id,
+					'medium',
+					false,
+					array(
+						'class'   => 'tps-header__logo-img',
+						'alt'     => get_bloginfo( 'name' ),
+						'sizes'   => '64px',
+						'loading' => 'eager',
+					)
+				);
 			} else {
 				echo '<span class="tps-header__logo-text">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
+			}
+			// Shop name and slogan beside the logo (tps-header.css).
+			$tps_brand = array_map( 'trim', preg_split( '/[\/|]/', get_bloginfo( 'name' ), 2 ) );
+			if ( $logo_id && '' !== $tps_brand[0] ) {
+				echo '<span class="tps-header__brand"><strong>' . esc_html( $tps_brand[0] ) . '</strong>';
+				if ( ! empty( $tps_brand[1] ) ) {
+					echo '<small>' . esc_html( $tps_brand[1] ) . '</small>';
+				}
+				echo '</span>';
 			}
 			?>
 		</a>
