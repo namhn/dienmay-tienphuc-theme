@@ -30,7 +30,7 @@ function tps_product_setup() {
 	remove_action( 'wp_footer', 'devvn_readmore_flatsome' );
 	// The shop does not show reviews or star ratings.
 	remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 );
-	add_action( 'wp_footer', 'tps_product_buybar' );
+	// add_action( 'wp_footer', 'tps_product_buybar' ); // Tat 20/12/2026: an thanh Goi/Zalo/Mua ngay o mobile theo yeu cau
 }
 add_action( 'init', 'tps_product_setup', 20 );
 
@@ -82,7 +82,7 @@ function tps_product_offer() {
 		}
 	}
 	$offer_text = wp_strip_all_tags( implode( ' ', $items ) );
-	$fixed      = array( 'Hàng chính hãng 100%', 'Miễn phí vận chuyển nội thành Hà Nội', 'Bảo hành tại nơi sử dụng' );
+	$fixed      = array( 'Hàng chính hãng 100%', 'Bảo hành tại nơi sử dụng' );
 	if ( $warranty ) {
 		$fixed[] = 'Bảo hành: ' . $warranty;
 	}
@@ -93,15 +93,16 @@ function tps_product_offer() {
 		}
 	}
 
-	$hotline = tps_hotline();
 	echo '<div class="tps-box"><ul class="tps-checks">';
 	foreach ( $items as $item ) {
 		echo '<li><i class="icon-checkmark" aria-hidden="true"></i><span>' . $item . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered above.
 	}
 	echo '</ul>';
-	if ( '' !== $hotline['tel'] ) {
-		echo '<p class="tps-dealer">Đại lý, nhà thầu, thợ cần mua số lượng lớn, vui lòng gọi hotline <a href="' . esc_url( 'tel:' . $hotline['tel'] ) . '">' . esc_html( $hotline['label'] ) . '</a></p>';
+	$dealer = array();
+	foreach ( tps_dealer_phones() as $phone ) {
+		$dealer[] = '<a href="' . esc_url( 'tel:' . $phone['tel'] ) . '">' . esc_html( $phone['label'] ) . '</a>';
 	}
+	echo '<p class="tps-dealer">Đại lý, nhà thầu, thợ cần mua số lượng lớn, vui lòng liên hệ hotline ' . implode( ' – ', $dealer ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	echo '</div>';
 
 	$zalo  = tps_zalo_url();

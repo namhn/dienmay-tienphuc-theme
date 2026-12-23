@@ -302,19 +302,19 @@ function tps_home_brand_slide( $images ) {
 				<?php if ( 'both' === $look ) : ?>
 					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Giáng sinh an lành <em><?php echo esc_html( sprintf( 'Chúc mừng năm mới %d', $year ) ); ?></em></strong>
-					<span class="tps-hero__sub"><?php echo esc_html( sprintf( 'Đón Xuân %s · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội', tps_can_chi( $year ) ) ); ?></span>
+					<span class="tps-hero__sub"><?php echo esc_html( sprintf( 'Đón Xuân %s · Bảo hành lắp đặt 6 tháng', tps_can_chi( $year ) ) ); ?></span>
 				<?php elseif ( 'noel' === $look ) : ?>
 					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Giáng sinh an lành <em><?php echo esc_html( sprintf( 'Chúc mừng năm mới %d', $year ) ); ?></em></strong>
-					<span class="tps-hero__sub">Tổng kho điện máy chính hãng · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội</span>
+					<span class="tps-hero__sub">Tổng kho điện máy chính hãng · Bảo hành lắp đặt 6 tháng</span>
 				<?php elseif ( 'tet' === $look ) : ?>
 					<span class="tps-hero__kicker"><span><?php echo esc_html( tps_shop_name() ); ?></span> <span>kính chúc quý khách</span></span>
 					<strong class="tps-hero__headline">Chúc mừng năm mới <em><?php echo esc_html( sprintf( 'Xuân %s %d', tps_can_chi( $year ), $year ) ); ?></em></strong>
-					<span class="tps-hero__sub">An khang thịnh vượng · Bảo hành lắp đặt 6 tháng · Miễn phí vận chuyển nội thành Hà Nội</span>
+					<span class="tps-hero__sub">An khang thịnh vượng · Bảo hành lắp đặt 6 tháng</span>
 				<?php else : ?>
 					<span class="tps-hero__kicker">Tổng kho điện máy chính hãng</span>
 					<strong class="tps-hero__headline">Bảo hành lắp đặt <em>6 tháng</em></strong>
-					<span class="tps-hero__sub">Chỉ có tại <?php echo esc_html( tps_shop_name() ); ?> · Miễn phí vận chuyển nội thành Hà Nội</span>
+					<span class="tps-hero__sub">Chỉ có tại <?php echo esc_html( tps_shop_name() ); ?></span>
 				<?php endif; ?>
 				<a class="tps-hero__btn" href="#tps-sale">Xem giá sốc</a>
 			</div>
@@ -607,11 +607,13 @@ function tps_home_hot_ids() {
 			)
 		);
 	};
-	$pinned = array_slice( $showable( 'tps_home_hot_pin' ), 0, 10 );
+	// Up to 20 pinned products (Giao diện → Giá sốc trang chủ); with fewer
+	// than 10, the pool fills the box up to 10.
+	$pinned = array_slice( $showable( 'tps_home_hot_pin' ), 0, 20 );
 	$pool   = array_values( array_diff( $showable( 'tps_home_hot_ids' ), $pinned ) );
 	if ( $pinned || $pool ) {
 		shuffle( $pool );
-		return array_merge( $pinned, array_slice( $pool, 0, 10 - count( $pinned ) ) );
+		return array_merge( $pinned, array_slice( $pool, 0, max( 0, 10 - count( $pinned ) ) ) );
 	}
 
 	$sale  = tps_sale_ids();
@@ -1057,7 +1059,7 @@ function tps_home_body() {
 function tps_home_body_flush() {
 	delete_transient( 'tps_home_body_v1' );
 }
-foreach ( array( 'save_post_product', 'save_post_post', 'woocommerce_update_product', 'woocommerce_new_product', 'trashed_post', 'untrashed_post', 'deleted_post', 'created_product_cat', 'edited_product_cat', 'delete_product_cat', 'acf/save_post' ) as $tps_hook ) {
+foreach ( array( 'update_option_tps_home_hot_pin', 'add_option_tps_home_hot_pin', 'save_post_product', 'save_post_post', 'woocommerce_update_product', 'woocommerce_new_product', 'trashed_post', 'untrashed_post', 'deleted_post', 'created_product_cat', 'edited_product_cat', 'delete_product_cat', 'acf/save_post' ) as $tps_hook ) {
 	add_action( $tps_hook, 'tps_home_body_flush' );
 }
 unset( $tps_hook );

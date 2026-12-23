@@ -72,6 +72,10 @@
 /* Same image box and same price rows on every card, with or without a discount */
 .tps :is(.products, .related) .product-small .box-image, .tps :is(.products, .related) .product-small .box-image > div, .tps :is(.products, .related) .product-small .box-image a { display: block; width: 100% !important; }
 .tps :is(.products, .related) .product-small .box-image img { width: 100% !important; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+/* Wide TV/appliance photos (tps_uncropped_product_image) carry sizes="auto";
+   while such a lazy image is still loading Chrome reserves a 3000x1500 box,
+   which stretched whole rows on slow loads (14/12/2026). Keep it square. */
+.products .box-image img[sizes^="auto"] { aspect-ratio: 1 / 1 !important; height: auto !important; min-height: 0 !important; }
 .tps :is(.products, .related) .product-small .price-wrapper .price { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; justify-content: flex-end; line-height: 1.4; }
 .tps :is(.products, .related) .product-small .price del { order: 1; line-height: 1.4; }
 .tps :is(.products, .related) .product-small .price ins { order: 2; }

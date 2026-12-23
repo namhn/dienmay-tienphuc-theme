@@ -15,3 +15,7 @@
 !/wp-content/themes/flatsome-child/
 .DS_Store
 *.log
+# The one mu-plugin that is part of the theme's live code.
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/tps-search-early.php

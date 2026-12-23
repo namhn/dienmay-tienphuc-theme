@@ -8,6 +8,16 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * The category menu location. TP Flatsome Vertical Menu registered it up to
+ * 1.1.4; 1.1.5 no longer does, and a location nobody registers hides its menu
+ * although the assignment is still saved. Registering it here keeps the menu.
+ */
+function tps_register_catnav_location() {
+	register_nav_menus( array( 'tp_vertical_menu' => 'Danh mục sản phẩm (menu dọc)' ) );
+}
+add_action( 'after_setup_theme', 'tps_register_catnav_location', 20 );
+
+/**
  * Theme mod saved on the previous child theme.
  *
  * @param string $key Mod key.

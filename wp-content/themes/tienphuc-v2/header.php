@@ -29,6 +29,14 @@
 		<div class="rank_math_the_breadcrumbs tps-breadcrumbs">
 			<div class="container">
 				<?php rank_math_the_breadcrumbs(); ?>
+				<?php
+				// Info pages (Giới thiệu, Liên hệ, chính sách…) have no heading of their own.
+				$tps_no_h1 = ! ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() || is_account_page() ) )
+					&& false === stripos( (string) get_post_field( 'post_content', get_queried_object_id() ), '<h1' );
+				if ( $tps_no_h1 ) :
+					?>
+					<h1 class="tps-page-title" style="margin:6px 0 0;font-size:24px;line-height:1.3;font-weight:800;color:var(--tps-navy,#1f2a6b)"><?php echo esc_html( get_the_title( get_queried_object_id() ) ); ?></h1>
+				<?php endif; ?>
 			</div>
 		</div>
 	<?php endif; ?>

@@ -17,6 +17,12 @@ defined( 'ABSPATH' ) || exit;
  * @return string
  */
 function tps_list_profile() {
+	// Search results keep their own layout: the brand counts would be for the
+	// whole shop. That includes a search narrowed in its filter panel: WOOF's
+	// links drop "s" and carry the words as "woof_text".
+	if ( is_shop() && ( is_search() || ( function_exists( 'tps_product_search_text' ) && '' !== tps_product_search_text() ) ) ) {
+		return '';
+	}
 	if ( is_shop() ) {
 		$groups = array(
 			'dieu-hoa'          => 'ac',
@@ -28,7 +34,10 @@ function tps_list_profile() {
 			'may-say'           => 'washer',
 		);
 		$key    = tps_current_group();
-		return isset( $groups[ $key ] ) ? $groups[ $key ] : '';
+		// The plain shop (/shop/) uses the brand grid too: Flatsome's sidebar
+		// listed all 714 categories as WOOF checkboxes, ~670 KB of the 850 KB
+		// page and most of its ~6.5 s build on the shop's server.
+		return isset( $groups[ $key ] ) ? $groups[ $key ] : 'plain';
 	}
 	if ( ! is_product_category() ) {
 		return '';
@@ -623,6 +632,8 @@ function tps_list_scope() {
 		}
 	} elseif ( tps_current_group() ) {
 		$ids = tps_group_ids( tps_current_group() );
+	} elseif ( is_shop() ) {
+		$ids = array_keys( tps_list_index() );
 	}
 	if ( ! empty( $_GET['giam_gia'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$ids = array_values( array_intersect( $ids, tps_sale_ids() ) );
@@ -716,11 +727,29 @@ function tps_list_url( $key, $value ) {
  * @return string
  */
 function tps_list_brand_face( $slug, $label ) {
-	$file = '/assets/images/brands/' . $slug . '.png';
-	if ( file_exists( get_stylesheet_directory() . $file ) ) {
-		return '<img src="' . esc_url( get_stylesheet_directory_uri() . $file ) . '" alt="' . esc_attr( $label ) . '">';
+	static $faces = array();
+	if ( isset( $faces[ $slug ] ) ) {
+		return str_replace( '%ALT%', esc_attr( $label ), $faces[ $slug ] );
 	}
-	return '<span>' . esc_html( $label ) . '</span>';
+	// A WebP copy 48px high (<slug>.webp, made from the PNG) is shown when it
+	// is there: the PNGs are up to 600px wide and ~800 KB together, for tiles
+	// 24px high. All logos load lazily: /shop/ lists every brand.
+	$dir  = get_stylesheet_directory() . '/assets/images/brands/';
+	$file = '';
+	foreach ( array( '.webp', '.png' ) as $ext ) {
+		if ( file_exists( $dir . $slug . $ext ) ) {
+			$file = $slug . $ext;
+			break;
+		}
+	}
+	if ( '' === $file ) {
+		$faces[ $slug ] = '<span>%ALT%</span>';
+		return '<span>' . esc_html( $label ) . '</span>';
+	}
+	$size = @getimagesize( $dir . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- a broken file only loses the size.
+	$dims = $size ? ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"' : '';
+	$faces[ $slug ] = '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/images/brands/' . $file ) . '" alt="%ALT%"' . $dims . ' loading="lazy" decoding="async">';
+	return str_replace( '%ALT%', esc_attr( $label ), $faces[ $slug ] );
 }
 
 /**

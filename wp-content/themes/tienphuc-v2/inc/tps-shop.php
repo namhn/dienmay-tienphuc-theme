@@ -434,7 +434,16 @@ function tps_search_result_ids() {
 	if ( '' === $text ) {
 		return array();
 	}
-	if ( ! isset( $cache[ $text ] ) ) {
+	if ( isset( $cache[ $text ] ) ) {
+		return $cache[ $text ];
+	}
+	// Popular words are searched again and again, and search pages are not
+	// page-cached: keep the ids for an hour. Saving a product starts over.
+	$key    = 'tps_search_' . md5( get_option( 'tps_search_generation', '0' ) . '|' . mb_strtolower( $text ) );
+	$stored = get_transient( $key );
+	if ( is_array( $stored ) ) {
+		$cache[ $text ] = $stored;
+	} else {
 		$cache[ $text ] = array_map(
 			'intval',
 			get_posts(
@@ -451,9 +460,46 @@ function tps_search_result_ids() {
 				)
 			)
 		);
+		// Only words that find something, so junk searches fill no rows.
+		if ( $cache[ $text ] && mb_strlen( $text ) <= 60 ) {
+			set_transient( $key, $cache[ $text ], HOUR_IN_SECONDS );
+		}
 	}
 	return $cache[ $text ];
 }
+
+/**
+ * Forget stored search results when a product is added, changed or removed.
+ *
+ * @param int $post_id Post id.
+ */
+function tps_search_cache_flush( $post_id ) {
+	static $done = false;
+	if ( ! $done && 'product' === get_post_type( $post_id ) ) {
+		$done = true;
+		update_option( 'tps_search_generation', (string) microtime( true ) );
+	}
+}
+foreach ( array( 'save_post_product', 'woocommerce_update_product', 'trashed_post', 'untrashed_post', 'before_delete_post' ) as $tps_hook ) {
+	add_action( $tps_hook, 'tps_search_cache_flush' );
+}
+unset( $tps_hook );
+
+// Stored copies of whole search pages (see the file).
+require_once __DIR__ . '/tps-search-cache.php';
+
+// The price widget reads its min/max from the search results (see the file).
+add_action(
+	'widgets_init',
+	static function () {
+		if ( class_exists( 'DevVN_Widget_Price_List_Filter' ) ) {
+			require_once __DIR__ . '/tps-price-widget.php';
+			unregister_widget( 'DevVN_Widget_Price_List_Filter' );
+			register_widget( 'Tps_Widget_Price_List_Filter' );
+		}
+	},
+	20
+);
 
 /**
  * Limit a query to the search results (and to its own id list, if any).
@@ -853,6 +899,31 @@ add_action(
 		tps_price_widget_drawing( false );
 	}
 );
+
+/**
+ * The price list builds its links on the shop address and keeps only "s",
+ * "post_type", the price and WooCommerce's own filters. On a search narrowed
+ * in the WOOF panel ("swoof", "woof_text" and the terms picked) a band
+ * dropped the words and the terms, and listed that price range for the whole
+ * shop. While the widget draws, the shop address carries them.
+ *
+ * @param string $link      Archive address.
+ * @param string $post_type Post type.
+ * @return string
+ */
+function tps_price_list_keep_filters( $link, $post_type ) {
+	if ( 'product' !== $post_type || ! tps_price_widget_drawing() || ! function_exists( 'woof' ) ) {
+		return $link;
+	}
+	$args = array();
+	foreach ( array_merge( array( woof()->get_swoof_search_slug(), 'woof_text' ), get_object_taxonomies( 'product' ) ) as $key ) {
+		if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) && '' !== $_GET[ $key ] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$args[ $key ] = rawurlencode( sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
+	}
+	return $args ? add_query_arg( $args, $link ) : $link;
+}
+add_filter( 'post_type_archive_link', 'tps_price_list_keep_filters', 10, 2 );
 
 /**
  * Prices ("_price", as whole numbers like a NUMERIC meta query) of products.

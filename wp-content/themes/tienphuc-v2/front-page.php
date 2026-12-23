@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 <div id="content" class="tps-home" role="main">
-	<h1 class="screen-reader-text"><?php echo esc_html( get_bloginfo( 'name' ) . ' – ' . get_bloginfo( 'description' ) ); ?></h1>
+	<h1 class="screen-reader-text"><?php echo esc_html( trim( get_bloginfo( 'name' ) . ( get_bloginfo( 'description' ) ? ' – ' . get_bloginfo( 'description' ) : '' ) ) ); ?></h1>
 	<?php tps_home_hero(); ?>
 	<div class="tps-container">
 		<?php tps_home_body(); ?>

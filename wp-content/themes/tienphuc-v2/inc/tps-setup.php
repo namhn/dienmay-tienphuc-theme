@@ -296,6 +296,24 @@ function tps_phone_extra() {
 }
 
 /**
+ * Numbers for dealers, contractors and bulk buyers, given by the shop owner.
+ *
+ * @return array<array{tel: string, label: string}>
+ */
+function tps_dealer_phones() {
+	return array(
+		array(
+			'tel'   => '0981563126',
+			'label' => '0981.563.126',
+		),
+		array(
+			'tel'   => '0985948021',
+			'label' => '0985.948.021',
+		),
+	);
+}
+
+/**
  * True when the second number is the same as the main hotline, so lines that
  * list both print it once.
  *
@@ -566,3 +584,30 @@ function tps_gtm_body() {
 	echo '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMXP2VBP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n";
 }
 add_action( 'wp_body_open', 'tps_gtm_body', 0 );
+
+/**
+ * Flatsome UX blocks are page pieces, not pages: their own URLs send visitors
+ * an empty 200 page, and Rank Math listed them in blocks-sitemap.xml. Leave
+ * them out of the sitemap and answer 404 to anyone who cannot edit them.
+ *
+ * @param bool   $exclude   Leave the post type out.
+ * @param string $post_type Post type.
+ * @return bool
+ */
+function tps_sitemap_no_blocks( $exclude, $post_type ) {
+	return 'blocks' === $post_type ? true : $exclude;
+}
+add_filter( 'rank_math/sitemap/exclude_post_type', 'tps_sitemap_no_blocks', 10, 2 );
+
+/**
+ * 404 for a block's own URL outside the editor.
+ */
+function tps_blocks_not_found() {
+	if ( is_singular( 'blocks' ) && ! current_user_can( 'edit_posts' ) ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+}
+add_action( 'template_redirect', 'tps_blocks_not_found', 1 );
